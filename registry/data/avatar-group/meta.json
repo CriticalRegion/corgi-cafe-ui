@@ -1,0 +1,44 @@
+{
+  "id": "avatar-group",
+  "name": "Avatar Group with Presence",
+  "category": "data",
+  "kind": "component",
+  "summary": "Initials-fallback avatars that stack with a +N overflow and optional online, away, busy and offline presence dots that are also spelled out for screen readers.",
+  "tags": ["avatar", "avatar group", "presence", "online status", "collaborators", "team", "stack", "shadcn"],
+  "useWhen": [
+    "Who is on this document, project or channel right now",
+    "Assignees, reviewers or owners in a row or card header",
+    "A single person with presence in a list or comment header (PersonAvatar)"
+  ],
+  "avoidWhen": [
+    "Large rosters: link to a people list instead of stacking dozens",
+    "Anonymous users: use a count, not faceless avatars",
+    "Presence you cannot keep fresh: stale green dots erode trust, so omit them (showPresence=false)"
+  ],
+  "states": ["image", "initials fallback", "online", "away", "busy", "offline", "overflow +N", "four sizes"],
+  "a11y": [
+    "Each avatar is role=img named 'Name, status'; presence is never colour only",
+    "The group is labelled with the count and how many are online",
+    "Overflow chip names everyone it hides, in its label and title",
+    "Images are decorative (alt empty) because the name is on the wrapper; static, so no motion"
+  ],
+  "notes": [
+    "Initials sit on a 22% tint of a chart colour chosen from the name, so people keep the same colour everywhere",
+    "The ring around each avatar uses the card colour: change ring-card if the stack sits on another surface",
+    "Presence dots use the success, warning and destructive tokens plus a ring that separates them from the photo",
+    "Keep max at three to five; a longer stack is noise"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "atelier"],
+  "dependencies": ["radix-ui"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/avatar.tsx"]
+  },
+  "status": "stable"
+}

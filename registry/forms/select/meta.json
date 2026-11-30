@@ -1,0 +1,45 @@
+{
+  "id": "select",
+  "name": "Select",
+  "category": "forms",
+  "kind": "component",
+  "summary": "A themed single-value select with groups, item descriptions, hint and error, built on Base UI so the label, listbox and type-ahead are all correct.",
+  "tags": ["select", "dropdown", "listbox", "picker", "form", "base ui"],
+  "useWhen": [
+    "Choosing one value from 4 to 20 known options: region, role, currency, plan",
+    "Options need a one-line description or grouping",
+    "You need a real form value (name, required, validation) rather than an app-only menu"
+  ],
+  "avoidWhen": [
+    "Fewer than 4 options and all worth seeing at once: use a radio group or segmented control",
+    "More than ~20 options or async results: use combobox",
+    "Triggering actions rather than storing a value: use action-menu"
+  ],
+  "states": ["default", "hover", "focus-visible", "open", "placeholder", "selected", "disabled option", "disabled", "invalid", "required"],
+  "a11y": [
+    "Base UI Select: button trigger with listbox popup, aria-expanded, aria-activedescendant on options",
+    "Space, Enter or arrow keys open; arrows move; type-ahead jumps; Escape closes and returns focus",
+    "Label, hint and error are connected through the Field; error sets aria-invalid",
+    "Hidden native input participates in form submission and required validation",
+    "Popup scale-in is removed under reduced motion"
+  ],
+  "notes": [
+    "Popup uses bg-popover plus shadow-overlay and a 1px border, no blur",
+    "Keep descriptions to one short line; they are for disambiguation, not documentation",
+    "alignItemWithTrigger is off so the popup sits below the trigger like a menu; turn it on for the native-macOS feel",
+    "Quiet by design; do not colour individual options"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "requires": ["text-field"],
+  "source": {
+    "kind": "adapted",
+    "name": "coss ui (Origin UI) on Base UI",
+    "url": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "author": "coss.com and Origin UI",
+    "files": ["apps/ui/registry/default/ui/select.tsx"]
+  },
+  "status": "stable"
+}

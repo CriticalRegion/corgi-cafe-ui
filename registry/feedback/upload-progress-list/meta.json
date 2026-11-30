@@ -1,0 +1,41 @@
+{
+  "id": "upload-progress-list",
+  "name": "Upload progress list",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "A multi-file upload or batch-job list where every row has its own honest state (queued, uploading, processing, done, failed) with cancel, retry and remove, plus one polite summary line.",
+  "tags": ["upload", "progress", "files", "queue", "batch", "job list", "retry"],
+  "useWhen": [
+    "Drag-and-drop or multi-file uploads where users need per-file status and recovery",
+    "A batch of background jobs (exports, imports, renders) that finish independently",
+    "Any list where one item can fail without failing the rest"
+  ],
+  "avoidWhen": [
+    "A single job with named steps: use progress-status",
+    "A single quick upload: show a button loading state",
+    "The drop zone itself or file picking: use a forms file-upload entry, then feed this list"
+  ],
+  "states": ["queued", "uploading (determinate)", "processing (indeterminate)", "done", "error with retry", "cancel", "remove", "all done"],
+  "a11y": [
+    "Each active row has a Radix role=progressbar with a label naming the file and aria-valuetext in words",
+    "Processing and queued rows omit aria-valuenow rather than reporting a made-up percentage",
+    "The summary is the only live region (role=status) and changes when a file finishes or fails, not on every percent",
+    "Every icon button has an aria-label that names the file; focus is never moved when rows change",
+    "Bar width transition and processing pulse stop under reduced motion"
+  ],
+  "notes": [
+    "Show bytes sent of total and a speed only when you really measure them",
+    "Errors say why in the row (Rejected: file exceeds the 10 MB CSV limit), and Retry sits where Cancel was",
+    "Cap concurrent uploads at 2 to 4 and let the rest sit in queued: the list then tells the truth about waiting",
+    "Depends on progress-status for its Spinner; inline it if you copy this on its own"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "studio"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": ["button", "progress-status"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

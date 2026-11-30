@@ -1,0 +1,2861 @@
+{
+  "$comment": "Source of truth for docs/3D_SOURCES.md. Edit by hand, then run npm run 3d-sources. Repo numbers come from --refresh.",
+  "checked": "2026-11-30",
+  "legend": {
+    "yes": "Permissive licence: may be copied with attribution.",
+    "verify": "Custom, per-item or unclear terms: read before shipping.",
+    "no": "GPL family: don't copy into a closed project.",
+    "cc0": "Public domain assets: use freely, no credit needed.",
+    "credit": "Free with credit to the author (CC-BY).",
+    "free": "Free software you run, not copy.",
+    "paid": "Paid.",
+    "link": "Reference, learning or inspiration."
+  },
+  "guide": [
+    {
+      "id": "direction",
+      "title": "Art direction first",
+      "points": [
+        "Decide the one thing the 3D shows that a picture can't (the product from every side, the place, the shape of the data). If there isn't one, use 2D.",
+        "Pick one style and hold it: realistic PBR, stylised or toon, clean low-poly, or abstract shader. Mixing them is the fastest route to slop.",
+        "Collect three reference sites or renders (Awwwards WebGL, Codrops, Poly Haven renders) and match their lighting and restraint, not their effects."
+      ]
+    },
+    {
+      "id": "modelling",
+      "title": "Models made for the web",
+      "points": [
+        "Triangle budgets: hero object 50k to 150k, product 20k to 100k, background props under 5k. Use LODs or instancing for anything repeated.",
+        "Real-world scale in metres, origin at the base, transforms applied, Y up when exported, clean names for every mesh and material.",
+        "UV-unwrap and bake: ambient occlusion and normal maps carry detail that triangles can't afford.",
+        "Textures at 1K to 2K (4K only for the hero), packed ORM maps (occlusion, roughness, metalness), then KTX2. Export GLB from Blender and inspect it in gltf.report before it touches the code."
+      ]
+    },
+    {
+      "id": "light",
+      "title": "Lighting",
+      "points": [
+        "Environment light (HDRI or lightformers) for reflections and fill, one key light for shape and shadow, optionally a rim light to separate the subject from the background.",
+        "Bake lightmaps for static scenes: baked light looks better and costs nothing at runtime.",
+        "Keep exposure honest: no blown-out highlights or crushed blacks; check with tone mapping on."
+      ]
+    },
+    {
+      "id": "materials",
+      "title": "Materials",
+      "points": [
+        "Roughness varies across real surfaces; metalness is 0 or 1, rarely in between.",
+        "Keep albedo between dark grey and off-white (roughly 30 to 240 in sRGB): pure black and pure white look fake under light.",
+        "Glass, clearcoat and transmission are expensive and loud: one hero material, not every surface."
+      ]
+    },
+    {
+      "id": "camera",
+      "title": "Camera and composition",
+      "points": [
+        "Narrow field of view (25 to 35°) for objects, wider only for spaces. Frame the subject with margin and leave room for the page's text.",
+        "Limit the orbit to angles that look good, add damping, turn zoom off unless zoom is the task, and give a way back to the start view.",
+        "Camera moves follow easing curves and have a reason (revealing a feature, following the story)."
+      ]
+    },
+    {
+      "id": "motion",
+      "title": "Motion",
+      "points": [
+        "Idle motion is subtle (a slow float, a gentle turntable), never a constant fast spin.",
+        "Interactive motion is damped or spring-based so it feels physical.",
+        "Under reduced motion: no auto-rotation, no camera flights; instant state changes."
+      ]
+    },
+    {
+      "id": "performance",
+      "title": "Performance budget",
+      "points": [
+        "Hero scene under 5 MB on the wire, under 100 draw calls, 60 fps on a mid-range laptop and a three-year-old phone.",
+        "Compress geometry (Draco or meshopt) and textures (KTX2), instance repeated meshes, render on demand, pause off-screen, step down resolution on slow devices.",
+        "Measure: r3f-perf or Spector.js for draw calls and frame time; test on Safari iOS and a low-end Android, not just your laptop."
+      ]
+    },
+    {
+      "id": "integration",
+      "title": "Fitting the page and accessibility",
+      "points": [
+        "The canvas sits in the layout with the theme's colours; text goes on solid panels, never over the scene.",
+        "A poster image of the finished scene shows at once; the model loads behind it with a progress value.",
+        "Label the scene for screen readers, keep keyboard controls for anything interactive, and never capture page scroll or pinch unless 3D is the task."
+      ]
+    },
+    {
+      "id": "qa",
+      "title": "Before you ship",
+      "points": [
+        "Run the anti-slop checklist (npm run 3d -- --checklist).",
+        "Screenshot it next to your references: if it looks like a demo and they look like a photo, fix lighting and materials first.",
+        "Check loading on a slow connection, reduced motion on, a phone in portrait, and a browser without WebGL (show the poster)."
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": "product",
+      "name": "Products and e-commerce",
+      "use": "Turn a product, place it in the room with AR, show variants.",
+      "do": [
+        "Use a real, compressed model and a poster from the same angle",
+        "Neutral studio light and a soft shadow",
+        "AR on phones (USDZ for iOS)"
+      ],
+      "dont": [
+        "Dramatic coloured lights that change the product's colour",
+        "Zoom that fights page scroll"
+      ],
+      "approach": "model-viewer for speed and AR; R3F with scene-stage when it must match a custom design.",
+      "registry": "product-viewer",
+      "sources": [
+        {
+          "name": "google/model-viewer",
+          "url": "https://github.com/google/model-viewer",
+          "repo": "google/model-viewer"
+        },
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        },
+        {
+          "name": "pmndrs/gltfjsx",
+          "url": "https://github.com/pmndrs/gltfjsx",
+          "repo": "pmndrs/gltfjsx"
+        },
+        {
+          "name": "KhronosGroup/glTF-Sample-Assets",
+          "url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+          "repo": "KhronosGroup/glTF-Sample-Assets"
+        },
+        {
+          "name": "donmccurdy/glTF-Transform",
+          "url": "https://github.com/donmccurdy/glTF-Transform",
+          "repo": "donmccurdy/glTF-Transform"
+        }
+      ]
+    },
+    {
+      "id": "hero",
+      "name": "Brand hero object",
+      "use": "One 3D object as the landing page's single expressive moment.",
+      "do": [
+        "One object, one idea, studio or HDRI light",
+        "Gentle float or slow turntable",
+        "Subtle post: bloom only on emissive, a little grain"
+      ],
+      "dont": [
+        "Full-screen canvas behind the headline",
+        "Several effects at once"
+      ],
+      "approach": "scene-stage with your model; add Float, MeshTransmissionMaterial and light post-processing.",
+      "registry": "scene-stage",
+      "sources": [
+        {
+          "name": "pmndrs/react-three-fiber",
+          "url": "https://github.com/pmndrs/react-three-fiber",
+          "repo": "pmndrs/react-three-fiber"
+        },
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        },
+        {
+          "name": "pmndrs/react-postprocessing",
+          "url": "https://github.com/pmndrs/react-postprocessing",
+          "repo": "pmndrs/react-postprocessing"
+        },
+        {
+          "name": "N8python/n8ao",
+          "url": "https://github.com/N8python/n8ao",
+          "repo": "N8python/n8ao"
+        },
+        {
+          "name": "pmndrs/math",
+          "url": "https://github.com/pmndrs/math",
+          "repo": "pmndrs/math"
+        }
+      ]
+    },
+    {
+      "id": "globe",
+      "name": "Globes and reach",
+      "use": "Locations, routes and coverage on a globe.",
+      "do": [
+        "Few, meaningful arcs and markers",
+        "Theme colours for land and markers",
+        "Pause rotation off-screen"
+      ],
+      "dont": [
+        "Hundreds of arcs that become noise",
+        "A globe when a flat map reads better"
+      ],
+      "approach": "cobe (registry globe) for a light dotted globe; globe.gl for data-heavy globes; CesiumJS for real terrain.",
+      "registry": "globe",
+      "sources": [
+        {
+          "name": "shuding/cobe",
+          "url": "https://github.com/shuding/cobe",
+          "repo": "shuding/cobe"
+        },
+        {
+          "name": "vasturiano/globe.gl",
+          "url": "https://github.com/vasturiano/globe.gl",
+          "repo": "vasturiano/globe.gl"
+        },
+        {
+          "name": "vasturiano/react-globe.gl",
+          "url": "https://github.com/vasturiano/react-globe.gl",
+          "repo": "vasturiano/react-globe.gl"
+        },
+        {
+          "name": "CesiumGS/cesium",
+          "url": "https://github.com/CesiumGS/cesium",
+          "repo": "CesiumGS/cesium"
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "name": "Maps, cities and architecture",
+      "use": "Buildings, sites, BIM models and streets in 3D.",
+      "do": [
+        "Directional light with shadows and ambient occlusion",
+        "Fog for depth, few HTML labels",
+        "Real data (OpenStreetMap, 3D Tiles, IFC)"
+      ],
+      "dont": [
+        "Flat-shaded extrusions in neon colours",
+        "Labels on every building"
+      ],
+      "approach": "deck.gl lighting over MapLibre, 3D Tiles for photographic detail, That Open Engine for IFC/BIM models.",
+      "sources": [
+        {
+          "name": "visgl/deck.gl",
+          "url": "https://github.com/visgl/deck.gl",
+          "repo": "visgl/deck.gl"
+        },
+        {
+          "name": "maplibre/maplibre-gl-js",
+          "url": "https://github.com/maplibre/maplibre-gl-js",
+          "repo": "maplibre/maplibre-gl-js"
+        },
+        {
+          "name": "NASA-AMMOS/3DTilesRendererJS",
+          "url": "https://github.com/NASA-AMMOS/3DTilesRendererJS",
+          "repo": "NASA-AMMOS/3DTilesRendererJS"
+        },
+        {
+          "name": "CesiumGS/cesium",
+          "url": "https://github.com/CesiumGS/cesium",
+          "repo": "CesiumGS/cesium"
+        },
+        {
+          "name": "ThatOpen/engine_components",
+          "url": "https://github.com/ThatOpen/engine_components",
+          "repo": "ThatOpen/engine_components"
+        },
+        {
+          "name": "pascalorg/editor",
+          "url": "https://github.com/pascalorg/editor",
+          "repo": "pascalorg/editor"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "name": "3D data visualisation",
+      "use": "Networks, flows and multi-dimensional data.",
+      "do": [
+        "A clear reason the third dimension helps",
+        "Interaction to isolate and label",
+        "A 2D fallback view"
+      ],
+      "dont": [
+        "3D bar charts (they distort comparison)",
+        "Auto-rotating data people need to read"
+      ],
+      "approach": "3d-force-graph for networks; deck.gl for geographic and big data; Plotly for scientific 3D plots.",
+      "sources": [
+        {
+          "name": "vasturiano/3d-force-graph",
+          "url": "https://github.com/vasturiano/3d-force-graph",
+          "repo": "vasturiano/3d-force-graph"
+        },
+        {
+          "name": "vasturiano/react-force-graph",
+          "url": "https://github.com/vasturiano/react-force-graph",
+          "repo": "vasturiano/react-force-graph"
+        },
+        {
+          "name": "visgl/deck.gl",
+          "url": "https://github.com/visgl/deck.gl",
+          "repo": "visgl/deck.gl"
+        },
+        {
+          "name": "plotly/plotly.js",
+          "url": "https://github.com/plotly/plotly.js",
+          "repo": "plotly/plotly.js"
+        }
+      ]
+    },
+    {
+      "id": "scroll",
+      "name": "Scroll-driven and cinematic",
+      "use": "The camera or object moves with the story as the reader scrolls.",
+      "do": [
+        "Keyframe the camera like a film (Theatre.js)",
+        "Each scroll beat has one change",
+        "Text panels alongside, not on top"
+      ],
+      "dont": [
+        "Scroll-jacking that changes scroll speed",
+        "Long scenes with no way to skip"
+      ],
+      "approach": "drei ScrollControls or GSAP ScrollTrigger driving the camera, authored in Theatre.js, with Lenis smooth scroll.",
+      "registry": "smooth-scroll",
+      "sources": [
+        {
+          "name": "theatre-js/theatre",
+          "url": "https://github.com/theatre-js/theatre",
+          "repo": "theatre-js/theatre"
+        },
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        },
+        {
+          "name": "greensock/GSAP",
+          "url": "https://github.com/greensock/GSAP",
+          "repo": "greensock/GSAP"
+        },
+        {
+          "name": "darkroomengineering/lenis",
+          "url": "https://github.com/darkroomengineering/lenis",
+          "repo": "darkroomengineering/lenis"
+        }
+      ]
+    },
+    {
+      "id": "games",
+      "name": "Games, physics and playful worlds",
+      "use": "Drivable, walkable or physics-based scenes and portfolios.",
+      "do": [
+        "A character or vehicle controller that feels good first",
+        "Stylised, consistent assets (Kenney, Quaternius)",
+        "Clear goal within seconds"
+      ],
+      "dont": [
+        "Unbounded worlds with nothing to do",
+        "Heavy physics on phones"
+      ],
+      "approach": "R3F with react-three-rapier and ecctrl; PlayCanvas or Babylon.js for bigger games.",
+      "sources": [
+        {
+          "name": "pmndrs/react-three-rapier",
+          "url": "https://github.com/pmndrs/react-three-rapier",
+          "repo": "pmndrs/react-three-rapier"
+        },
+        {
+          "name": "pmndrs/ecctrl",
+          "url": "https://github.com/pmndrs/ecctrl",
+          "repo": "pmndrs/ecctrl"
+        },
+        {
+          "name": "dimforge/rapier.js",
+          "url": "https://github.com/dimforge/rapier.js",
+          "repo": "dimforge/rapier.js"
+        },
+        {
+          "name": "pmndrs/cannon-es",
+          "url": "https://github.com/pmndrs/cannon-es",
+          "repo": "pmndrs/cannon-es"
+        },
+        {
+          "name": "playcanvas/engine",
+          "url": "https://github.com/playcanvas/engine",
+          "repo": "playcanvas/engine"
+        },
+        {
+          "name": "KilledByAPixel/LittleJS",
+          "url": "https://github.com/KilledByAPixel/LittleJS",
+          "repo": "KilledByAPixel/LittleJS"
+        }
+      ]
+    },
+    {
+      "id": "avatars",
+      "name": "Avatars and characters",
+      "use": "A character that talks, reacts or guides.",
+      "do": [
+        "Rigged models (VRM, Mixamo animations)",
+        "Idle animation and blinking so it feels alive",
+        "Lip-sync only if voice is the feature"
+      ],
+      "dont": [
+        "Uncanny half-realistic faces",
+        "Characters that block the content"
+      ],
+      "approach": "three-vrm for VRM avatars, Mixamo for animation clips, TalkingHead for lip-synced speaking avatars.",
+      "sources": [
+        {
+          "name": "pixiv/three-vrm",
+          "url": "https://github.com/pixiv/three-vrm",
+          "repo": "pixiv/three-vrm"
+        },
+        {
+          "name": "met4citizen/TalkingHead",
+          "url": "https://github.com/met4citizen/TalkingHead",
+          "repo": "met4citizen/TalkingHead"
+        }
+      ]
+    },
+    {
+      "id": "configurator",
+      "name": "Configurators",
+      "use": "Change colours, materials or parts live.",
+      "do": [
+        "Model built with swappable named meshes and materials",
+        "Instant swaps, preloaded variants",
+        "Summary and price outside the canvas"
+      ],
+      "dont": [
+        "Re-downloading the model for each variant",
+        "Options only visible in 3D"
+      ],
+      "approach": "gltfjsx turns the model into components; drive materials from React state.",
+      "sources": [
+        {
+          "name": "pmndrs/gltfjsx",
+          "url": "https://github.com/pmndrs/gltfjsx",
+          "repo": "pmndrs/gltfjsx"
+        },
+        {
+          "name": "pmndrs/react-three-fiber",
+          "url": "https://github.com/pmndrs/react-three-fiber",
+          "repo": "pmndrs/react-three-fiber"
+        },
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        }
+      ]
+    },
+    {
+      "id": "splats",
+      "name": "Splats, scans and photogrammetry",
+      "use": "Photographic 3D of real places and objects.",
+      "do": [
+        "Capture with steady, overlapping photos or video",
+        "Crop and clean the splat (SuperSplat)",
+        "Constrain the camera to where the capture is good"
+      ],
+      "dont": [
+        "Letting people fly behind the captured area",
+        "Huge uncompressed splats"
+      ],
+      "approach": "Train locally with Brush or ooosplat, clean in SuperSplat, show with Spark or GaussianSplats3D.",
+      "sources": [
+        {
+          "name": "sparkjsdev/spark",
+          "url": "https://github.com/sparkjsdev/spark",
+          "repo": "sparkjsdev/spark"
+        },
+        {
+          "name": "mkkellogg/GaussianSplats3D",
+          "url": "https://github.com/mkkellogg/GaussianSplats3D",
+          "repo": "mkkellogg/GaussianSplats3D"
+        },
+        {
+          "name": "playcanvas/supersplat",
+          "url": "https://github.com/playcanvas/supersplat",
+          "repo": "playcanvas/supersplat"
+        },
+        {
+          "name": "ArthurBrussee/brush",
+          "url": "https://github.com/ArthurBrussee/brush",
+          "repo": "ArthurBrussee/brush"
+        },
+        {
+          "name": "ooolabdev/ooosplat",
+          "url": "https://github.com/ooolabdev/ooosplat",
+          "repo": "ooolabdev/ooosplat"
+        },
+        {
+          "name": "nerfstudio-project/gsplat",
+          "url": "https://github.com/nerfstudio-project/gsplat",
+          "repo": "nerfstudio-project/gsplat"
+        }
+      ]
+    },
+    {
+      "id": "xr",
+      "name": "WebXR and AR",
+      "use": "Place objects in the room or step into a scene.",
+      "do": [
+        "AR quick-look for products first; full WebXR only if presence matters",
+        "Real-world scale",
+        "Comfortable movement (teleport, no forced motion)"
+      ],
+      "dont": [
+        "Requiring a headset for the core demo",
+        "Text that's tiny in VR"
+      ],
+      "approach": "model-viewer for AR placement; @react-three/xr for WebXR; MindAR or AR.js for image tracking.",
+      "sources": [
+        {
+          "name": "pmndrs/xr",
+          "url": "https://github.com/pmndrs/xr",
+          "repo": "pmndrs/xr"
+        },
+        {
+          "name": "google/model-viewer",
+          "url": "https://github.com/google/model-viewer",
+          "repo": "google/model-viewer"
+        },
+        {
+          "name": "aframevr/aframe",
+          "url": "https://github.com/aframevr/aframe",
+          "repo": "aframevr/aframe"
+        },
+        {
+          "name": "hiukim/mind-ar-js",
+          "url": "https://github.com/hiukim/mind-ar-js",
+          "repo": "hiukim/mind-ar-js"
+        },
+        {
+          "name": "AR-js-org/AR.js",
+          "url": "https://github.com/AR-js-org/AR.js",
+          "repo": "AR-js-org/AR.js"
+        },
+        {
+          "name": "immersive-web/webxr-samples",
+          "url": "https://github.com/immersive-web/webxr-samples",
+          "repo": "immersive-web/webxr-samples"
+        }
+      ]
+    },
+    {
+      "id": "procedural",
+      "name": "Generative and procedural",
+      "use": "Shapes, terrain and art generated in code.",
+      "do": [
+        "Seeded randomness so a good result is reproducible",
+        "A limited palette from the theme",
+        "Noise layered at a few scales"
+      ],
+      "dont": [
+        "Rainbow random colours",
+        "Infinite variety with no composition"
+      ],
+      "approach": "Noise libraries and custom shader materials on three.js; MeshLine for lines.",
+      "sources": [
+        {
+          "name": "jwagner/simplex-noise.js",
+          "url": "https://github.com/jwagner/simplex-noise.js",
+          "repo": "jwagner/simplex-noise.js"
+        },
+        {
+          "name": "FarazzShaikh/THREE-CustomShaderMaterial",
+          "url": "https://github.com/FarazzShaikh/THREE-CustomShaderMaterial",
+          "repo": "FarazzShaikh/THREE-CustomShaderMaterial"
+        },
+        {
+          "name": "FarazzShaikh/glNoise",
+          "url": "https://github.com/FarazzShaikh/glNoise",
+          "repo": "FarazzShaikh/glNoise"
+        },
+        {
+          "name": "hughsk/glsl-noise",
+          "url": "https://github.com/hughsk/glsl-noise",
+          "repo": "hughsk/glsl-noise"
+        },
+        {
+          "name": "pmndrs/meshline",
+          "url": "https://github.com/pmndrs/meshline",
+          "repo": "pmndrs/meshline"
+        }
+      ]
+    },
+    {
+      "id": "shaders",
+      "name": "Particles, shaders and backgrounds",
+      "use": "Living gradients, fluids and particle fields.",
+      "do": [
+        "Slow, low-contrast motion behind content",
+        "Theme colours as uniforms",
+        "Pause off-screen"
+      ],
+      "dont": [
+        "Shadertoy code without checking its licence (often non-commercial)",
+        "Text straight on a busy shader"
+      ],
+      "approach": "Paper Shaders (registry shader-gradient), shaders' WebGPU components, Vanta presets, LYGIA functions (non-commercial unless licensed).",
+      "registry": "shader-gradient",
+      "sources": [
+        {
+          "name": "paper-design/shaders",
+          "url": "https://github.com/paper-design/shaders",
+          "repo": "paper-design/shaders"
+        },
+        {
+          "name": "shader-effects-inc/shaders",
+          "url": "https://github.com/shader-effects-inc/shaders",
+          "repo": "shader-effects-inc/shaders"
+        },
+        {
+          "name": "tengbao/vanta",
+          "url": "https://github.com/tengbao/vanta",
+          "repo": "tengbao/vanta"
+        },
+        {
+          "name": "patriciogonzalezvivo/lygia",
+          "url": "https://github.com/patriciogonzalezvivo/lygia",
+          "repo": "patriciogonzalezvivo/lygia"
+        },
+        {
+          "name": "PavelDoGreat/WebGL-Fluid-Simulation",
+          "url": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
+          "repo": "PavelDoGreat/WebGL-Fluid-Simulation"
+        }
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Science and medicine",
+      "use": "Molecules, proteins, brain scans and volume data.",
+      "do": [
+        "Domain-standard viewers (people trust them)",
+        "Colour schemes from the field",
+        "Labels and measurement tools"
+      ],
+      "dont": [
+        "Decorative molecules that aren't the real structure",
+        "Inventing a custom renderer"
+      ],
+      "approach": "Mol* or NGL for proteins, 3Dmol.js for molecules, NiiVue for medical imaging, vtk.js for volumes.",
+      "sources": [
+        {
+          "name": "molstar/molstar",
+          "url": "https://github.com/molstar/molstar",
+          "repo": "molstar/molstar"
+        },
+        {
+          "name": "nglviewer/ngl",
+          "url": "https://github.com/nglviewer/ngl",
+          "repo": "nglviewer/ngl"
+        },
+        {
+          "name": "3dmol/3Dmol.js",
+          "url": "https://github.com/3dmol/3Dmol.js",
+          "repo": "3dmol/3Dmol.js"
+        },
+        {
+          "name": "niivue/niivue",
+          "url": "https://github.com/niivue/niivue",
+          "repo": "niivue/niivue"
+        },
+        {
+          "name": "Kitware/vtk-js",
+          "url": "https://github.com/Kitware/vtk-js",
+          "repo": "Kitware/vtk-js"
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "name": "Space and astronomy",
+      "use": "Planets, orbits, satellites and sky maps.",
+      "do": [
+        "Real scale shown honestly (or say it isn't)",
+        "NASA textures and data",
+        "Time controls"
+      ],
+      "dont": [
+        "Starfield noise with no information"
+      ],
+      "approach": "CesiumJS for Earth and satellites; three.js with NASA textures for planets; d3-celestial for sky maps.",
+      "sources": [
+        {
+          "name": "CesiumGS/cesium",
+          "url": "https://github.com/CesiumGS/cesium",
+          "repo": "CesiumGS/cesium"
+        },
+        {
+          "name": "ofrohn/d3-celestial",
+          "url": "https://github.com/ofrohn/d3-celestial",
+          "repo": "ofrohn/d3-celestial"
+        },
+        {
+          "name": "NASA-AMMOS/3DTilesRendererJS",
+          "url": "https://github.com/NASA-AMMOS/3DTilesRendererJS",
+          "repo": "NASA-AMMOS/3DTilesRendererJS"
+        }
+      ]
+    },
+    {
+      "id": "tours",
+      "name": "Interiors, real estate and tours",
+      "use": "Walk through rooms or look around a panorama.",
+      "do": [
+        "Panoramas for quick wins; 3D only with good scans",
+        "Hotspots with clear labels",
+        "Floor plan alongside"
+      ],
+      "dont": [
+        "Free-flying cameras indoors",
+        "Low-resolution panoramas"
+      ],
+      "approach": "Pannellum or Photo Sphere Viewer for 360° panoramas; splats or Pascal Editor for full 3D interiors.",
+      "sources": [
+        {
+          "name": "mpetroff/pannellum",
+          "url": "https://github.com/mpetroff/pannellum",
+          "repo": "mpetroff/pannellum"
+        },
+        {
+          "name": "mistic100/Photo-Sphere-Viewer",
+          "url": "https://github.com/mistic100/Photo-Sphere-Viewer",
+          "repo": "mistic100/Photo-Sphere-Viewer"
+        },
+        {
+          "name": "pascalorg/editor",
+          "url": "https://github.com/pascalorg/editor",
+          "repo": "pascalorg/editor"
+        }
+      ]
+    },
+    {
+      "id": "type",
+      "name": "3D typography",
+      "use": "Headlines and logos with depth.",
+      "do": [
+        "Use the brand's font converted to 3D or SDF text",
+        "Bevel and material subtle",
+        "Short words only"
+      ],
+      "dont": [
+        "Extruded chrome text with rainbow lighting",
+        "Body text in 3D"
+      ],
+      "approach": "drei Text3D and Text (troika SDF text) for crisp type.",
+      "sources": [
+        {
+          "name": "protectwise/troika",
+          "url": "https://github.com/protectwise/troika",
+          "repo": "protectwise/troika"
+        },
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        }
+      ]
+    },
+    {
+      "id": "spatial-ui",
+      "name": "Spatial UI",
+      "use": "Interfaces inside 3D scenes (menus, panels, labels).",
+      "do": [
+        "Real layout (flexbox) instead of hand-placed planes",
+        "HTML overlays for text-heavy UI",
+        "Readable size and contrast"
+      ],
+      "dont": [
+        "Tiny text on angled planes"
+      ],
+      "approach": "pmndrs/uikit for flexbox UI in 3D; drei Html for DOM overlays.",
+      "sources": [
+        {
+          "name": "pmndrs/uikit",
+          "url": "https://github.com/pmndrs/uikit",
+          "repo": "pmndrs/uikit"
+        },
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        }
+      ]
+    },
+    {
+      "id": "ai-3d",
+      "name": "AI-generated 3D",
+      "use": "Text- or image-to-3D models, and agents that write scenes.",
+      "do": [
+        "Use generated meshes as drafts: retopologise, re-texture and compress",
+        "Check each model's licence",
+        "Keep a consistent style across generated assets"
+      ],
+      "dont": [
+        "Shipping raw generated meshes (lumpy, huge, odd textures)",
+        "Assuming generated assets are licence-free"
+      ],
+      "approach": "TRELLIS or TripoSR to draft a model from an image, clean up in Blender, compress with glTF-Transform; img2threejs and 3D skills help agents write scenes.",
+      "sources": [
+        {
+          "name": "microsoft/TRELLIS",
+          "url": "https://github.com/microsoft/TRELLIS",
+          "repo": "microsoft/TRELLIS"
+        },
+        {
+          "name": "VAST-AI-Research/TripoSR",
+          "url": "https://github.com/VAST-AI-Research/TripoSR",
+          "repo": "VAST-AI-Research/TripoSR"
+        },
+        {
+          "name": "Tencent-Hunyuan/Hunyuan3D-2",
+          "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+          "repo": "Tencent-Hunyuan/Hunyuan3D-2"
+        },
+        {
+          "name": "xxlong0/Wonder3D",
+          "url": "https://github.com/xxlong0/Wonder3D",
+          "repo": "xxlong0/Wonder3D"
+        },
+        {
+          "name": "img2threejs/img2threejs",
+          "url": "https://github.com/img2threejs/img2threejs",
+          "repo": "img2threejs/img2threejs"
+        },
+        {
+          "name": "viettranx/3dviz-pro-max",
+          "url": "https://github.com/viettranx/3dviz-pro-max",
+          "repo": "viettranx/3dviz-pro-max"
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "name": "Audio-reactive",
+      "use": "Visuals that respond to music or voice.",
+      "do": [
+        "Smooth the analyser data so motion isn't jittery",
+        "React to a few bands, not every frequency",
+        "Sound always user-started"
+      ],
+      "dont": [
+        "Autoplaying audio",
+        "Strobing visuals"
+      ],
+      "approach": "Web Audio AnalyserNode feeding uniforms; Tone.js for synthesis and timing.",
+      "sources": [
+        {
+          "name": "Tonejs/Tone.js",
+          "url": "https://github.com/Tonejs/Tone.js",
+          "repo": "Tonejs/Tone.js"
+        },
+        {
+          "name": "mrdoob/three.js",
+          "url": "https://github.com/mrdoob/three.js",
+          "repo": "mrdoob/three.js"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "light",
+      "problem": "Lit only by an ambient light and one point light, so everything looks flat and grey.",
+      "fix": "Light it like a photo: an environment map (HDRI) for reflections and fill, plus one key light for direction. drei's <Environment preset> or a Poly Haven HDRI.",
+      "tools": [
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        },
+        {
+          "name": "polyhaven.com",
+          "url": "https://polyhaven.com/hdris"
+        }
+      ]
+    },
+    {
+      "id": "tone",
+      "problem": "Washed-out or neon colours: no tone mapping and the wrong colour space.",
+      "fix": "Use ACES Filmic or AgX tone mapping, sRGB output, and mark colour textures as sRGB. R3F sets good defaults; don't undo them.",
+      "tools": [
+        {
+          "name": "mrdoob/three.js",
+          "url": "https://github.com/mrdoob/three.js",
+          "repo": "mrdoob/three.js"
+        }
+      ]
+    },
+    {
+      "id": "ground",
+      "problem": "Objects float with no contact with anything.",
+      "fix": "Ground them: contact shadows, soft accumulated shadows or ambient occlusion (N8AO, SSAO).",
+      "tools": [
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        },
+        {
+          "name": "pmndrs/postprocessing",
+          "url": "https://github.com/pmndrs/postprocessing",
+          "repo": "pmndrs/postprocessing"
+        }
+      ]
+    },
+    {
+      "id": "plastic",
+      "problem": "Every surface is the same smooth plastic in a flat brand colour.",
+      "fix": "Vary roughness and metalness, use real PBR textures (ambientCG, Poly Haven), and keep glass and clearcoat for one hero material.",
+      "tools": [
+        {
+          "name": "ambientCG",
+          "url": "https://ambientcg.com/"
+        },
+        {
+          "name": "polyhaven.com",
+          "url": "https://polyhaven.com/textures"
+        }
+      ]
+    },
+    {
+      "id": "primitives",
+      "problem": "Boxes, spheres and torus knots standing in for content.",
+      "fix": "Use a real model: a designed glTF, a CC0 asset (Poly Haven, Kenney, Quaternius) or a photogrammetry scan or splat of the real thing.",
+      "tools": [
+        {
+          "name": "polyhaven.com",
+          "url": "https://polyhaven.com/models"
+        },
+        {
+          "name": "Kenney",
+          "url": "https://kenney.nl/assets"
+        }
+      ]
+    },
+    {
+      "id": "purpose",
+      "problem": "A spinning object that says nothing (the spinning cube).",
+      "fix": "3D must show something you can't show flat: the product from every side, the place, the data's shape. Otherwise use a 2D visual.",
+      "tools": []
+    },
+    {
+      "id": "camera",
+      "problem": "Wide-angle distortion and a free orbit that lets people lose the subject.",
+      "fix": "Narrow field of view (25 to 35° for products), framed composition, orbit limits, damping, and a reset.",
+      "tools": [
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "problem": "Bloom on everything, chromatic aberration, heavy vignette.",
+      "fix": "Post-processing with restraint: bloom only on emissive parts, light grain, subtle vignette, SMAA. Nothing that reads as a filter.",
+      "tools": [
+        {
+          "name": "pmndrs/react-postprocessing",
+          "url": "https://github.com/pmndrs/react-postprocessing",
+          "repo": "pmndrs/react-postprocessing"
+        }
+      ]
+    },
+    {
+      "id": "aliasing",
+      "problem": "Jagged edges and shimmering lines.",
+      "fix": "Antialias (or SMAA/FXAA), clamp device pixel ratio to [1, 2], and use mipmapped, compressed textures.",
+      "tools": [
+        {
+          "name": "mrdoob/three.js",
+          "url": "https://github.com/mrdoob/three.js",
+          "repo": "mrdoob/three.js"
+        }
+      ]
+    },
+    {
+      "id": "perf",
+      "problem": "Fans spin and phones stutter: a 40 MB model, thousands of draw calls.",
+      "fix": "Compress (Draco or meshopt geometry, KTX2 textures) with glTF-Transform, instance repeated meshes, render on demand, pause off-screen, and step down on weak GPUs (detect-gpu).",
+      "tools": [
+        {
+          "name": "donmccurdy/glTF-Transform",
+          "url": "https://github.com/donmccurdy/glTF-Transform",
+          "repo": "donmccurdy/glTF-Transform"
+        },
+        {
+          "name": "zeux/meshoptimizer",
+          "url": "https://github.com/zeux/meshoptimizer",
+          "repo": "zeux/meshoptimizer"
+        },
+        {
+          "name": "pmndrs/detect-gpu",
+          "url": "https://github.com/pmndrs/detect-gpu",
+          "repo": "pmndrs/detect-gpu"
+        }
+      ]
+    },
+    {
+      "id": "loading",
+      "problem": "A blank box, then everything pops in.",
+      "fix": "Show a poster image of the scene immediately, load with Suspense and a real progress value, and keep the layout fixed.",
+      "tools": [
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "problem": "A full-screen canvas that ignores the page's design.",
+      "fix": "Take colours from the theme tokens, put the canvas in the layout (not always full-bleed), and put text on solid panels, never straight on the scene.",
+      "tools": []
+    },
+    {
+      "id": "mobile",
+      "problem": "Scroll-jacking and a heavy scene on phones.",
+      "fix": "Smaller or static fallback on phones, don't capture vertical scroll or pinch unless the 3D is the task, larger touch targets for 3D controls.",
+      "tools": []
+    },
+    {
+      "id": "a11y",
+      "problem": "Auto-rotation forever and no text alternative.",
+      "fix": "Stop auto-motion under reduced motion, describe the scene in text (aria-label or a caption), keyboard controls for anything interactive.",
+      "tools": []
+    },
+    {
+      "id": "maps",
+      "problem": "Extruded city blocks with flat shading look like a 2010 demo.",
+      "fix": "Light the city: directional light with shadows and ambient occlusion (deck.gl LightingEffect, Mapbox GL v3 lights and AO), vertical gradients on MapLibre extrusions, fog for depth, or real 3D Tiles for photographic detail. Keep labels few and in HTML.",
+      "tools": [
+        {
+          "name": "visgl/deck.gl",
+          "url": "https://github.com/visgl/deck.gl",
+          "repo": "visgl/deck.gl"
+        },
+        {
+          "name": "NASA-AMMOS/3DTilesRendererJS",
+          "url": "https://github.com/NASA-AMMOS/3DTilesRendererJS",
+          "repo": "NASA-AMMOS/3DTilesRendererJS"
+        },
+        {
+          "name": "CesiumGS/cesium",
+          "url": "https://github.com/CesiumGS/cesium",
+          "repo": "CesiumGS/cesium"
+        }
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "product-viewer",
+      "name": "Product viewer",
+      "what": "Show a product from every angle, with AR on phones.",
+      "approach": "<model-viewer> for the fastest good result (environment, shadows, AR, poster); R3F with drei's <Stage> when it must match a custom design.",
+      "sources": [
+        {
+          "name": "google/model-viewer",
+          "url": "https://github.com/google/model-viewer",
+          "repo": "google/model-viewer"
+        },
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        },
+        {
+          "name": "pmndrs/gltfjsx",
+          "url": "https://github.com/pmndrs/gltfjsx",
+          "repo": "pmndrs/gltfjsx"
+        }
+      ]
+    },
+    {
+      "id": "hero-object",
+      "name": "Hero object",
+      "what": "One beautiful 3D object in a landing hero.",
+      "approach": "R3F + drei: Environment, ContactShadows, Float for gentle motion, MeshTransmissionMaterial for glass. One object, one idea.",
+      "sources": [
+        {
+          "name": "pmndrs/react-three-fiber",
+          "url": "https://github.com/pmndrs/react-three-fiber",
+          "repo": "pmndrs/react-three-fiber"
+        },
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        },
+        {
+          "name": "pmndrs/react-postprocessing",
+          "url": "https://github.com/pmndrs/react-postprocessing",
+          "repo": "pmndrs/react-postprocessing"
+        }
+      ]
+    },
+    {
+      "id": "globe",
+      "name": "Globe",
+      "what": "Locations, routes or reach on a globe.",
+      "approach": "cobe for a light, dotted globe (the registry's globe); globe.gl for data-heavy globes with arcs and labels; CesiumJS for real terrain.",
+      "registry": "globe",
+      "sources": [
+        {
+          "name": "shuding/cobe",
+          "url": "https://github.com/shuding/cobe",
+          "repo": "shuding/cobe"
+        },
+        {
+          "name": "vasturiano/globe.gl",
+          "url": "https://github.com/vasturiano/globe.gl",
+          "repo": "vasturiano/globe.gl"
+        },
+        {
+          "name": "CesiumGS/cesium",
+          "url": "https://github.com/CesiumGS/cesium",
+          "repo": "CesiumGS/cesium"
+        }
+      ]
+    },
+    {
+      "id": "city-map",
+      "name": "3D city or street",
+      "what": "Buildings, sites or cases on a 3D map.",
+      "approach": "deck.gl with a LightingEffect and shadows over MapLibre; or MapLibre extrusions with vertical gradient, light and fog; or Google Photorealistic 3D Tiles through 3DTilesRendererJS when realism matters (needs an API key).",
+      "sources": [
+        {
+          "name": "visgl/deck.gl",
+          "url": "https://github.com/visgl/deck.gl",
+          "repo": "visgl/deck.gl"
+        },
+        {
+          "name": "maplibre/maplibre-gl-js",
+          "url": "https://github.com/maplibre/maplibre-gl-js",
+          "repo": "maplibre/maplibre-gl-js"
+        },
+        {
+          "name": "NASA-AMMOS/3DTilesRendererJS",
+          "url": "https://github.com/NASA-AMMOS/3DTilesRendererJS",
+          "repo": "NASA-AMMOS/3DTilesRendererJS"
+        }
+      ]
+    },
+    {
+      "id": "scroll-story",
+      "name": "Scroll-driven 3D story",
+      "what": "The camera or object moves as the reader scrolls.",
+      "approach": "drei ScrollControls, or GSAP ScrollTrigger driving the camera; author keyframes in Theatre.js.",
+      "sources": [
+        {
+          "name": "pmndrs/drei",
+          "url": "https://github.com/pmndrs/drei",
+          "repo": "pmndrs/drei"
+        },
+        {
+          "name": "theatre-js/theatre",
+          "url": "https://github.com/theatre-js/theatre",
+          "repo": "theatre-js/theatre"
+        }
+      ]
+    },
+    {
+      "id": "shader-background",
+      "name": "Shader background",
+      "what": "A living gradient, noise or particle field behind a hero.",
+      "approach": "Paper Shaders (the registry's shader-gradient) or shaders' WebGPU components; Vanta for quick presets.",
+      "registry": "shader-gradient",
+      "sources": [
+        {
+          "name": "paper-design/shaders",
+          "url": "https://github.com/paper-design/shaders",
+          "repo": "paper-design/shaders"
+        },
+        {
+          "name": "shader-effects-inc/shaders",
+          "url": "https://github.com/shader-effects-inc/shaders",
+          "repo": "shader-effects-inc/shaders"
+        },
+        {
+          "name": "tengbao/vanta",
+          "url": "https://github.com/tengbao/vanta",
+          "repo": "tengbao/vanta"
+        }
+      ]
+    },
+    {
+      "id": "splat",
+      "name": "Real place or object as a Gaussian splat",
+      "what": "Photographic 3D captured with a phone.",
+      "approach": "Capture with a phone app or video, train with Brush or ooosplat locally, edit in SuperSplat, show with Spark or GaussianSplats3D.",
+      "sources": [
+        {
+          "name": "sparkjsdev/spark",
+          "url": "https://github.com/sparkjsdev/spark",
+          "repo": "sparkjsdev/spark"
+        },
+        {
+          "name": "mkkellogg/GaussianSplats3D",
+          "url": "https://github.com/mkkellogg/GaussianSplats3D",
+          "repo": "mkkellogg/GaussianSplats3D"
+        },
+        {
+          "name": "playcanvas/supersplat",
+          "url": "https://github.com/playcanvas/supersplat",
+          "repo": "playcanvas/supersplat"
+        },
+        {
+          "name": "ArthurBrussee/brush",
+          "url": "https://github.com/ArthurBrussee/brush",
+          "repo": "ArthurBrussee/brush"
+        }
+      ]
+    },
+    {
+      "id": "data-viz",
+      "name": "3D data visualisation",
+      "what": "Networks, flows or terrain-like data in 3D.",
+      "approach": "3d-force-graph for networks; deck.gl for geographic and large data. Ask first whether 2D reads better.",
+      "sources": [
+        {
+          "name": "vasturiano/3d-force-graph",
+          "url": "https://github.com/vasturiano/3d-force-graph",
+          "repo": "vasturiano/3d-force-graph"
+        },
+        {
+          "name": "visgl/deck.gl",
+          "url": "https://github.com/visgl/deck.gl",
+          "repo": "visgl/deck.gl"
+        }
+      ]
+    },
+    {
+      "id": "configurator",
+      "name": "Configurator",
+      "what": "Change colours, materials or parts of a product live.",
+      "approach": "gltfjsx turns the model into components; swap materials and meshes from React state.",
+      "sources": [
+        {
+          "name": "pmndrs/gltfjsx",
+          "url": "https://github.com/pmndrs/gltfjsx",
+          "repo": "pmndrs/gltfjsx"
+        },
+        {
+          "name": "pmndrs/react-three-fiber",
+          "url": "https://github.com/pmndrs/react-three-fiber",
+          "repo": "pmndrs/react-three-fiber"
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "name": "Physics toy",
+      "what": "Things to drop, fling or stack.",
+      "approach": "react-three-rapier.",
+      "sources": [
+        {
+          "name": "pmndrs/react-three-rapier",
+          "url": "https://github.com/pmndrs/react-three-rapier",
+          "repo": "pmndrs/react-three-rapier"
+        }
+      ]
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar or character",
+      "what": "A 3D character that reacts.",
+      "approach": "VRM avatars with three-vrm; animate with Mixamo clips.",
+      "sources": [
+        {
+          "name": "pixiv/three-vrm",
+          "url": "https://github.com/pixiv/three-vrm",
+          "repo": "pixiv/three-vrm"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "engines",
+      "title": "Engines",
+      "intro": "Pick one. In a React app that means three.js through React Three Fiber."
+    },
+    {
+      "id": "react",
+      "title": "React Three Fiber ecosystem",
+      "intro": "The pmndrs libraries that give R3F scenes good defaults: environment lighting, shadows, post-processing, loaders, performance."
+    },
+    {
+      "id": "components",
+      "title": "Ready-made 3D components",
+      "intro": "Drop-in viewers, globes and backgrounds, for when you don't need a custom scene."
+    },
+    {
+      "id": "maps",
+      "title": "Maps, globes and cities in 3D",
+      "intro": "For places: lit extrusions, terrain and photographic 3D Tiles."
+    },
+    {
+      "id": "splats",
+      "title": "Gaussian splats",
+      "intro": "Photographic 3D of real places and objects, captured with a phone."
+    },
+    {
+      "id": "shaders",
+      "title": "Shaders and effects",
+      "intro": "Learn and borrow shader work. Shadertoy shaders are non-commercial unless they say otherwise."
+    },
+    {
+      "id": "assets",
+      "title": "Models, textures and HDRIs",
+      "intro": "Real assets beat primitives. Mind each site's licence."
+    },
+    {
+      "id": "assets-repos",
+      "title": "Open model repositories",
+      "intro": "Models published on GitHub; check each model's own licence."
+    },
+    {
+      "id": "tools",
+      "title": "Tools: optimise, inspect, author",
+      "intro": "Get models small, correct and inspected before they ship."
+    },
+    {
+      "id": "learning",
+      "title": "Learning",
+      "intro": "Where to learn to do it properly."
+    },
+    {
+      "id": "skills",
+      "title": "Agent skills and generators for 3D",
+      "intro": "Skills and tools that help a coding agent build 3D. Read a skill before installing it."
+    },
+    {
+      "id": "specialised",
+      "title": "Specialised libraries",
+      "intro": "Libraries the specialised classes above rely on: physics, XR, science viewers, panoramas, AI-to-3D and more."
+    },
+    {
+      "id": "inspiration",
+      "title": "Inspiration",
+      "intro": "What good web 3D looks like."
+    },
+    {
+      "id": "lists",
+      "title": "Lists",
+      "intro": "Bigger curated lists."
+    }
+  ],
+  "sources": [
+    {
+      "name": "three.js",
+      "section": "engines",
+      "repo": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "stars": 119790,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "The web 3D library everything else builds on."
+    },
+    {
+      "name": "Babylon.js",
+      "section": "engines",
+      "repo": "BabylonJS/Babylon.js",
+      "url": "https://github.com/BabylonJS/Babylon.js",
+      "stars": 26538,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "bestFor": "A full engine with an inspector, physics and great PBR out of the box."
+    },
+    {
+      "name": "PlayCanvas",
+      "section": "engines",
+      "repo": "playcanvas/engine",
+      "url": "https://github.com/playcanvas/engine",
+      "stars": 17409,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-30",
+      "archived": false,
+      "bestFor": "WebGPU/WebGL engine with a strong editor and splat support."
+    },
+    {
+      "name": "OGL",
+      "section": "engines",
+      "repo": "oframe/ogl",
+      "url": "https://github.com/oframe/ogl",
+      "stars": 4770,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2025-04-13",
+      "archived": false,
+      "bestFor": "Minimal WebGL library for lean, shader-heavy effects."
+    },
+    {
+      "name": "A-Frame",
+      "section": "engines",
+      "repo": "aframevr/aframe",
+      "url": "https://github.com/aframevr/aframe",
+      "stars": 17726,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-13",
+      "archived": false,
+      "bestFor": "HTML-like tags for VR and 3D scenes."
+    },
+    {
+      "name": "TypeGPU",
+      "section": "engines",
+      "repo": "software-mansion/TypeGPU",
+      "url": "https://github.com/software-mansion/TypeGPU",
+      "stars": 3361,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "Type-safe WebGPU toolkit."
+    },
+    {
+      "name": "React Three Fiber",
+      "section": "react",
+      "repo": "pmndrs/react-three-fiber",
+      "url": "https://github.com/pmndrs/react-three-fiber",
+      "stars": 34030,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-21",
+      "archived": false,
+      "bestFor": "three.js as React components; the default for 3D in a React app."
+    },
+    {
+      "name": "drei",
+      "section": "react",
+      "repo": "pmndrs/drei",
+      "url": "https://github.com/pmndrs/drei",
+      "stars": 10220,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-17",
+      "archived": false,
+      "bestFor": "Ready helpers: Environment, ContactShadows, Stage, Float, ScrollControls, Text, loaders."
+    },
+    {
+      "name": "React Postprocessing",
+      "section": "react",
+      "repo": "pmndrs/react-postprocessing",
+      "url": "https://github.com/pmndrs/react-postprocessing",
+      "stars": 1844,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-21",
+      "archived": false,
+      "bestFor": "Bloom, SMAA, ambient occlusion, depth of field for R3F."
+    },
+    {
+      "name": "postprocessing",
+      "section": "react",
+      "repo": "pmndrs/postprocessing",
+      "url": "https://github.com/pmndrs/postprocessing",
+      "stars": 3009,
+      "license": "Zlib",
+      "mayCopy": "yes",
+      "pushed": "2026-11-22",
+      "archived": false,
+      "bestFor": "The effect composer under React Postprocessing."
+    },
+    {
+      "name": "gltfjsx",
+      "section": "react",
+      "repo": "pmndrs/gltfjsx",
+      "url": "https://github.com/pmndrs/gltfjsx",
+      "stars": 5905,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-11-04",
+      "archived": false,
+      "bestFor": "Turns a glTF into a typed React component you can edit."
+    },
+    {
+      "name": "react-three-rapier",
+      "section": "react",
+      "repo": "pmndrs/react-three-rapier",
+      "url": "https://github.com/pmndrs/react-three-rapier",
+      "stars": 1817,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-12",
+      "archived": false,
+      "bestFor": "Physics for R3F."
+    },
+    {
+      "name": "Leva",
+      "section": "react",
+      "repo": "pmndrs/leva",
+      "url": "https://github.com/pmndrs/leva",
+      "stars": 6283,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-11-09",
+      "archived": false,
+      "bestFor": "Tweak lights, materials and cameras live while designing a scene."
+    },
+    {
+      "name": "uikit (pmndrs)",
+      "section": "react",
+      "repo": "pmndrs/uikit",
+      "url": "https://github.com/pmndrs/uikit",
+      "stars": 3271,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "bestFor": "Flexbox UI inside a 3D scene."
+    },
+    {
+      "name": "detect-gpu",
+      "section": "react",
+      "repo": "pmndrs/detect-gpu",
+      "url": "https://github.com/pmndrs/detect-gpu",
+      "stars": 1226,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "Rank the visitor's GPU and serve a lighter scene to weak devices."
+    },
+    {
+      "name": "react-three-next",
+      "section": "react",
+      "repo": "pmndrs/react-three-next",
+      "url": "https://github.com/pmndrs/react-three-next",
+      "stars": 2890,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-06-21",
+      "archived": false,
+      "bestFor": "Next.js + R3F starter."
+    },
+    {
+      "name": "r3f-perf",
+      "section": "react",
+      "repo": "utsuboco/r3f-perf",
+      "url": "https://github.com/utsuboco/r3f-perf",
+      "stars": 783,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-12-20",
+      "archived": false,
+      "bestFor": "Performance overlay for draw calls, triangles and frame time."
+    },
+    {
+      "name": "Theatre.js",
+      "section": "react",
+      "repo": "theatre-js/theatre",
+      "url": "https://github.com/theatre-js/theatre",
+      "stars": 13172,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2024-08-14",
+      "archived": false,
+      "bestFor": "Keyframe editor for 3D and motion on the web."
+    },
+    {
+      "name": "<model-viewer>",
+      "section": "components",
+      "repo": "google/model-viewer",
+      "url": "https://github.com/google/model-viewer",
+      "stars": 8366,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-18",
+      "archived": false,
+      "bestFor": "Drop-in web component for glTF with good lighting, shadows, poster and AR."
+    },
+    {
+      "name": "ThreeUI",
+      "section": "components",
+      "repo": "MengTo/threeui",
+      "url": "https://github.com/MengTo/threeui",
+      "stars": 7541,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-17",
+      "archived": false,
+      "bestFor": "Community catalogue of live, copyable 3D components."
+    },
+    {
+      "name": "Vanta",
+      "section": "components",
+      "repo": "tengbao/vanta",
+      "url": "https://github.com/tengbao/vanta",
+      "stars": 7455,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-03-03",
+      "archived": false,
+      "bestFor": "Animated 3D backgrounds in a few lines."
+    },
+    {
+      "name": "cobe",
+      "section": "components",
+      "repo": "shuding/cobe",
+      "url": "https://github.com/shuding/cobe",
+      "stars": 6090,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-22",
+      "archived": false,
+      "bestFor": "A 5 KB WebGL globe (the registry's globe uses it)."
+    },
+    {
+      "name": "globe.gl",
+      "section": "components",
+      "repo": "vasturiano/globe.gl",
+      "url": "https://github.com/vasturiano/globe.gl",
+      "stars": 3250,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-22",
+      "archived": false,
+      "bestFor": "Data globes with arcs, points, polygons and labels."
+    },
+    {
+      "name": "3d-force-graph",
+      "section": "components",
+      "repo": "vasturiano/3d-force-graph",
+      "url": "https://github.com/vasturiano/3d-force-graph",
+      "stars": 6605,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "bestFor": "3D network graphs."
+    },
+    {
+      "name": "deck.gl",
+      "section": "maps",
+      "repo": "visgl/deck.gl",
+      "url": "https://github.com/visgl/deck.gl",
+      "stars": 14845,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-30",
+      "archived": false,
+      "bestFor": "Large-scale geospatial layers with lighting and shadows; pairs with MapLibre."
+    },
+    {
+      "name": "MapLibre GL JS",
+      "section": "maps",
+      "repo": "maplibre/maplibre-gl-js",
+      "url": "https://github.com/maplibre/maplibre-gl-js",
+      "stars": 12212,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "bestFor": "Open vector maps with 3D extrusions, terrain and sky."
+    },
+    {
+      "name": "CesiumJS",
+      "section": "maps",
+      "repo": "CesiumGS/cesium",
+      "url": "https://github.com/CesiumGS/cesium",
+      "stars": 15994,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "bestFor": "Real globes and terrain with 3D Tiles."
+    },
+    {
+      "name": "3DTilesRendererJS",
+      "section": "maps",
+      "repo": "NASA-AMMOS/3DTilesRendererJS",
+      "url": "https://github.com/NASA-AMMOS/3DTilesRendererJS",
+      "stars": 2548,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "3D Tiles in three.js, including Google Photorealistic 3D Tiles."
+    },
+    {
+      "name": "Spark",
+      "section": "splats",
+      "repo": "sparkjsdev/spark",
+      "url": "https://github.com/sparkjsdev/spark",
+      "stars": 4000,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-19",
+      "archived": false,
+      "bestFor": "Gaussian splat renderer for three.js."
+    },
+    {
+      "name": "GaussianSplats3D",
+      "section": "splats",
+      "repo": "mkkellogg/GaussianSplats3D",
+      "url": "https://github.com/mkkellogg/GaussianSplats3D",
+      "stars": 2988,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-10-19",
+      "archived": false,
+      "bestFor": "three.js Gaussian splatting viewer."
+    },
+    {
+      "name": "SuperSplat",
+      "section": "splats",
+      "repo": "playcanvas/supersplat",
+      "url": "https://github.com/playcanvas/supersplat",
+      "stars": 10748,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "bestFor": "Edit and clean up splats in the browser."
+    },
+    {
+      "name": "Brush",
+      "section": "splats",
+      "repo": "ArthurBrussee/brush",
+      "url": "https://github.com/ArthurBrussee/brush",
+      "stars": 5418,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "bestFor": "Train splats locally from photos or video."
+    },
+    {
+      "name": "ooosplat",
+      "section": "splats",
+      "repo": "ooolabdev/ooosplat",
+      "url": "https://github.com/ooolabdev/ooosplat",
+      "stars": 2661,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-30",
+      "archived": false,
+      "bestFor": "Desktop app: video or images to a splat in one step."
+    },
+    {
+      "name": "Paper Shaders",
+      "section": "shaders",
+      "repo": "paper-design/shaders",
+      "url": "https://github.com/paper-design/shaders",
+      "stars": 4057,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "bestFor": "Zero-dependency shader effects (mesh gradient, grain, dithering)."
+    },
+    {
+      "name": "shaders",
+      "section": "shaders",
+      "repo": "shader-effects-inc/shaders",
+      "url": "https://github.com/shader-effects-inc/shaders",
+      "stars": 6076,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "WebGPU shader components for React, Vue, Svelte and plain JS."
+    },
+    {
+      "name": "The Book of Shaders",
+      "section": "shaders",
+      "repo": "patriciogonzalezvivo/thebookofshaders",
+      "url": "https://github.com/patriciogonzalezvivo/thebookofshaders",
+      "stars": 7087,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-02-28",
+      "archived": false,
+      "bestFor": "The gentle introduction to fragment shaders."
+    },
+    {
+      "name": "LYGIA",
+      "section": "shaders",
+      "repo": "patriciogonzalezvivo/lygia",
+      "url": "https://github.com/patriciogonzalezvivo/lygia",
+      "stars": 3539,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-10-24",
+      "archived": false,
+      "bestFor": "Shader function library; free for non-commercial use, a patron licence for commercial."
+    },
+    {
+      "name": "3D Game Shaders for Beginners",
+      "section": "shaders",
+      "repo": "lettier/3d-game-shaders-for-beginners",
+      "url": "https://github.com/lettier/3d-game-shaders-for-beginners",
+      "stars": 20167,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2023-06-25",
+      "archived": false,
+      "bestFor": "SSAO, depth of field, outlines and more, step by step."
+    },
+    {
+      "name": "WebGL Fundamentals",
+      "section": "shaders",
+      "repo": "gfxfundamentals/webgl-fundamentals",
+      "url": "https://github.com/gfxfundamentals/webgl-fundamentals",
+      "stars": 5037,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2025-02-26",
+      "archived": false,
+      "bestFor": "How WebGL works from the ground up."
+    },
+    {
+      "name": "glTF-Transform",
+      "section": "tools",
+      "repo": "donmccurdy/glTF-Transform",
+      "url": "https://github.com/donmccurdy/glTF-Transform",
+      "stars": 2111,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-20",
+      "archived": false,
+      "bestFor": "Compress and optimise glTF (Draco, meshopt, KTX2, resize) from the CLI or code."
+    },
+    {
+      "name": "meshoptimizer",
+      "section": "tools",
+      "repo": "zeux/meshoptimizer",
+      "url": "https://github.com/zeux/meshoptimizer",
+      "stars": 8978,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "Smaller, faster meshes; gltfpack."
+    },
+    {
+      "name": "gltf-pipeline",
+      "section": "tools",
+      "repo": "CesiumGS/gltf-pipeline",
+      "url": "https://github.com/CesiumGS/gltf-pipeline",
+      "stars": 2138,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-06-23",
+      "archived": false,
+      "bestFor": "Draco compression and glTF conversion."
+    },
+    {
+      "name": "obj2gltf",
+      "section": "tools",
+      "repo": "CesiumGS/obj2gltf",
+      "url": "https://github.com/CesiumGS/obj2gltf",
+      "stars": 1855,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2025-11-19",
+      "archived": false,
+      "bestFor": "Convert OBJ to glTF."
+    },
+    {
+      "name": "F3D",
+      "section": "tools",
+      "repo": "f3d-app/f3d",
+      "url": "https://github.com/f3d-app/f3d",
+      "stars": 5118,
+      "license": "BSD-3-Clause",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "Fast desktop viewer to check models before shipping."
+    },
+    {
+      "name": "three-vrm",
+      "section": "tools",
+      "repo": "pixiv/three-vrm",
+      "url": "https://github.com/pixiv/three-vrm",
+      "stars": 2316,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "bestFor": "VRM avatars in three.js."
+    },
+    {
+      "name": "img2threejs",
+      "section": "skills",
+      "repo": "img2threejs/img2threejs",
+      "url": "https://github.com/img2threejs/img2threejs",
+      "stars": 22129,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "Rebuilds the object in a reference image as procedural three.js code."
+    },
+    {
+      "name": "3dviz Pro Max",
+      "section": "skills",
+      "repo": "viettranx/3dviz-pro-max",
+      "url": "https://github.com/viettranx/3dviz-pro-max",
+      "stars": 1556,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-11",
+      "archived": false,
+      "bestFor": "Agent skill for 3D visualisation in three.js and Blender."
+    },
+    {
+      "name": "open-3d-skills",
+      "section": "skills",
+      "repo": "Moh4696/open-3d-skills",
+      "url": "https://github.com/Moh4696/open-3d-skills",
+      "stars": 567,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-09",
+      "archived": false,
+      "bestFor": "Agent skills for 3D and animated websites."
+    },
+    {
+      "name": "WebGL animation skills",
+      "section": "skills",
+      "repo": "iart-ai/webgl-animation-skills",
+      "url": "https://github.com/iart-ai/webgl-animation-skills",
+      "stars": 73,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-11",
+      "archived": false,
+      "bestFor": "three.js, GLSL and particle skills."
+    },
+    {
+      "name": "three.js skills",
+      "section": "skills",
+      "repo": "wolffe/three.js-skills",
+      "url": "https://github.com/wolffe/three.js-skills",
+      "stars": 8,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-02",
+      "archived": false,
+      "bestFor": "Geometry, shaders, materials, particles."
+    },
+    {
+      "name": "Awesome gamedev agent skills",
+      "section": "skills",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "stars": 12320,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-12",
+      "archived": false,
+      "bestFor": "79 game-dev skills for coding agents."
+    },
+    {
+      "name": "Awesome Creative Coding",
+      "section": "lists",
+      "repo": "terkelg/awesome-creative-coding",
+      "url": "https://github.com/terkelg/awesome-creative-coding",
+      "stars": 15672,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2026-07-21",
+      "archived": false,
+      "bestFor": "Generative art, shaders and interaction resources."
+    },
+    {
+      "name": "Awesome 3D Gaussian Splatting",
+      "section": "lists",
+      "repo": "MrNeRF/awesome-3D-gaussian-splatting",
+      "url": "https://github.com/MrNeRF/awesome-3D-gaussian-splatting",
+      "stars": 9021,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-25",
+      "archived": false,
+      "bestFor": "Papers and tools for splats."
+    },
+    {
+      "name": "3D developer portfolio",
+      "section": "lists",
+      "repo": "adrianhajdin/project_3D_developer_portfolio",
+      "url": "https://github.com/adrianhajdin/project_3D_developer_portfolio",
+      "stars": 7134,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2024-10-29",
+      "archived": false,
+      "bestFor": "A popular R3F portfolio to study (and to avoid copying wholesale)."
+    },
+    {
+      "name": "react-three-a11y",
+      "section": "react",
+      "repo": "pmndrs/react-three-a11y",
+      "url": "https://github.com/pmndrs/react-three-a11y",
+      "stars": 632,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-08-20",
+      "archived": false,
+      "bestFor": "Accessibility for R3F: focus, keyboard and screen-reader text for 3D objects."
+    },
+    {
+      "name": "three-stdlib",
+      "section": "react",
+      "repo": "pmndrs/three-stdlib",
+      "url": "https://github.com/pmndrs/three-stdlib",
+      "stars": 863,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-26",
+      "archived": false,
+      "bestFor": "Stand-alone three.js examples (loaders, controls, effects) as a typed package."
+    },
+    {
+      "name": "react-spring",
+      "section": "react",
+      "repo": "pmndrs/react-spring",
+      "url": "https://github.com/pmndrs/react-spring",
+      "stars": 29359,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "bestFor": "Spring physics for 3D motion that feels physical."
+    },
+    {
+      "name": "Threlte",
+      "section": "engines",
+      "repo": "threlte/threlte",
+      "url": "https://github.com/threlte/threlte",
+      "stars": 3368,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "three.js for Svelte, the R3F equivalent."
+    },
+    {
+      "name": "TresJS",
+      "section": "engines",
+      "repo": "Tresjs/tres",
+      "url": "https://github.com/Tresjs/tres",
+      "stars": 3796,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "bestFor": "three.js for Vue, the R3F equivalent."
+    },
+    {
+      "name": "three-gpu-pathtracer",
+      "section": "tools",
+      "repo": "gkjohnson/three-gpu-pathtracer",
+      "url": "https://github.com/gkjohnson/three-gpu-pathtracer",
+      "stars": 2082,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "Path-traced, photoreal renders in the browser: product stills and posters."
+    },
+    {
+      "name": "three-mesh-bvh",
+      "section": "tools",
+      "repo": "gkjohnson/three-mesh-bvh",
+      "url": "https://github.com/gkjohnson/three-mesh-bvh",
+      "stars": 3602,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "bestFor": "Fast raycasting and collisions on big meshes."
+    },
+    {
+      "name": "three-bvh-csg",
+      "section": "tools",
+      "repo": "gkjohnson/three-bvh-csg",
+      "url": "https://github.com/gkjohnson/three-bvh-csg",
+      "stars": 967,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "bestFor": "Boolean operations (cut, merge) on meshes in real time."
+    },
+    {
+      "name": "realism-effects",
+      "section": "react",
+      "repo": "0beqz/realism-effects",
+      "url": "https://github.com/0beqz/realism-effects",
+      "stars": 1754,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-02-04",
+      "archived": false,
+      "bestFor": "SSGI, motion blur and TRAA for a more photographic look."
+    },
+    {
+      "name": "Spector.js",
+      "section": "tools",
+      "repo": "BabylonJS/Spector.js",
+      "url": "https://github.com/BabylonJS/Spector.js",
+      "stars": 1640,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-13",
+      "archived": false,
+      "bestFor": "Capture a WebGL frame to see every draw call and texture."
+    },
+    {
+      "name": "glTF Blender IO",
+      "section": "tools",
+      "repo": "KhronosGroup/glTF-Blender-IO",
+      "url": "https://github.com/KhronosGroup/glTF-Blender-IO",
+      "stars": 1692,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "bestFor": "Blender's official glTF exporter: the path from Blender to the web."
+    },
+    {
+      "name": "glTF Validator",
+      "section": "tools",
+      "repo": "KhronosGroup/glTF-Validator",
+      "url": "https://github.com/KhronosGroup/glTF-Validator",
+      "stars": 484,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "bestFor": "Validate a glTF before shipping."
+    },
+    {
+      "name": "Draco",
+      "section": "tools",
+      "repo": "google/draco",
+      "url": "https://github.com/google/draco",
+      "stars": 7571,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-16",
+      "archived": false,
+      "bestFor": "Google's geometry compression."
+    },
+    {
+      "name": "KTX-Software",
+      "section": "tools",
+      "repo": "KhronosGroup/KTX-Software",
+      "url": "https://github.com/KhronosGroup/KTX-Software",
+      "stars": 1417,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-17",
+      "archived": false,
+      "bestFor": "Create KTX2 / Basis compressed textures."
+    },
+    {
+      "name": "three-gltf-viewer",
+      "section": "tools",
+      "repo": "donmccurdy/three-gltf-viewer",
+      "url": "https://github.com/donmccurdy/three-gltf-viewer",
+      "stars": 2491,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-02",
+      "archived": false,
+      "bestFor": "Drag-and-drop glTF viewer to preview lighting and materials."
+    },
+    {
+      "name": "glTF Sample Assets",
+      "section": "assets-repos",
+      "repo": "KhronosGroup/glTF-Sample-Assets",
+      "url": "https://github.com/KhronosGroup/glTF-Sample-Assets",
+      "stars": 1184,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "Khronos sample models, many CC0 (check each model's metadata)."
+    },
+    {
+      "name": "My Room in 3D (Bruno Simon)",
+      "section": "learning",
+      "repo": "brunosimon/my-room-in-3d",
+      "url": "https://github.com/brunosimon/my-room-in-3d",
+      "stars": 4543,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2023-09-12",
+      "archived": false,
+      "bestFor": "A small scene with baked lighting: the best example of why baking looks better."
+    },
+    {
+      "name": "Folio 2019 (Bruno Simon)",
+      "section": "learning",
+      "repo": "brunosimon/folio-2019",
+      "url": "https://github.com/brunosimon/folio-2019",
+      "stars": 4742,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-05-25",
+      "archived": false,
+      "bestFor": "The famous drivable portfolio, open source."
+    },
+    {
+      "name": "Sketches (Isaac Mason)",
+      "section": "learning",
+      "repo": "isaac-mason/sketches",
+      "url": "https://github.com/isaac-mason/sketches",
+      "stars": 344,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-06",
+      "archived": false,
+      "bestFor": "Hundreds of small R3F, physics and navmesh experiments to learn from."
+    },
+    {
+      "name": "n8ao",
+      "section": "specialised",
+      "repo": "N8python/n8ao",
+      "url": "https://github.com/N8python/n8ao",
+      "stars": 528,
+      "license": "CC0-1.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-15",
+      "archived": false,
+      "bestFor": "Used for: Brand hero object."
+    },
+    {
+      "name": "math",
+      "section": "specialised",
+      "repo": "pmndrs/math",
+      "url": "https://github.com/pmndrs/math",
+      "stars": 1356,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-16",
+      "archived": false,
+      "bestFor": "Used for: Brand hero object."
+    },
+    {
+      "name": "react-globe.gl",
+      "section": "specialised",
+      "repo": "vasturiano/react-globe.gl",
+      "url": "https://github.com/vasturiano/react-globe.gl",
+      "stars": 1468,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-16",
+      "archived": false,
+      "bestFor": "Used for: Globes and reach."
+    },
+    {
+      "name": "engine_components",
+      "section": "specialised",
+      "repo": "ThatOpen/engine_components",
+      "url": "https://github.com/ThatOpen/engine_components",
+      "stars": 767,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "bestFor": "Used for: Maps, cities and architecture."
+    },
+    {
+      "name": "editor",
+      "section": "specialised",
+      "repo": "pascalorg/editor",
+      "url": "https://github.com/pascalorg/editor",
+      "stars": 25892,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "bestFor": "Used for: Maps, cities and architecture."
+    },
+    {
+      "name": "react-force-graph",
+      "section": "specialised",
+      "repo": "vasturiano/react-force-graph",
+      "url": "https://github.com/vasturiano/react-force-graph",
+      "stars": 3379,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "bestFor": "Used for: 3D data visualisation."
+    },
+    {
+      "name": "plotly.js",
+      "section": "specialised",
+      "repo": "plotly/plotly.js",
+      "url": "https://github.com/plotly/plotly.js",
+      "stars": 18392,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "bestFor": "Used for: 3D data visualisation."
+    },
+    {
+      "name": "GSAP",
+      "section": "specialised",
+      "repo": "greensock/GSAP",
+      "url": "https://github.com/greensock/GSAP",
+      "stars": 31509,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2026-11-04",
+      "archived": false,
+      "bestFor": "Used for: Scroll-driven and cinematic."
+    },
+    {
+      "name": "lenis",
+      "section": "specialised",
+      "repo": "darkroomengineering/lenis",
+      "url": "https://github.com/darkroomengineering/lenis",
+      "stars": 17548,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "bestFor": "Used for: Scroll-driven and cinematic."
+    },
+    {
+      "name": "ecctrl",
+      "section": "specialised",
+      "repo": "pmndrs/ecctrl",
+      "url": "https://github.com/pmndrs/ecctrl",
+      "stars": 823,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-06",
+      "archived": false,
+      "bestFor": "Used for: Games, physics and playful worlds."
+    },
+    {
+      "name": "rapier.js",
+      "section": "specialised",
+      "repo": "dimforge/rapier.js",
+      "url": "https://github.com/dimforge/rapier.js",
+      "stars": 700,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-07-12",
+      "archived": true,
+      "bestFor": "Used for: Games, physics and playful worlds."
+    },
+    {
+      "name": "cannon-es",
+      "section": "specialised",
+      "repo": "pmndrs/cannon-es",
+      "url": "https://github.com/pmndrs/cannon-es",
+      "stars": 2096,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-01-06",
+      "archived": false,
+      "bestFor": "Used for: Games, physics and playful worlds."
+    },
+    {
+      "name": "LittleJS",
+      "section": "specialised",
+      "repo": "KilledByAPixel/LittleJS",
+      "url": "https://github.com/KilledByAPixel/LittleJS",
+      "stars": 4426,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "bestFor": "Used for: Games, physics and playful worlds."
+    },
+    {
+      "name": "TalkingHead",
+      "section": "specialised",
+      "repo": "met4citizen/TalkingHead",
+      "url": "https://github.com/met4citizen/TalkingHead",
+      "stars": 1723,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-04",
+      "archived": false,
+      "bestFor": "Used for: Avatars and characters."
+    },
+    {
+      "name": "gsplat",
+      "section": "specialised",
+      "repo": "nerfstudio-project/gsplat",
+      "url": "https://github.com/nerfstudio-project/gsplat",
+      "stars": 5980,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-09-19",
+      "archived": false,
+      "bestFor": "Used for: Splats, scans and photogrammetry."
+    },
+    {
+      "name": "xr",
+      "section": "specialised",
+      "repo": "pmndrs/xr",
+      "url": "https://github.com/pmndrs/xr",
+      "stars": 2630,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-10-15",
+      "archived": false,
+      "bestFor": "Used for: WebXR and AR."
+    },
+    {
+      "name": "mind-ar-js",
+      "section": "specialised",
+      "repo": "hiukim/mind-ar-js",
+      "url": "https://github.com/hiukim/mind-ar-js",
+      "stars": 2769,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-06-11",
+      "archived": false,
+      "bestFor": "Used for: WebXR and AR."
+    },
+    {
+      "name": "AR.js",
+      "section": "specialised",
+      "repo": "AR-js-org/AR.js",
+      "url": "https://github.com/AR-js-org/AR.js",
+      "stars": 5999,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-21",
+      "archived": false,
+      "bestFor": "Used for: WebXR and AR."
+    },
+    {
+      "name": "webxr-samples",
+      "section": "specialised",
+      "repo": "immersive-web/webxr-samples",
+      "url": "https://github.com/immersive-web/webxr-samples",
+      "stars": 1169,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-19",
+      "archived": false,
+      "bestFor": "Used for: WebXR and AR."
+    },
+    {
+      "name": "simplex-noise.js",
+      "section": "specialised",
+      "repo": "jwagner/simplex-noise.js",
+      "url": "https://github.com/jwagner/simplex-noise.js",
+      "stars": 1854,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-07-26",
+      "archived": false,
+      "bestFor": "Used for: Generative and procedural."
+    },
+    {
+      "name": "THREE-CustomShaderMaterial",
+      "section": "specialised",
+      "repo": "FarazzShaikh/THREE-CustomShaderMaterial",
+      "url": "https://github.com/FarazzShaikh/THREE-CustomShaderMaterial",
+      "stars": 1374,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-10-12",
+      "archived": false,
+      "bestFor": "Used for: Generative and procedural."
+    },
+    {
+      "name": "glNoise",
+      "section": "specialised",
+      "repo": "FarazzShaikh/glNoise",
+      "url": "https://github.com/FarazzShaikh/glNoise",
+      "stars": 255,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-06-17",
+      "archived": false,
+      "bestFor": "Used for: Generative and procedural."
+    },
+    {
+      "name": "glsl-noise",
+      "section": "specialised",
+      "repo": "hughsk/glsl-noise",
+      "url": "https://github.com/hughsk/glsl-noise",
+      "stars": 405,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2015-12-27",
+      "archived": false,
+      "bestFor": "Used for: Generative and procedural."
+    },
+    {
+      "name": "meshline",
+      "section": "specialised",
+      "repo": "pmndrs/meshline",
+      "url": "https://github.com/pmndrs/meshline",
+      "stars": 385,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-06-03",
+      "archived": false,
+      "bestFor": "Used for: Generative and procedural."
+    },
+    {
+      "name": "WebGL-Fluid-Simulation",
+      "section": "specialised",
+      "repo": "PavelDoGreat/WebGL-Fluid-Simulation",
+      "url": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
+      "stars": 16971,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-11-12",
+      "archived": false,
+      "bestFor": "Used for: Particles, shaders and backgrounds."
+    },
+    {
+      "name": "molstar",
+      "section": "specialised",
+      "repo": "molstar/molstar",
+      "url": "https://github.com/molstar/molstar",
+      "stars": 1049,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "bestFor": "Used for: Science and medicine."
+    },
+    {
+      "name": "ngl",
+      "section": "specialised",
+      "repo": "nglviewer/ngl",
+      "url": "https://github.com/nglviewer/ngl",
+      "stars": 736,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-03",
+      "archived": false,
+      "bestFor": "Used for: Science and medicine."
+    },
+    {
+      "name": "3Dmol.js",
+      "section": "specialised",
+      "repo": "3dmol/3Dmol.js",
+      "url": "https://github.com/3dmol/3Dmol.js",
+      "stars": 1039,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "bestFor": "Used for: Science and medicine."
+    },
+    {
+      "name": "niivue",
+      "section": "specialised",
+      "repo": "niivue/niivue",
+      "url": "https://github.com/niivue/niivue",
+      "stars": 506,
+      "license": "BSD-2-Clause",
+      "mayCopy": "yes",
+      "pushed": "2026-11-16",
+      "archived": false,
+      "bestFor": "Used for: Science and medicine."
+    },
+    {
+      "name": "vtk-js",
+      "section": "specialised",
+      "repo": "Kitware/vtk-js",
+      "url": "https://github.com/Kitware/vtk-js",
+      "stars": 1553,
+      "license": "BSD-3-Clause",
+      "mayCopy": "yes",
+      "pushed": "2026-11-18",
+      "archived": false,
+      "bestFor": "Used for: Science and medicine."
+    },
+    {
+      "name": "d3-celestial",
+      "section": "specialised",
+      "repo": "ofrohn/d3-celestial",
+      "url": "https://github.com/ofrohn/d3-celestial",
+      "stars": 768,
+      "license": "BSD-3-Clause",
+      "mayCopy": "yes",
+      "pushed": "2024-08-12",
+      "archived": false,
+      "bestFor": "Used for: Space and astronomy."
+    },
+    {
+      "name": "pannellum",
+      "section": "specialised",
+      "repo": "mpetroff/pannellum",
+      "url": "https://github.com/mpetroff/pannellum",
+      "stars": 4933,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-07",
+      "archived": false,
+      "bestFor": "Used for: Interiors, real estate and tours."
+    },
+    {
+      "name": "Photo-Sphere-Viewer",
+      "section": "specialised",
+      "repo": "mistic100/Photo-Sphere-Viewer",
+      "url": "https://github.com/mistic100/Photo-Sphere-Viewer",
+      "stars": 2416,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "bestFor": "Used for: Interiors, real estate and tours."
+    },
+    {
+      "name": "troika",
+      "section": "specialised",
+      "repo": "protectwise/troika",
+      "url": "https://github.com/protectwise/troika",
+      "stars": 2000,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "bestFor": "Used for: 3D typography."
+    },
+    {
+      "name": "TRELLIS",
+      "section": "specialised",
+      "repo": "microsoft/TRELLIS",
+      "url": "https://github.com/microsoft/TRELLIS",
+      "stars": 14428,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-27",
+      "archived": false,
+      "bestFor": "Used for: AI-generated 3D."
+    },
+    {
+      "name": "TripoSR",
+      "section": "specialised",
+      "repo": "VAST-AI-Research/TripoSR",
+      "url": "https://github.com/VAST-AI-Research/TripoSR",
+      "stars": 7522,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-04",
+      "archived": false,
+      "bestFor": "Used for: AI-generated 3D."
+    },
+    {
+      "name": "Hunyuan3D-2",
+      "section": "specialised",
+      "repo": "Tencent-Hunyuan/Hunyuan3D-2",
+      "url": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+      "stars": 15609,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2025-10-28",
+      "archived": false,
+      "bestFor": "Used for: AI-generated 3D."
+    },
+    {
+      "name": "Wonder3D",
+      "section": "specialised",
+      "repo": "xxlong0/Wonder3D",
+      "url": "https://github.com/xxlong0/Wonder3D",
+      "stars": 5458,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-03-14",
+      "archived": false,
+      "bestFor": "Used for: AI-generated 3D."
+    },
+    {
+      "name": "Tone.js",
+      "section": "specialised",
+      "repo": "Tonejs/Tone.js",
+      "url": "https://github.com/Tonejs/Tone.js",
+      "stars": 14988,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-20",
+      "archived": false,
+      "bestFor": "Used for: Audio-reactive."
+    },
+    {
+      "name": "Poly Haven",
+      "section": "assets",
+      "url": "https://polyhaven.com/",
+      "license": "CC0",
+      "mayCopy": "cc0",
+      "bestFor": "HDRIs, textures and models, all CC0. The first stop for lighting."
+    },
+    {
+      "name": "ambientCG",
+      "section": "assets",
+      "url": "https://ambientcg.com/",
+      "license": "CC0",
+      "mayCopy": "cc0",
+      "bestFor": "Thousands of CC0 PBR materials and HDRIs."
+    },
+    {
+      "name": "Kenney",
+      "section": "assets",
+      "url": "https://kenney.nl/assets",
+      "license": "CC0",
+      "mayCopy": "cc0",
+      "bestFor": "Clean, consistent CC0 low-poly models for games and playful sites."
+    },
+    {
+      "name": "Quaternius",
+      "section": "assets",
+      "url": "https://quaternius.com/",
+      "license": "CC0",
+      "mayCopy": "cc0",
+      "bestFor": "CC0 low-poly models and animated characters."
+    },
+    {
+      "name": "Poly Pizza",
+      "section": "assets",
+      "url": "https://poly.pizza/",
+      "license": "site terms",
+      "mayCopy": "credit",
+      "bestFor": "Low-poly models, CC0 or CC-BY (credit the author)."
+    },
+    {
+      "name": "pmndrs market",
+      "section": "assets",
+      "url": "https://market.pmnd.rs/",
+      "license": "CC0",
+      "mayCopy": "cc0",
+      "bestFor": "Free models, materials and HDRIs ready for R3F."
+    },
+    {
+      "name": "Sketchfab",
+      "section": "assets",
+      "url": "https://sketchfab.com/features/free-3d-models",
+      "license": "site terms",
+      "mayCopy": "verify",
+      "bestFor": "Huge library; each model has its own licence (CC0, CC-BY, CC-BY-NC or paid)."
+    },
+    {
+      "name": "Smithsonian 3D",
+      "section": "assets",
+      "url": "https://3d.si.edu/",
+      "license": "CC0",
+      "mayCopy": "cc0",
+      "bestFor": "Museum scans, many CC0."
+    },
+    {
+      "name": "NASA 3D Resources",
+      "section": "assets",
+      "url": "https://science.nasa.gov/3d-resources/",
+      "license": "site terms",
+      "mayCopy": "verify",
+      "bestFor": "Spacecraft and planet models; follow NASA's media guidelines."
+    },
+    {
+      "name": "Mixamo",
+      "section": "assets",
+      "url": "https://www.mixamo.com/",
+      "license": "site terms",
+      "mayCopy": "verify",
+      "bestFor": "Free character animations (Adobe account; royalty-free use in projects)."
+    },
+    {
+      "name": "Spline",
+      "section": "tools",
+      "url": "https://spline.design/",
+      "license": "site terms",
+      "mayCopy": "verify",
+      "bestFor": "Design 3D in the browser and embed it; free plan has limits, check what exports require a paid plan."
+    },
+    {
+      "name": "Blender",
+      "section": "tools",
+      "url": "https://www.blender.org/",
+      "license": "site terms",
+      "mayCopy": "free",
+      "bestFor": "Free 3D suite for modelling, cleaning up and baking models. With Blender MCP an agent can drive it, worth it only for real 3D assets."
+    },
+    {
+      "name": "gltf.report",
+      "section": "tools",
+      "url": "https://gltf.report/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "bestFor": "Inspect and compress a glTF in the browser."
+    },
+    {
+      "name": "three.js editor",
+      "section": "tools",
+      "url": "https://threejs.org/editor/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "bestFor": "Arrange a scene and export it."
+    },
+    {
+      "name": "three.js examples",
+      "section": "learning",
+      "url": "https://threejs.org/examples/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "bestFor": "The official examples: lighting, materials, post-processing."
+    },
+    {
+      "name": "R3F documentation",
+      "section": "learning",
+      "url": "https://r3f.docs.pmnd.rs/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "bestFor": "React Three Fiber docs and examples."
+    },
+    {
+      "name": "Discover three.js",
+      "section": "learning",
+      "url": "https://discoverthreejs.com/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "bestFor": "Free book on building three.js apps properly."
+    },
+    {
+      "name": "Three.js Journey",
+      "section": "learning",
+      "url": "https://threejs-journey.com/",
+      "license": "site terms",
+      "mayCopy": "paid",
+      "bestFor": "The best-known three.js course (paid)."
+    },
+    {
+      "name": "Codrops WebGL",
+      "section": "learning",
+      "url": "https://tympanus.net/codrops/tag/webgl/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "bestFor": "Tutorials and demos of high-end WebGL effects."
+    },
+    {
+      "name": "Awwwards WebGL",
+      "section": "inspiration",
+      "url": "https://www.awwwards.com/websites/webgl/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "bestFor": "Award-winning sites using WebGL."
+    }
+  ]
+}

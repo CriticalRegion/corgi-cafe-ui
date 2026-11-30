@@ -1,0 +1,46 @@
+{
+  "id": "progress-status",
+  "name": "Progress status",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "A segmented progress bar that names the running step, stays indeterminate when it cannot measure, shows done and failed states, and announces step changes instead of every percent; plus an accessible Spinner.",
+  "tags": ["progress", "spinner", "stepper", "job", "import", "indeterminate", "loading"],
+  "useWhen": [
+    "A multi-step background job (import, export, deploy, reconciliation) where users want to know what it is doing",
+    "Work with some steps measurable and others not: the bar goes indeterminate instead of lying",
+    "A short wait with no steps and a Spinner beside a label"
+  ],
+  "avoidWhen": [
+    "Many files each with their own progress: use upload-progress-list",
+    "Content that will replace a layout: use skeleton-layouts",
+    "Page navigation or scroll position: use a thin route progress bar or scroll progress",
+    "Under about one second: show nothing or a button loading state"
+  ],
+  "states": ["running (determinate)", "running (indeterminate)", "done", "error", "with detail line", "with cancel action", "reduced motion"],
+  "a11y": [
+    "Radix Progress gives role=progressbar; aria-valuenow is omitted while indeterminate",
+    "aria-valuetext reads the step, its name and the overall percentage",
+    "A separate role=status region announces only step changes, completion and failure, so a screen reader is not flooded by percent updates",
+    "Spinner is decorative unless given a label, which renders a status region",
+    "Indeterminate sweep and spinner stop under reduced motion, leaving a faint static bar"
+  ],
+  "notes": [
+    "Name the step in the user's words (Reconciling ledger), not the internal job name",
+    "Never animate a fake percentage; let unmeasurable steps sweep and show a rows or bytes detail when you can",
+    "Segments make progress readable at a glance; keep it to 3 to 6 steps",
+    "Error keeps the failed segment red and says where it stopped, so a retry has context"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "ledger"],
+  "dependencies": ["lucide-react", "motion", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/progress.tsx"]
+  },
+  "status": "stable"
+}

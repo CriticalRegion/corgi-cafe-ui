@@ -1,0 +1,44 @@
+{
+  "id": "product-card",
+  "name": "Product card",
+  "category": "commerce",
+  "kind": "component",
+  "summary": "Catalogue product card with a hover second image, sale and stock badges, colour swatches, rating and a quick-add button, plus a skeleton.",
+  "tags": ["product", "card", "shop", "ecommerce", "catalogue", "grid", "quick add", "swatches"],
+  "useWhen": [
+    "Collection and category grids, search results, 'you may also like' rows",
+    "Any grid where the photo should do most of the selling"
+  ],
+  "avoidWhen": [
+    "The product detail page: use product-gallery plus variant-picker",
+    "Line items in a cart or order: use the rows in cart-drawer or checkout-summary",
+    "Text-led listings (courses, jobs): use a list row"
+  ],
+  "states": ["default", "hover (second image, quick add)", "new", "sale with compare-at price", "low stock", "sold out (quick add disabled)", "with swatches and +N", "rating", "loading skeleton"],
+  "a11y": [
+    "The title is the one link, stretched over the card; focus draws the outline on the image",
+    "Quick add is a separate button above the link with an aria-label naming the product",
+    "Sale price reads as 'Sale price £36, was £48'",
+    "Swatches have names (sr-only and title); the hover image is decorative",
+    "Zoom and fade transitions are disabled with motion-reduce"
+  ],
+  "notes": [
+    "Image first and big (4:5); text small and quiet below it",
+    "One badge at a time; the sale price uses primary, not red",
+    "Quick add is always visible on touch, hover-revealed from md",
+    "Do not add heart icons, cart icons and badges all at once: that is where cards get noisy"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "neutral", "studio"],
+  "dependencies": ["lucide-react"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "HyperUI",
+    "url": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "author": "Mark Mead",
+    "files": ["public/examples/marketing/product-cards/1.html"]
+  },
+  "status": "stable"
+}

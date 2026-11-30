@@ -1,0 +1,94 @@
+/* Studio: a reading room for machine output. Paper-white canvas, a literary serif for long
+   answers, a crisp grotesk for controls, petrol-blue actions and a marker-yellow highlight
+   for citations.
+   Use for: AI assistants and agents, research and evidence review, writing/knowledge tools.
+   Fonts: npm i @fontsource-variable/newsreader @fontsource-variable/hanken-grotesk
+          next/font/google: Newsreader, Hanken_Grotesk
+   Use font-display for prose the model wrote and font-sans for UI chrome.
+   Density: medium · Radius: 10px · Motion: calm */
+[data-theme="studio"] {
+  color-scheme: light;
+  --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Newsreader Variable", "Newsreader", ui-serif, Georgia, serif;
+  --font-code: "JetBrains Mono Variable", ui-monospace, monospace;
+  --radius: 0.625rem;
+
+  --background: #f7f6f2;
+  --foreground: #1b1d1c;
+  --card: #ffffff;
+  --card-foreground: #1b1d1c;
+  --popover: #ffffff;
+  --popover-foreground: #1b1d1c;
+  --primary: #1e4e5c;
+  --primary-foreground: #f3f8f9;
+  --secondary: #e9e7e0;
+  --secondary-foreground: #1b1d1c;
+  --muted: #efede7;
+  --muted-foreground: #565a57;
+  --accent: #e6eeee;
+  --accent-foreground: #1b1d1c;
+  --destructive: #a2281f;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fbe9e7;
+  --success: #2d672b;
+  --success-foreground: #ffffff;
+  --success-soft: #e5f1e3;
+  --warning: #835000;
+  --warning-foreground: #ffffff;
+  --warning-soft: #f9eed3;
+  --info: #2f5596;
+  --info-foreground: #ffffff;
+  --info-soft: #e7edf8;
+  --highlight: #f9e27d;
+  --border: #e1dfd7;
+  --input: #868984;
+  --ring: #1e4e5c;
+  --chart-1: #1e4e5c;
+  --chart-2: #c2561d;
+  --chart-3: #5f7424;
+  --chart-4: #7a4f9a;
+  --chart-5: #2f5596;
+  --elevation-1: 0 1px 2px rgb(27 29 28 / 0.06), 0 1px 3px rgb(27 29 28 / 0.04);
+  --elevation-2: 0 20px 44px -14px rgb(27 29 28 / 0.22), 0 2px 8px rgb(27 29 28 / 0.06);
+}
+
+[data-theme="studio"].dark {
+  color-scheme: dark;
+  --background: #121413;
+  --foreground: #ecebe6;
+  --card: #1a1c1b;
+  --card-foreground: #ecebe6;
+  --popover: #1f2120;
+  --popover-foreground: #ecebe6;
+  --primary: #8ccbd8;
+  --primary-foreground: #0b2229;
+  --secondary: #262927;
+  --secondary-foreground: #ecebe6;
+  --muted: #212422;
+  --muted-foreground: #aaada8;
+  --accent: #1f2a2b;
+  --accent-foreground: #ecebe6;
+  --destructive: #ffa196;
+  --destructive-foreground: #3a0c07;
+  --destructive-soft: #3a1d1a;
+  --success: #93d68f;
+  --success-foreground: #0b260a;
+  --success-soft: #1a2d1b;
+  --warning: #f4c76a;
+  --warning-foreground: #2c1d00;
+  --warning-soft: #352a14;
+  --info: #9ebcf5;
+  --info-foreground: #0c1c3a;
+  --info-soft: #1b2538;
+  --highlight: #5e4f12;
+  --border: #2c2f2d;
+  --input: #7f837e;
+  --ring: #8ccbd8;
+  --chart-1: #8ccbd8;
+  --chart-2: #f2a06d;
+  --chart-3: #b9d36a;
+  --chart-4: #c9a7e8;
+  --chart-5: #9ebcf5;
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.45);
+  --elevation-2: 0 24px 48px -14px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+}

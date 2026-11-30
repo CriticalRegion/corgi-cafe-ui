@@ -1,0 +1,33 @@
+{
+  "id": "placeholder-art",
+  "name": "Placeholder Art",
+  "category": "backgrounds",
+  "kind": "component",
+  "summary": "Seeded scene art (hills, coast, city, peaks, abstract) in the theme's own tokens for product, listing and article images before real photos exist, as inline SVG or a data URI for <img src>.",
+  "tags": ["placeholder", "image", "illustration", "svg", "generated", "product image", "listing", "no stock photos"],
+  "useWhen": [
+    "Cards, galleries and product pages in a demo where real photography is not ready (never an empty grey box)",
+    "Components that need an image URL: pass placeholderSrc(seed, scene) to product-card, cart-drawer or an <img>",
+    "Consistent art per record: the same seed always draws the same picture"
+  ],
+  "avoidWhen": [
+    "When you have real photos or product shots: use them",
+    "As the hero image of a landing page: it is filler, not a brand visual (use a real image or one expressive background)"
+  ],
+  "states": ["inline (follows theme and dark mode)", "data URI (theme colours at call time)", "decorative or labelled"],
+  "a11y": [
+    "Decorative by default (aria-hidden); pass label when the picture carries meaning",
+    "Never put text over it without a solid panel"
+  ],
+  "notes": [
+    "Pick the scene from the content (a coastal cottage gets coast) so it reads as intentional",
+    "placeholderSrc reads computed tokens, so call it in the browser after the theme is applied; regenerate after a theme switch",
+    "Label the screen as sample data if the art stands in for real listings"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "neutral", "studio"],
+  "dependencies": [],
+  "requires": [],
+  "source": { "kind": "original", "name": "Hack Design" },
+  "status": "stable"
+}

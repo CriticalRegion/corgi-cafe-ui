@@ -1,0 +1,44 @@
+{
+  "id": "bar-chart",
+  "name": "Bar Chart",
+  "category": "charts",
+  "kind": "component",
+  "summary": "Column or horizontal bar chart, grouped or stacked, with titled axes, a themed tooltip, an auto-written summary and a View data table.",
+  "tags": ["bar chart", "column chart", "horizontal bar", "stacked", "grouped", "comparison", "recharts", "tremor"],
+  "useWhen": [
+    "Comparing a value across categories (depots, plans, weeks)",
+    "Part-to-whole over time with stacked bars, up to three or four parts",
+    "Long category names: use layout horizontal"
+  ],
+  "avoidWhen": [
+    "Continuous time series with many points: use area-chart",
+    "A ranked list with links or drill-down: use bar-list, which is lighter and clickable",
+    "Share of a single total: use donut-chart or progress-meter"
+  ],
+  "states": ["default", "hover and keyboard tooltip", "loading", "empty", "grouped", "stacked", "vertical", "horizontal"],
+  "a11y": [
+    "figure with an auto-generated sr-only summary (highest and lowest per series)",
+    "View data table with row and column headers",
+    "Arrow-key navigation via the Recharts accessibility layer",
+    "Stacked parts are identified by legend and tooltip labels, not colour alone"
+  ],
+  "notes": [
+    "Bars are capped at 44px and rounded 3px on the free end only: wide bars look like blocks",
+    "Never truncate the value axis on bars: length is the encoding, so it must start at zero",
+    "Colour carries meaning in the stacked demo (chart-5 for urgent): override color per series when it does",
+    "Stay at four series or fewer; group the tail as 'Other'"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["motion", "recharts"],
+  "requires": ["chart-container"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui charts + Tremor Raw BarChart API",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/charts/chart-bar-multiple.tsx", "apps/v4/registry/new-york-v4/charts/chart-bar-horizontal.tsx"]
+  },
+  "status": "stable"
+}

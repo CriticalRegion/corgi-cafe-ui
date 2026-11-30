@@ -1,0 +1,29 @@
+/* The app's stylesheet: shared tokens, every theme (switchable at runtime) and their fonts.
+   Once the team settles on one theme, delete the other theme imports and their fonts. */
+@import "../styles/globals.css";
+
+@import "../themes/atelier.css";
+@import "../themes/civic.css";
+@import "../themes/corgi.css";
+@import "../themes/ledger.css";
+@import "../themes/neutral.css";
+@import "../themes/signal.css";
+@import "../themes/studio.css";
+
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/index.css";
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+@import "@fontsource-variable/newsreader/index.css";
+
+/* Tailwind only generates classes it can see: the app, the registry it imports from, and lib. */
+@source "./";
+@source "../registry";
+@source "../lib";

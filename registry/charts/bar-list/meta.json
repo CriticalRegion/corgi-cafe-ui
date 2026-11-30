@@ -1,0 +1,44 @@
+{
+  "id": "bar-list",
+  "name": "Bar List",
+  "category": "charts",
+  "kind": "component",
+  "summary": "A ranked list where each row's label sits on a proportional bar with the value at the end: a chart you can read, link and click, with no chart library.",
+  "tags": ["bar list", "ranking", "top n", "leaderboard", "horizontal bar", "tremor", "analytics"],
+  "useWhen": [
+    "Top pages, referrers, countries, customers, error types: ranked categories with long labels",
+    "Rows that should link out or filter the rest of a dashboard when clicked",
+    "A dashboard card that must stay light (no Recharts)"
+  ],
+  "avoidWhen": [
+    "Time series: use area-chart",
+    "Comparing several measures per category: use bar-chart",
+    "Parts of one total where the ring helps: use donut-chart"
+  ],
+  "states": ["default", "hover (selectable)", "focus-visible", "loading", "empty", "with links", "with share of total"],
+  "a11y": [
+    "Semantic ul with a required aria-label; value text is always present, never only the bar",
+    "Selectable rows are real buttons; links are real anchors with focus outlines",
+    "Bars are decorative and aria-hidden",
+    "Growth-in transition and loading pulse are off under prefers-reduced-motion"
+  ],
+  "notes": [
+    "The bar is a 20% tint with a 2px leading edge: strong enough to compare, quiet enough for text on top",
+    "Sorted descending by default; keep five to ten rows and link to the full report",
+    "Pass color per row only when colour means something (for example a status)",
+    "Format values for the unit: 12.8k visitors, $4,820, 98 ms"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "civic"],
+  "dependencies": [],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Tremor Raw",
+    "url": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "author": "Tremor",
+    "files": ["src/components/BarList/BarList.tsx"]
+  },
+  "status": "stable"
+}

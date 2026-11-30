@@ -1,0 +1,46 @@
+{
+  "id": "app-shell",
+  "name": "App Shell",
+  "category": "navigation",
+  "kind": "block",
+  "summary": "A complete app frame: collapsible sidebar (icon rail or off-canvas), sticky top bar, a mobile sheet and Cmd/Ctrl+B, built from shadcn's sidebar model.",
+  "tags": ["app shell", "sidebar", "layout", "top bar", "dashboard", "navigation", "mobile menu", "shadcn"],
+  "useWhen": [
+    "Dashboards, admin tools and any app with more than about five destinations",
+    "A product frame that must collapse to an icon rail and become a sheet on phones",
+    "Hackathon projects that need to look like a finished product on the first screen"
+  ],
+  "avoidWhen": [
+    "Marketing sites and short flows: use top-nav (a horizontal bar)",
+    "Apps with two or three destinations: tabs or a top bar are lighter",
+    "Editors that already use their own resizable panes: use resizable-panels"
+  ],
+  "states": ["expanded", "collapsed to icon rail", "off-canvas hidden", "active item", "item with badge", "item hover and focus-visible", "mobile sheet open", "tooltip on collapsed icons"],
+  "a11y": [
+    "The sidebar is an aside with an aria-label (Main navigation) and uses real buttons or links via asChild",
+    "The active item has aria-current=page; the trigger is a labelled button with aria-expanded",
+    "Cmd or Ctrl + B toggles it; Escape closes the mobile sheet and focus returns to the trigger",
+    "On the icon rail each icon gets a tooltip on hover and keyboard focus so labels are never lost",
+    "Width animates over 220ms and the transition is disabled under reduced motion"
+  ],
+  "notes": [
+    "Group by task (Workspace, Account) with short muted labels; keep the first group to about six items",
+    "Highlight the active item with a tonal fill and a 2px primary edge bar, not a solid colour block",
+    "Sidebar is in-flow and sticky, not fixed, so it also works inside cards and iframes",
+    "Persist the open state yourself with open and onOpenChange (cookie or localStorage); none is stored for you",
+    "Use asChild on SidebarMenuButton with your router Link for real navigation"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "civic", "studio"],
+  "dependencies": ["class-variance-authority", "lucide-react", "radix-ui"],
+  "requires": ["button", "sheet", "tooltip"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/sidebar.tsx"]
+  },
+  "status": "stable"
+}

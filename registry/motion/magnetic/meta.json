@@ -1,0 +1,42 @@
+{
+  "id": "magnetic",
+  "name": "Magnetic and Pressable",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "Two micro-interactions: Magnetic pulls a button slightly toward a nearby pointer and springs back; Pressable gives any element a small physical press.",
+  "tags": ["magnetic", "press", "hover", "micro-interaction", "whileTap", "cursor", "cta", "spring"],
+  "useWhen": [
+    "The one hero CTA on a landing page, where a little attention is the job (attention)",
+    "Pressable on custom clickable surfaces (cards, tiles) that lack the button's 1px press (feedback)"
+  ],
+  "avoidWhen": [
+    "Dense product UI, forms, tables and menus: moving targets slow down precise clicking",
+    "More than one or two magnetic elements per screen",
+    "Touch-first layouts: it is disabled there anyway, so do not design around it"
+  ],
+  "states": ["rest", "pulled (pointer near)", "pressed", "touch (inactive)", "reduced motion (inactive)"],
+  "a11y": [
+    "Purely visual; the child keeps its own role, focus and keyboard behaviour",
+    "Only active for (hover: hover) and (pointer: fine), so touch and pen never drift",
+    "Reduced motion: no pull and no press scale"
+  ],
+  "notes": [
+    "intensity 0.3 and a 24px field are the tasteful ceiling; 0.6+ looks like the button is fleeing",
+    "Wrap Magnetic around Pressable around the button, in that order",
+    "Pull, then a short spring back with a little bounce, is the whole effect: no glow, no scale on hover",
+    "Expressive: use on landing pages, not app chrome"
+  ],
+  "tone": "expressive",
+  "themes": ["studio", "atelier", "neutral"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "motion-primitives",
+    "url": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "author": "ibelick",
+    "files": ["components/core/magnetic.tsx"]
+  },
+  "status": "stable"
+}

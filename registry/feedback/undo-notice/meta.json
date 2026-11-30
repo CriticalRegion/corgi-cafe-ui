@@ -1,0 +1,41 @@
+{
+  "id": "undo-notice",
+  "name": "Undo notice",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "The confirmation-with-undo pattern as an inline strip: act immediately, say what happened, and commit only when a pausable countdown runs out.",
+  "tags": ["undo", "confirmation", "delete", "reversible", "countdown", "snackbar", "optimistic"],
+  "useWhen": [
+    "Deleting, archiving or sending where a confirm dialog would add friction to a common action",
+    "Row-level actions in a table or list, replacing the row in place so the layout does not shift",
+    "Actions that can be genuinely held back for a few seconds (delayed send, deferred delete)"
+  ],
+  "avoidWhen": [
+    "Irreversible or high-stakes actions (closing an account, wiring funds): use a confirm dialog with the consequence spelled out",
+    "Global confirmations that are not tied to a place on the page: use toast-sonner with an Undo action",
+    "When the action cannot actually be reversed after the timer: do not imply it can"
+  ],
+  "states": ["counting down", "paused (hover or focus)", "undone", "expired", "reduced motion (no bar)"],
+  "a11y": [
+    "role=status (polite): the message is announced without taking focus",
+    "Undo is a real button in the tab order; the countdown pauses while it or the strip has hover or keyboard focus",
+    "The seconds counter is aria-hidden so the countdown does not chatter; the message states the action once",
+    "Under reduced motion the progress bar is removed and the seconds counter remains",
+    "Longer default (6 s) and pause on focus give keyboard and screen reader users time to act"
+  ],
+  "notes": [
+    "Make the real commit happen in onExpire and keep the action reversible until then",
+    "Use the same height as the row it replaces so nothing jumps",
+    "Past-tense message with the item name (INV-2041 deleted); the countdown bar is a hairline, not a loader",
+    "Stack at most one or two per list; for bulk operations show a single notice for the batch"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

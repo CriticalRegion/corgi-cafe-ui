@@ -1,0 +1,45 @@
+{
+  "id": "tooltip",
+  "name": "Tooltip",
+  "category": "overlays",
+  "kind": "component",
+  "summary": "A compact label for icon buttons and truncated text with a 200ms intent delay, instant hand-off between neighbours and an optional shortcut chip.",
+  "tags": ["tooltip", "hint", "label", "icon button", "keyboard shortcut", "radix", "shadcn"],
+  "useWhen": [
+    "Naming icon-only buttons in toolbars and rails",
+    "Showing a keyboard shortcut next to an action",
+    "Explaining why a control is unavailable (on a focusable wrapper)"
+  ],
+  "avoidWhen": [
+    "Anything interactive, long or essential: use popover or visible text",
+    "Touch-only contexts where hover does not exist: show the label inline",
+    "Rich previews of a link or user: use hover-card"
+  ],
+  "states": ["closed", "delayed-open", "instant-open (after a neighbour)", "closed on Escape or press", "with shortcut chip"],
+  "a11y": [
+    "Opens on hover and on keyboard focus; Escape dismisses it",
+    "Content is role=tooltip and linked to the trigger with aria-describedby",
+    "A tooltip does not replace an accessible name: icon buttons still need aria-label",
+    "A disabled button never fires hover or focus, so wrap it in a tabIndex=0 element",
+    "Short 100 to 150ms fade; reduced motion keeps only the fade"
+  ],
+  "notes": [
+    "The inverted foreground/background colouring is the style: it reads as an overlay on any surface",
+    "Keep the copy to a few words; sentence case, no full stop",
+    "Wrap an area in TooltipProvider so neighbouring tooltips skip the delay",
+    "tooltip.css holds the keyframes; copy it with index.tsx"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "civic", "atelier", "studio"],
+  "dependencies": ["radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/tooltip.tsx"]
+  },
+  "status": "stable"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "connection-status",
+  "name": "Connection status pill",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "A compact pill for realtime link health (live, reconnecting, slow, offline) with optional latency or retry detail, a dot-only mode and a browser-online hook.",
+  "tags": ["connection", "status", "online", "offline", "websocket", "sync", "pill", "reconnecting"],
+  "useWhen": [
+    "Realtime or sync features (collaborative editing, live orders, device telemetry) where users need to trust what they see",
+    "A header or toolbar slot that should be quiet when fine and obvious when not",
+    "Showing a retry countdown or latency next to the state"
+  ],
+  "avoidWhen": [
+    "Page-wide offline messaging that explains consequences: use banner",
+    "Data freshness on a request-response page: use last-updated",
+    "Business status such as an invoice being paid or overdue: use a badge"
+  ],
+  "states": ["online", "connecting", "degraded", "offline", "with detail", "compact", "with retry"],
+  "a11y": [
+    "role=status (polite): state changes are announced without moving focus",
+    "Compact mode keeps the full text as sr-only content plus a title tooltip",
+    "State is carried by text, never by the dot colour alone",
+    "The pinging dot and pulsing dot only animate under motion-safe; static otherwise"
+  ],
+  "notes": [
+    "Live is green and soft on purpose: a healthy connection should not draw the eye, so keep it small",
+    "Detail text (38 ms, retry in 8 s) should be real, measured values or omitted",
+    "navigator.onLine only means a network interface exists; use useOnlineStatus as the offline signal and a heartbeat for live",
+    "Gets loud if you pair offline with a banner and a toast at once; choose one"
+  ],
+  "tone": "quiet",
+  "themes": ["signal", "neutral", "studio"],
+  "dependencies": ["class-variance-authority"],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

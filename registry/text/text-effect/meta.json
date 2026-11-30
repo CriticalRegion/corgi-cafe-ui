@@ -1,0 +1,43 @@
+{
+  "id": "text-effect",
+  "name": "Text Effect",
+  "category": "text",
+  "kind": "animation",
+  "summary": "Staggered line, word or character entrance with five presets, including a masked editorial rise, that can play on mount, on a trigger or once when scrolled into view.",
+  "tags": ["text reveal", "stagger", "headline", "split text", "in view", "entrance", "mask reveal", "blur in"],
+  "useWhen": [
+    "A hero headline that should arrive line by line (per=line, preset=rise)",
+    "A section heading below the fold that reveals once as it scrolls in (inView)",
+    "Swapping a short summary sentence in and out with trigger"
+  ],
+  "avoidWhen": [
+    "Body copy, labels or anything users read repeatedly: render it static",
+    "Text that changes value in place (a status or count): use text-loop or a number animation",
+    "More than one staggered reveal on the same screen at once"
+  ],
+  "states": ["hidden", "entering", "visible", "exiting (trigger=false)", "waiting for view (inView)", "reduced motion (single fade)"],
+  "a11y": [
+    "The full string sits in an sr-only span; animated word and char segments are aria-hidden",
+    "Line mode keeps real text in each line, so nothing is duplicated",
+    "Reduced motion: no travel or blur, the whole block fades in over 150ms"
+  ],
+  "notes": [
+    "rise with per=line is the most editorial option; it relies on the display font and tight tracking",
+    "Keep stagger short (default 0.12s per line); longer reads as a slideshow",
+    "blur presets get heavy on large blocks of text; keep them to one sentence",
+    "Do not animate per char on more than three words"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "neutral", "studio"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "motion-primitives",
+    "url": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "author": "ibelick",
+    "files": ["components/core/text-effect.tsx"]
+  },
+  "status": "stable"
+}

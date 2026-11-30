@@ -1,0 +1,43 @@
+{
+  "id": "number-flow",
+  "name": "Animated Number",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A token-timed wrapper over Number Flow: locale-formatted numbers whose digits roll to the new value, with grouping, rollover limits and sign colouring.",
+  "tags": ["number", "ticker", "counter", "kpi", "price", "countdown", "number flow", "odometer", "currency"],
+  "useWhen": [
+    "A number changes because the user did something (quantity, plan toggle, filter): the roll shows cause and effect (feedback)",
+    "Dashboard KPIs that refresh a few times a minute at most",
+    "Countdowns and timers where digits must roll over cleanly"
+  ],
+  "avoidWhen": [
+    "Values that tick many times per second (prices streaming, upload bytes): animation becomes noise; render text",
+    "Tables with dozens of numbers updating at once: animate the headline total only",
+    "A one-off count-up on a marketing stat that never changes: a static number is more honest"
+  ],
+  "states": ["static", "increasing", "decreasing", "width change", "grouped", "reduced motion (instant)"],
+  "a11y": [
+    "Number Flow renders the formatted value as accessible text, so screen readers read '$48,210.40', not digits",
+    "Reduced motion (gallery toggle, MotionConfig or OS) sets animated=false: the value changes instantly",
+    "Add aria-live on a parent only when the change is important; countdowns should use role=timer with a label"
+  ],
+  "notes": [
+    "tabular-nums is on by default; never remove it or digits jitter sideways",
+    "Group related numbers (AnimatedNumberGroup) so a currency and its delta move as one",
+    "signTone is for deltas only; colouring a balance green reads like advice",
+    "Gets loud when every number on a page rolls: pick the one the user just changed"
+  ],
+  "tone": "quiet",
+  "themes": ["ledger", "neutral", "signal"],
+  "dependencies": ["@number-flow/react", "motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Number Flow",
+    "url": "https://github.com/barvian/number-flow",
+    "license": "MIT",
+    "author": "Maxwell Barvian",
+    "files": ["packages/react/src/index.tsx"]
+  },
+  "status": "stable"
+}

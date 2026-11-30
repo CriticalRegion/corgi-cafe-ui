@@ -1,0 +1,34 @@
+{
+  "id": "scroll-driven-reveal",
+  "name": "Scroll-driven Reveal (CSS)",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "Fade, rise, scale or slide-in tied to an element's trip through the viewport with CSS animation-timeline: view(), so it runs off the main thread with no observers and degrades to plain content.",
+  "tags": ["scroll", "reveal", "css", "animation-timeline", "view timeline", "scroll-driven", "no js", "entrance"],
+  "useWhen": [
+    "Landing and story pages where sections should arrive as the reader scrolls, with zero JavaScript cost (attention, pacing)",
+    "Long lists of cards or steps where per-item observers would be heavy",
+    "Pages that must stay readable without JS or on older browsers (it falls back to visible content)"
+  ],
+  "avoidWhen": [
+    "App screens and dashboards: content must be there when the user looks",
+    "When you need a callback or a once-only reveal: use in-view-reveal (Motion), which can stay revealed",
+    "Text the user has to read while scrolling fast: it is scrubbed, so it can be half-faded"
+  ],
+  "states": ["revealing (scrubbed with scroll)", "revealed", "unsupported browser (static)", "reduced motion (static)"],
+  "a11y": [
+    "Only runs under prefers-reduced-motion: no-preference; otherwise content is static",
+    "Content is in the DOM and readable at all times; only opacity and translate animate"
+  ],
+  "notes": [
+    "Scrubbed, not triggered: scrolling back up reverses it. That is the point; if it feels wrong, use in-view-reveal",
+    "Keep the distance small (24px default, --hd-sdr-distance to change) and the range early (entry 0% to cover 30%)",
+    "Works inside scroll containers too; the nearest scroller drives it"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "studio", "neutral"],
+  "dependencies": [],
+  "requires": [],
+  "source": { "kind": "inspired", "name": "Scroll-driven Animations (Bramus)", "url": "https://scroll-driven-animations.style/" },
+  "status": "stable"
+}

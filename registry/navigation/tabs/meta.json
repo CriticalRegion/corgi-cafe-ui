@@ -1,0 +1,46 @@
+{
+  "id": "tabs",
+  "name": "Tabs",
+  "category": "navigation",
+  "kind": "component",
+  "summary": "Accessible tabs on Radix with an indicator that glides between triggers on a snappy spring, in underline and segmented variants.",
+  "tags": ["tabs", "tab list", "segmented control", "indicator", "navigation", "motion", "radix", "shadcn"],
+  "useWhen": [
+    "Switching between peer views of the same object: Activity, Reports, Settings",
+    "A segmented control for a view or range that changes content on the page (7, 30, 90 days)",
+    "Status filters above a table, with counts"
+  ],
+  "avoidWhen": [
+    "Navigating between routes: use real links (top-nav or app-shell) so URLs and the back button work",
+    "Sequential steps: use stepper",
+    "More than about 7 tabs: use a menu or a sidebar"
+  ],
+  "states": ["default", "hover", "active", "focus-visible", "disabled", "controlled and uncontrolled", "overflow scroll on narrow screens"],
+  "a11y": [
+    "role=tablist, tab and tabpanel with aria-selected and aria-controls from Radix",
+    "Roving tabindex: Tab enters the list once; Left, Right, Home and End move and activate",
+    "Disabled tabs are skipped; the panel is focusable so keyboard users can reach its content",
+    "The indicator is aria-hidden decoration; state is conveyed by aria-selected and text colour",
+    "Reduced motion removes the glide (the indicator jumps) and the panel keeps only a fade"
+  ],
+  "notes": [
+    "The glide is the whole personality: one spring, 200ms visual duration, no bounce",
+    "Underline for page-level views, segmented for compact inline controls",
+    "Each Tabs instance gets its own layoutId namespace so several can share a page",
+    "Counts belong in a muted chip, not a coloured badge",
+    "Tab panels animate in with a 4px rise; tabs-content styles live in tabs.css"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "atelier"],
+  "dependencies": ["motion", "radix-ui"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/tabs.tsx"]
+  },
+  "status": "stable"
+}

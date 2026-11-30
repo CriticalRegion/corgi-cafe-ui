@@ -1,0 +1,41 @@
+{
+  "id": "last-updated",
+  "name": "Last updated indicator",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "A quiet 'Updated 3 minutes ago' that keeps itself current, switches to a warning once data is stale, and offers a refresh button that announces only what changed.",
+  "tags": ["freshness", "last updated", "stale", "timestamp", "refresh", "relative time", "data"],
+  "useWhen": [
+    "Dashboards, balances and lists whose truth decays (cash positions, rates, queue depth)",
+    "Data fetched on an interval or on demand, where users need to judge whether to refresh",
+    "Any card or toolbar where a stale number could lead to a wrong decision"
+  ],
+  "avoidWhen": [
+    "Data that updates live over a socket: show connection-status instead",
+    "Content that never changes (documents, receipts): show the created date",
+    "A background refresh in progress with named steps: use progress-status"
+  ],
+  "states": ["fresh", "stale", "refreshing", "no refresh action", "custom label", "frozen clock"],
+  "a11y": [
+    "Uses a real <time> element with a machine-readable dateTime and the exact time in a title",
+    "The ticking relative text is not a live region; a separate role=status region announces only 'out of date', 'up to date' and 'refreshed'",
+    "Refresh is a labelled button, disabled while refreshing, and focus stays on it",
+    "Stale state changes the icon and adds words, so colour is not the only cue",
+    "Spinner on the refresh icon stops under reduced motion"
+  ],
+  "notes": [
+    "Muted by default so it never competes with the number it describes; only the stale state asks for attention",
+    "Pick staleAfter from the decision, not the polling interval: balances 5 minutes, FX rates 15, reports a day",
+    "Pass now={Date.now()} from a shared clock if many indicators on a page must tick together",
+    "Stale warning is text-warning on the page background, so keep it small and let the refresh button do the work"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal"],
+  "dependencies": ["lucide-react"],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

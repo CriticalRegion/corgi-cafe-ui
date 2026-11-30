@@ -1,0 +1,43 @@
+{
+  "id": "streaming-text",
+  "name": "Streaming Text",
+  "category": "ai",
+  "kind": "animation",
+  "summary": "Model output that grows chunk by chunk with an inline block caret, a shimmering Thinking label, and a timer-driven useSimulatedStream hook for network-free demos.",
+  "tags": ["streaming", "typing", "caret", "cursor", "llm", "tokens", "thinking", "shimmer", "chat"],
+  "useWhen": [
+    "Rendering an assistant reply while tokens arrive (pass the text so far and streaming)",
+    "A hackathon demo that must look live without an API key: useSimulatedStream replays a fixture",
+    "The gap before the first token: ThinkingLabel with a status such as 'Searching 3 sources…'"
+  ],
+  "avoidWhen": [
+    "Marketing headlines that type themselves: use a typewriter text effect instead",
+    "Static text that is already complete: render it plainly, no caret",
+    "Markdown with code fences: pass rendered markdown as children (see message-thread) rather than raw text"
+  ],
+  "states": ["idle", "waiting (caret only)", "streaming", "stopped (partial text kept)", "done"],
+  "a11y": [
+    "aria-busy while streaming; deliberately not a live region, so screen readers are not flooded per token",
+    "Caret is aria-hidden",
+    "Reduced motion: caret stops blinking, the shimmer becomes plain muted text, and simulated streams use 6x larger chunks"
+  ],
+  "notes": [
+    "Model prose uses font-display (Newsreader in studio) at 17px; UI chrome stays font-sans. That contrast is the point",
+    "The caret is a solid 0.5ch block at 70% foreground, not a pipe and not coloured",
+    "Chunk sizes are randomised in a range; a constant cadence reads as fake",
+    "Gets loud if you fade in every token or add a glow to the caret: don't"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "neutral"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/shimmer.tsx"]
+  },
+  "status": "stable"
+}

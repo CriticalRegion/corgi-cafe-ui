@@ -1,0 +1,41 @@
+{
+  "id": "toast-stack",
+  "name": "Spring Toast Stack",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A Sonner-style notification stack as a readable motion recipe: toasts tuck behind the newest with scale and peek offsets, fan out on hover or focus, pause their timers while expanded, and swipe right to dismiss.",
+  "tags": ["toast", "notification", "stack", "sonner", "spring", "swipe to dismiss", "snackbar", "undo"],
+  "useWhen": [
+    "Brief, non-blocking confirmation of something the user just did (sent, saved, exported), especially with an Undo (feedback)",
+    "Several events can arrive close together and should not cover the page: the pile keeps them in one corner",
+    "You want to own the stack's motion and styling in-repo"
+  ],
+  "avoidWhen": [
+    "You need a global imperative API, promise toasts and battle-tested edge cases: use feedback/toast-sonner",
+    "Errors the user must fix: show them inline next to the cause; a toast disappears",
+    "Critical alerts that need acknowledgement: use an alert dialog"
+  ],
+  "states": ["empty", "single", "stacked (collapsed)", "expanded (hover/focus)", "auto-dismiss", "sticky (duration 0)", "with action", "swiping", "reduced motion (fades, no drag)"],
+  "a11y": [
+    "Labelled 'Notifications' region; each toast is role=status, errors role=alert",
+    "Keyboard focus inside the stack expands it and pauses timers; every toast has a Dismiss button",
+    "Toasts hidden behind the pile are aria-hidden and not clickable",
+    "Reduced motion: no springs, no stacking scale, no swipe; toasts fade"
+  ],
+  "notes": [
+    "Peek is 10px and scale steps 5%: enough to read as a pile, not a deck of cards",
+    "Only three are visible collapsed; the rest wait behind",
+    "spring.smooth (0.35s, bounce 0.1) for movement; exits slide 40px right on the exit ease to match the swipe",
+    "Keep toasts to one line of title plus one of detail; anything longer belongs in the page"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "ledger"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "inspired",
+    "name": "Sonner",
+    "url": "https://github.com/emilkowalski/sonner"
+  },
+  "status": "stable"
+}

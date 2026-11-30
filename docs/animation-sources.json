@@ -1,0 +1,5790 @@
+{
+  "$comment": "Animation sources: libraries, collections, asset banks and references for web and app motion. Edit this file, then run `npm run animation-sources` to rebuild docs/ANIMATION_SOURCES.md (add --refresh to re-read stars, licences and last push from GitHub).",
+  "checked": "2026-11-29",
+  "legend": {
+    "yes": "Allow-listed licence (MIT, Apache-2.0, ISC, BSD, 0BSD, Unlicense, CC0): vendor into the registry with attribution.",
+    "yes-nc": "MIT + Commons Clause: allowed in this never-sold registry with attribution; record the licence.",
+    "dependency": "Install it as a package in a project; do not vendor its files into the registry (GSAP Standard licence, MPL, AGPL tools, Remotion).",
+    "verify": "Custom terms or no licence file: read the terms first; if they do not clearly allow copying, treat it as no.",
+    "no": "GPL, paid, all rights reserved or no licence: link it as inspired and write original code.",
+    "assets": "Media files (Lottie, Rive, icons, illustrations) under the site's own terms: use them in a project with the credit they ask for; never bulk-copy them into this repo.",
+    "link": "Reference or inspiration only."
+  },
+  "sections": [
+    {
+      "id": "engines",
+      "title": "Engines and core libraries",
+      "intro": "Install these as packages: they do the animating. The registry entries are built on Motion."
+    },
+    {
+      "id": "components",
+      "title": "Copy-paste component collections",
+      "intro": "Source to harvest registry entries from, or to copy into a project directly. React unless the platform column says otherwise."
+    },
+    {
+      "id": "scroll",
+      "title": "Scroll, page and view transitions",
+      "intro": "Prefer CSS scroll-driven animations and the View Transitions API where they are supported; the libraries cover the rest."
+    },
+    {
+      "id": "text",
+      "title": "Text effects",
+      "intro": "Splitting, typing and handwriting. The registry already has seven text entries."
+    },
+    {
+      "id": "loaders",
+      "title": "Loaders, skeletons and progress",
+      "intro": "Pick one loader style per product. Skeleton screens beat spinners when the layout is known."
+    },
+    {
+      "id": "icons",
+      "title": "Animated icons",
+      "intro": "Icons that animate on hover, tap or state change."
+    },
+    {
+      "id": "backgrounds",
+      "title": "Backgrounds, shaders, particles and 3D",
+      "intro": "Brand moments for a hero only (tone expressive). Pause them off-screen and render a still frame under reduced motion."
+    },
+    {
+      "id": "vector",
+      "title": "Lottie, Rive and vector runtimes",
+      "intro": "Players for designer-made animation. Lottie is playback; Rive adds state machines and inputs."
+    },
+    {
+      "id": "mobile",
+      "title": "Native mobile: React Native, Flutter, iOS, Android",
+      "intro": "Platform animation libraries and example repos."
+    },
+    {
+      "id": "css",
+      "title": "CSS animation libraries",
+      "intro": "Drop-in keyframes and utilities. Check the licence: two of the best known are not on the allow-list."
+    },
+    {
+      "id": "codrops",
+      "title": "Codrops demo repos",
+      "intro": "Creative experiments with an article each. Mostly older code: port the idea onto Motion or CSS rather than the jQuery."
+    },
+    {
+      "id": "skills",
+      "title": "Agent skills for web and app motion",
+      "intro": "Instruction packs that teach a coding agent web and app motion: GSAP, Motion, CSS, Rive, Lottie, three.js and shaders, SwiftUI, Reanimated. Most date from 2026, so their stars say more about hype than proven quality. Read a skill before you install it, as you would any code an agent runs. Skills for making videos are left out; the few video tools are in the next section."
+    },
+    {
+      "id": "tools",
+      "title": "Tools for making motion and video from code",
+      "intro": "For launch films, demo videos and explainers made from code, rather than UI motion."
+    },
+    {
+      "id": "assets",
+      "title": "Asset banks and generators",
+      "intro": "Sites with ready animations, icons and snippets. Their terms differ: read the note on each."
+    },
+    {
+      "id": "inspiration",
+      "title": "Inspiration: look, do not copy",
+      "intro": "Recorded interactions and showcase sites for finding the right motion before building it."
+    },
+    {
+      "id": "guides",
+      "title": "Guidelines, tokens and timing tools",
+      "intro": "Easing and duration references, and the accessibility rules behind the reduced-motion requirements in MOTION.md."
+    },
+    {
+      "id": "lists",
+      "title": "Awesome lists and catalogs",
+      "intro": "For finding what this file does not cover."
+    }
+  ],
+  "harvestNext": [
+    {
+      "id": "celebration-burst",
+      "category": "feedback",
+      "from": "catdad/canvas-confetti",
+      "license": "ISC",
+      "why": "A confetti burst for a consumer or celebratory moment (first order, streak, launch), fired once from the button that caused it. Not for routine success: success-check and file-dropzone rightly say no confetti there."
+    },
+    {
+      "id": "lottie-player",
+      "category": "motion",
+      "from": "LottieFiles/dotlottie-web",
+      "license": "MIT",
+      "why": "A themed player for empty, success and onboarding illustrations, with a still poster frame under reduced motion."
+    },
+    {
+      "id": "rive-player",
+      "category": "motion",
+      "from": "rive-app/rive-react",
+      "license": "MIT",
+      "why": "Interactive state-machine animation (mascot, toggle, rating) driven by app state."
+    },
+    {
+      "id": "animated-icons",
+      "category": "actions",
+      "from": "pqoqubbw/icons",
+      "license": "MIT",
+      "why": "Lucide icons that animate on hover and focus, matching the icon set the registry already uses."
+    },
+    {
+      "id": "thinking-orb",
+      "category": "ai",
+      "from": "Jakubantalik/thinking-orbs",
+      "license": "MIT",
+      "why": "A calm \"working\" indicator for agent UIs that is not another spinner."
+    },
+    {
+      "id": "smooth-scroll",
+      "category": "motion",
+      "from": "darkroomengineering/lenis",
+      "license": "MIT",
+      "why": "Smooth scrolling for scroll-story landing pages, switched off under reduced motion."
+    },
+    {
+      "id": "scroll-driven-reveal",
+      "category": "motion",
+      "from": "eakbulut/dolly",
+      "license": "MIT",
+      "why": "Reveals and parallax in pure CSS (animation-timeline), no JavaScript; complements in-view-reveal."
+    },
+    {
+      "id": "shader-gradient",
+      "category": "backgrounds",
+      "from": "paper-design/shaders",
+      "license": "Apache-2.0",
+      "why": "A GPU mesh gradient with grain from Paper Shaders, coloured from theme tokens, for a hero where gradient-orbs (CSS blur) is too soft."
+    },
+    {
+      "id": "line-draw",
+      "category": "motion",
+      "from": "maxwellito/vivus",
+      "license": "MIT",
+      "why": "An SVG logo or illustration that draws its strokes once on entry, for a hero or empty state; success-check only covers the tick."
+    },
+    {
+      "id": "handwriting-text",
+      "category": "text",
+      "from": "gkurt/tegaki",
+      "license": "MIT",
+      "why": "A signature or annotation that writes itself, once, for a hero or a receipt."
+    }
+  ],
+  "sources": [
+    {
+      "name": "Motion (formerly Framer Motion)",
+      "section": "engines",
+      "repo": "motiondivision/motion",
+      "url": "https://github.com/motiondivision/motion",
+      "stars": 35826,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react",
+        "vue",
+        "js"
+      ],
+      "bestFor": "The default for React: layout animations, shared elements, gestures, scroll and springs. Hack Design's registry is built on it.",
+      "notes": "Motion+ premium examples and components are paid: inspired only."
+    },
+    {
+      "name": "GSAP",
+      "section": "engines",
+      "repo": "greensock/GSAP",
+      "url": "https://github.com/greensock/GSAP",
+      "stars": 31503,
+      "license": "GSAP-Standard",
+      "mayCopy": "dependency",
+      "pushed": "2026-11-04",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Timelines and sequencing, ScrollTrigger, SplitText, MorphSVG, Flip. Every plugin is free since 3.13.",
+      "notes": "Standard \"No Charge\" licence (Webflow): free for commercial sites and apps; you may not use it to build a no-code animation tool that competes with Webflow."
+    },
+    {
+      "name": "anime.js",
+      "section": "engines",
+      "repo": "juliangarnier/anime",
+      "url": "https://github.com/juliangarnier/anime",
+      "stars": 75265,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-02",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "A small, framework-free engine with timelines, staggering, SVG morphing and draggables (v4)."
+    },
+    {
+      "name": "react-spring",
+      "section": "engines",
+      "repo": "pmndrs/react-spring",
+      "url": "https://github.com/pmndrs/react-spring",
+      "stars": 29359,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "react",
+        "react-native"
+      ],
+      "bestFor": "Spring physics for React and React Native, including react-three-fiber scenes."
+    },
+    {
+      "name": "AutoAnimate",
+      "section": "engines",
+      "repo": "formkit/auto-animate",
+      "url": "https://github.com/formkit/auto-animate",
+      "stars": 13982,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "js",
+        "react",
+        "vue",
+        "svelte"
+      ],
+      "bestFor": "One line that animates items being added, removed and moved in any list. The cheapest win for a hackathon UI."
+    },
+    {
+      "name": "mo.js",
+      "section": "engines",
+      "repo": "mojs/mojs",
+      "url": "https://github.com/mojs/mojs",
+      "stars": 18953,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-30",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Motion-graphics bursts, shapes and swirls for celebratory moments."
+    },
+    {
+      "name": "Theatre.js",
+      "section": "engines",
+      "repo": "theatre-js/theatre",
+      "url": "https://github.com/theatre-js/theatre",
+      "stars": 13169,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2024-08-14",
+      "archived": false,
+      "platforms": [
+        "js",
+        "react"
+      ],
+      "bestFor": "A visual timeline editor for tuning web and three.js animations by hand.",
+      "notes": "Core is Apache-2.0; the Studio editor package is AGPL-3.0: keep Studio out of shipped code."
+    },
+    {
+      "name": "Motion for Vue",
+      "section": "engines",
+      "repo": "motiondivision/motion-vue",
+      "url": "https://github.com/motiondivision/motion-vue",
+      "stars": 2233,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-18",
+      "archived": false,
+      "platforms": [
+        "vue"
+      ],
+      "bestFor": "Motion's API for Vue and Nuxt."
+    },
+    {
+      "name": "@vueuse/motion",
+      "section": "engines",
+      "repo": "vueuse/motion",
+      "url": "https://github.com/vueuse/motion",
+      "stars": 2767,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-03-11",
+      "archived": false,
+      "platforms": [
+        "vue"
+      ],
+      "bestFor": "Vue composables and directives for enter, leave and hover motion."
+    },
+    {
+      "name": "motion-svelte",
+      "section": "engines",
+      "repo": "hanielu/motion-svelte",
+      "url": "https://github.com/hanielu/motion-svelte",
+      "stars": 168,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-15",
+      "archived": false,
+      "platforms": [
+        "svelte"
+      ],
+      "bestFor": "A Motion-style API for Svelte 5."
+    },
+    {
+      "name": "react-flip-toolkit",
+      "section": "engines",
+      "repo": "aholachek/react-flip-toolkit",
+      "url": "https://github.com/aholachek/react-flip-toolkit",
+      "stars": 4185,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-09-28",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "FLIP layout transitions with staggering, for grids and lists that reorder."
+    },
+    {
+      "name": "Scene.js",
+      "section": "engines",
+      "repo": "daybrush/scenejs",
+      "url": "https://github.com/daybrush/scenejs",
+      "stars": 2791,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2023-06-19",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Keyframe timelines for CSS and JS properties."
+    },
+    {
+      "name": "SVG.js",
+      "section": "engines",
+      "repo": "svgdotjs/svg.js",
+      "url": "https://github.com/svgdotjs/svg.js",
+      "stars": 11969,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-04",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Drawing and animating SVG from code."
+    },
+    {
+      "name": "Vivus",
+      "section": "engines",
+      "repo": "maxwellito/vivus",
+      "url": "https://github.com/maxwellito/vivus",
+      "stars": 15494,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2022-07-06",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Line-drawing animation for SVG strokes."
+    },
+    {
+      "name": "Lazy Line Painter",
+      "section": "engines",
+      "repo": "merri-ment/lazy-line-painter",
+      "url": "https://github.com/merri-ment/lazy-line-painter",
+      "stars": 1976,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2023-12-12",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "SVG path drawing with a composer for timing each path."
+    },
+    {
+      "name": "react-animatable",
+      "section": "engines",
+      "repo": "inokawa/react-animatable",
+      "url": "https://github.com/inokawa/react-animatable",
+      "stars": 120,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-10",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "About 1 kB of React hooks over the Web Animations API, for when Motion is too much."
+    },
+    {
+      "name": "Cambio",
+      "section": "engines",
+      "repo": "raphaelsalaja/cambio",
+      "url": "https://github.com/raphaelsalaja/cambio",
+      "stars": 211,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-09",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "A shared-element animation component for React."
+    },
+    {
+      "name": "rc-tween-one",
+      "section": "engines",
+      "repo": "react-component/tween-one",
+      "url": "https://github.com/react-component/tween-one",
+      "stars": 380,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-27",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Tween timelines as a React component (Ant Motion family)."
+    },
+    {
+      "name": "Popmotion",
+      "section": "engines",
+      "repo": "Popmotion/popmotion",
+      "url": "https://github.com/Popmotion/popmotion",
+      "stars": 20163,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-03-12",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "The functional animation primitives Motion grew out of.",
+      "notes": "Superseded by Motion; use Motion for new work."
+    },
+    {
+      "name": "AnimXYZ",
+      "section": "engines",
+      "repo": "ingram-projects/animxyz",
+      "url": "https://github.com/ingram-projects/animxyz",
+      "stars": 2507,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-20",
+      "archived": false,
+      "platforms": [
+        "css",
+        "vue",
+        "react"
+      ],
+      "bestFor": "Composable CSS animation variables (xyz-in, xyz-out) you combine instead of picking presets."
+    },
+    {
+      "name": "tailwindcss-motion",
+      "section": "engines",
+      "repo": "romboHQ/tailwindcss-motion",
+      "url": "https://github.com/romboHQ/tailwindcss-motion",
+      "stars": 3338,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-02-12",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Tailwind utilities for enter animations and loops, with a visual playground."
+    },
+    {
+      "name": "tw-animate-css",
+      "section": "engines",
+      "repo": "Wombosvideo/tw-animate-css",
+      "url": "https://github.com/Wombosvideo/tw-animate-css",
+      "stars": 824,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-02-28",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "The Tailwind v4 replacement for tailwindcss-animate that shadcn/ui uses for dialog and menu enter/exit."
+    },
+    {
+      "name": "tailwind-animations",
+      "section": "engines",
+      "repo": "midudev/tailwind-animations",
+      "url": "https://github.com/midudev/tailwind-animations",
+      "stars": 1541,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-30",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "A large set of ready Tailwind animation utilities."
+    },
+    {
+      "name": "tailwindcss-animate",
+      "section": "engines",
+      "repo": "jamiebuilds/tailwindcss-animate",
+      "url": "https://github.com/jamiebuilds/tailwindcss-animate",
+      "stars": 3014,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-07-28",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "The Tailwind v3 plugin behind shadcn's original enter/exit classes.",
+      "notes": "For Tailwind v4 use tw-animate-css."
+    },
+    {
+      "name": "NumberFlow",
+      "section": "engines",
+      "repo": "barvian/number-flow",
+      "url": "https://github.com/barvian/number-flow",
+      "stars": 7848,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-20",
+      "archived": false,
+      "platforms": [
+        "react",
+        "vue",
+        "svelte",
+        "js"
+      ],
+      "bestFor": "Numbers whose digits roll to their new value: prices, counters, stats. In the registry as number-flow."
+    },
+    {
+      "name": "rolling-number",
+      "section": "engines",
+      "repo": "kitlangton/rolling-number",
+      "url": "https://github.com/kitlangton/rolling-number",
+      "stars": 140,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-25",
+      "archived": false,
+      "platforms": [
+        "react",
+        "js"
+      ],
+      "bestFor": "Interruptible, locale-aware rolling numbers with a TypeScript core."
+    },
+    {
+      "name": "canvas-confetti",
+      "section": "engines",
+      "repo": "catdad/canvas-confetti",
+      "url": "https://github.com/catdad/canvas-confetti",
+      "stars": 12876,
+      "license": "ISC",
+      "mayCopy": "yes",
+      "pushed": "2025-10-25",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "The standard confetti burst for a success moment."
+    },
+    {
+      "name": "party.js",
+      "section": "engines",
+      "repo": "yiliansource/party-js",
+      "url": "https://github.com/yiliansource/party-js",
+      "stars": 1024,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Confetti and sparkles that burst from a specific element."
+    },
+    {
+      "name": "react-rewards",
+      "section": "engines",
+      "repo": "thedevelobear/react-rewards",
+      "url": "https://github.com/thedevelobear/react-rewards",
+      "stars": 1686,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-03",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Small reward bursts (confetti, emoji, balloons) tied to a button."
+    },
+    {
+      "name": "fireworks-js",
+      "section": "engines",
+      "repo": "crashmax-dev/fireworks-js",
+      "url": "https://github.com/crashmax-dev/fireworks-js",
+      "stars": 1385,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-07-16",
+      "archived": false,
+      "platforms": [
+        "js",
+        "react",
+        "vue",
+        "svelte"
+      ],
+      "bestFor": "A fireworks canvas for launch or celebration screens."
+    },
+    {
+      "name": "Sonner",
+      "section": "engines",
+      "repo": "emilkowalski/sonner",
+      "url": "https://github.com/emilkowalski/sonner",
+      "stars": 13341,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-10",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Toasts with a stacking and swipe-to-dismiss model worth copying. In the registry as toast-sonner and toast-stack."
+    },
+    {
+      "name": "Vaul",
+      "section": "engines",
+      "repo": "emilkowalski/vaul",
+      "url": "https://github.com/emilkowalski/vaul",
+      "stars": 8810,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-10-03",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "A mobile-style drawer with drag-to-dismiss and snap points."
+    },
+    {
+      "name": "ding",
+      "section": "engines",
+      "repo": "YusufCeng1z/ding",
+      "url": "https://github.com/YusufCeng1z/ding",
+      "stars": 866,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "platforms": [
+        "react",
+        "svelte",
+        "js"
+      ],
+      "bestFor": "Toasts with real spring physics that morph in place, no dependencies."
+    },
+    {
+      "name": "interior",
+      "section": "engines",
+      "repo": "ddoemonn/interior",
+      "url": "https://github.com/ddoemonn/interior",
+      "stars": 1285,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Micro-interactions for the half-second after a click: presses, confirms, copies."
+    },
+    {
+      "name": "Lenis",
+      "section": "scroll",
+      "repo": "darkroomengineering/lenis",
+      "url": "https://github.com/darkroomengineering/lenis",
+      "stars": 17547,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "js",
+        "react",
+        "vue"
+      ],
+      "bestFor": "Smooth scrolling that keeps native scroll behaviour; pairs with GSAP ScrollTrigger."
+    },
+    {
+      "name": "Locomotive Scroll",
+      "section": "scroll",
+      "repo": "locomotivemtl/locomotive-scroll",
+      "url": "https://github.com/locomotivemtl/locomotive-scroll",
+      "stars": 8901,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-16",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Viewport detection, smooth scroll and parallax (v5 is built on Lenis)."
+    },
+    {
+      "name": "Barba.js",
+      "section": "scroll",
+      "repo": "barbajs/barba",
+      "url": "https://github.com/barbajs/barba",
+      "stars": 13015,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-12-02",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Page transitions for multi-page sites, usually driven by GSAP."
+    },
+    {
+      "name": "swup",
+      "section": "scroll",
+      "repo": "swup/swup",
+      "url": "https://github.com/swup/swup",
+      "stars": 5258,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-03",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Page transitions for server-rendered sites with a plugin system."
+    },
+    {
+      "name": "Taxi.js",
+      "section": "scroll",
+      "repo": "craftedbygc/taxi",
+      "url": "https://github.com/craftedbygc/taxi",
+      "stars": 642,
+      "license": "BSD-3-Clause",
+      "mayCopy": "yes",
+      "pushed": "2026-09-27",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Small PJAX navigation with per-route transitions."
+    },
+    {
+      "name": "AOS",
+      "section": "scroll",
+      "repo": "michalsnik/aos",
+      "url": "https://github.com/michalsnik/aos",
+      "stars": 28051,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-03-26",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Data-attribute animate-on-scroll.",
+      "notes": "Unmaintained; CSS scroll-driven animations or Motion's whileInView do this better now."
+    },
+    {
+      "name": "ScrollReveal",
+      "section": "scroll",
+      "repo": "jlmakes/scrollreveal",
+      "url": "https://github.com/jlmakes/scrollreveal",
+      "stars": 22472,
+      "license": "GPL-3.0",
+      "mayCopy": "no",
+      "pushed": "2026-11-11",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Scroll-triggered reveals.",
+      "notes": "GPL-3.0 or a paid commercial licence."
+    },
+    {
+      "name": "Awesome Reveal",
+      "section": "scroll",
+      "repo": "awesome-reveal/awesome-reveal",
+      "url": "https://github.com/awesome-reveal/awesome-reveal",
+      "stars": 1195,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react",
+        "vue",
+        "js"
+      ],
+      "bestFor": "Reveal-on-scroll components built on IntersectionObserver."
+    },
+    {
+      "name": "Scrollama",
+      "section": "scroll",
+      "repo": "russellsamora/scrollama",
+      "url": "https://github.com/russellsamora/scrollama",
+      "stars": 6014,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-11-13",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Scrollytelling steps with IntersectionObserver."
+    },
+    {
+      "name": "Rellax",
+      "section": "scroll",
+      "repo": "dixonandmoe/rellax",
+      "url": "https://github.com/dixonandmoe/rellax",
+      "stars": 7116,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-08-24",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Lightweight parallax."
+    },
+    {
+      "name": "react-plx",
+      "section": "scroll",
+      "repo": "Stanko/react-plx",
+      "url": "https://github.com/Stanko/react-plx",
+      "stars": 688,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-14",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Parallax and scroll-linked property changes as a React component."
+    },
+    {
+      "name": "react-kino",
+      "section": "scroll",
+      "repo": "btahir/react-kino",
+      "url": "https://github.com/btahir/react-kino",
+      "stars": 220,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-26",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Cinematic scroll-driven storytelling sections."
+    },
+    {
+      "name": "dolly",
+      "section": "scroll",
+      "repo": "eakbulut/dolly",
+      "url": "https://github.com/eakbulut/dolly",
+      "stars": 34,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-31",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "34 scroll-driven camera moves on one attribute, pure CSS and no JavaScript."
+    },
+    {
+      "name": "Kinesis.js",
+      "section": "scroll",
+      "repo": "amineyarman/Kinesis.js",
+      "url": "https://github.com/amineyarman/Kinesis.js",
+      "stars": 241,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-06",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Tilt, parallax, magnetic, drag and scroll effects written as CSS."
+    },
+    {
+      "name": "scroll-timeline polyfill",
+      "section": "scroll",
+      "repo": "flackr/scroll-timeline",
+      "url": "https://github.com/flackr/scroll-timeline",
+      "stars": 1164,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2024-08-26",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "The polyfill for CSS scroll-driven animations (animation-timeline) where browsers lack them."
+    },
+    {
+      "name": "next-view-transitions",
+      "section": "scroll",
+      "repo": "shuding/next-view-transitions",
+      "url": "https://github.com/shuding/next-view-transitions",
+      "stars": 2379,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-03-06",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "View Transitions API page transitions for the Next.js App Router."
+    },
+    {
+      "name": "SSGOI",
+      "section": "scroll",
+      "repo": "meursyphus/ssgoi",
+      "url": "https://github.com/meursyphus/ssgoi",
+      "stars": 1019,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-16",
+      "archived": false,
+      "platforms": [
+        "react",
+        "vue",
+        "svelte"
+      ],
+      "bestFor": "Page transitions for SSR frameworks that also work in Safari."
+    },
+    {
+      "name": "next-transition-router",
+      "section": "scroll",
+      "repo": "ismamz/next-transition-router",
+      "url": "https://github.com/ismamz/next-transition-router",
+      "stars": 370,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-07",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Animated page transitions in the Next.js App Router with any animation library."
+    },
+    {
+      "name": "Astro VTBot",
+      "section": "scroll",
+      "repo": "martrapp/astro-vtbot",
+      "url": "https://github.com/martrapp/astro-vtbot",
+      "stars": 366,
+      "license": "ISC",
+      "mayCopy": "yes",
+      "pushed": "2026-09-09",
+      "archived": false,
+      "platforms": [
+        "astro"
+      ],
+      "bestFor": "A bag of tricks for Astro's view transitions."
+    },
+    {
+      "name": "sveltekit-view-transition",
+      "section": "scroll",
+      "repo": "paoloricciuti/sveltekit-view-transition",
+      "url": "https://github.com/paoloricciuti/sveltekit-view-transition",
+      "stars": 189,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-02",
+      "archived": false,
+      "platforms": [
+        "svelte"
+      ],
+      "bestFor": "View transitions in SvelteKit without boilerplate."
+    },
+    {
+      "name": "View Transitions Toolkit",
+      "section": "scroll",
+      "repo": "GoogleChromeLabs/view-transitions-toolkit",
+      "url": "https://github.com/GoogleChromeLabs/view-transitions-toolkit",
+      "stars": 193,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-06-10",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Chrome's helpers for View Transitions."
+    },
+    {
+      "name": "view-transitions-mock",
+      "section": "scroll",
+      "repo": "GoogleChromeLabs/view-transitions-mock",
+      "url": "https://github.com/GoogleChromeLabs/view-transitions-mock",
+      "stars": 71,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "A non-visual polyfill so same-document View Transition code runs everywhere."
+    },
+    {
+      "name": "routeveil",
+      "section": "scroll",
+      "repo": "milkevich/routeveil",
+      "url": "https://github.com/milkevich/routeveil",
+      "stars": 73,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-09",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Page and overlay transitions for React Router."
+    },
+    {
+      "name": "ie-page-transitions",
+      "section": "scroll",
+      "repo": "bramus/ie-page-transitions",
+      "url": "https://github.com/bramus/ie-page-transitions",
+      "stars": 39,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-07",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Internet Explorer's old page transitions rebuilt on View Transitions: a fun reference for the API."
+    },
+    {
+      "name": "Splitting.js",
+      "section": "text",
+      "repo": "shshaw/Splitting",
+      "url": "https://github.com/shshaw/Splitting",
+      "stars": 1758,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-06-19",
+      "archived": false,
+      "platforms": [
+        "js",
+        "css"
+      ],
+      "bestFor": "Splits text into chars, words and lines with CSS variables for staggered CSS animation."
+    },
+    {
+      "name": "SplitType",
+      "section": "text",
+      "repo": "lukePeavey/SplitType",
+      "url": "https://github.com/lukePeavey/SplitType",
+      "stars": 738,
+      "license": "ISC",
+      "mayCopy": "yes",
+      "pushed": "2023-12-03",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Splits text into lines, words and characters for GSAP or Motion."
+    },
+    {
+      "name": "Typed.js",
+      "section": "text",
+      "repo": "mattboldt/typed.js",
+      "url": "https://github.com/mattboldt/typed.js",
+      "stars": 16278,
+      "license": "GPL-3.0",
+      "mayCopy": "no",
+      "pushed": "2026-01-25",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Typewriter effect.",
+      "notes": "v3 moved to GPL-3.0; the registry's typewriter entry is MIT."
+    },
+    {
+      "name": "TypeIt",
+      "section": "text",
+      "repo": "alexmacarthur/typeit",
+      "url": "https://github.com/alexmacarthur/typeit",
+      "stars": 3177,
+      "license": "GPL-3.0",
+      "mayCopy": "no",
+      "pushed": "2025-04-04",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Typewriter effect with a rich API.",
+      "notes": "GPL-3.0 or a paid commercial licence."
+    },
+    {
+      "name": "Tegaki",
+      "section": "text",
+      "repo": "gkurt/tegaki",
+      "url": "https://github.com/gkurt/tegaki",
+      "stars": 3410,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-05",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Handwriting animation for any font or text."
+    },
+    {
+      "name": "Calligraph",
+      "section": "text",
+      "repo": "raphaelsalaja/calligraph",
+      "url": "https://github.com/raphaelsalaja/calligraph",
+      "stars": 454,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-09",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Fluid text transitions powered by Motion."
+    },
+    {
+      "name": "Magic UI",
+      "section": "components",
+      "repo": "magicuidesign/magicui",
+      "url": "https://github.com/magicuidesign/magicui",
+      "stars": 23674,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Landing-page motion: marquee, number ticker, animated beam, border beam, globe, particles. Magic UI Pro is paid."
+    },
+    {
+      "name": "motion-primitives",
+      "section": "components",
+      "repo": "ibelick/motion-primitives",
+      "url": "https://github.com/ibelick/motion-primitives",
+      "stars": 7070,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-28",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Tasteful Motion building blocks: text effects, morphing dialog, in-view, sliding number."
+    },
+    {
+      "name": "Animate UI",
+      "section": "components",
+      "repo": "imskyleen/animate-ui",
+      "url": "https://github.com/imskyleen/animate-ui",
+      "stars": 5160,
+      "license": "MIT+Commons-Clause",
+      "mayCopy": "yes-nc",
+      "pushed": "2026-11-15",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Animated Radix and Base UI primitives, text effects, icons and backgrounds."
+    },
+    {
+      "name": "React Bits",
+      "section": "components",
+      "repo": "DavidHDev/react-bits",
+      "url": "https://github.com/DavidHDev/react-bits",
+      "stars": 52948,
+      "license": "MIT+Commons-Clause",
+      "mayCopy": "yes-nc",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react",
+        "vue"
+      ],
+      "bestFor": "The biggest set of text animations, backgrounds and cursor effects. Take the TS + Tailwind variants."
+    },
+    {
+      "name": "Animata",
+      "section": "components",
+      "repo": "codse/animata",
+      "url": "https://github.com/codse/animata",
+      "stars": 3028,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Hundreds of small hand-made animations: text, cards, lists, backgrounds, widgets."
+    },
+    {
+      "name": "Cult UI",
+      "section": "components",
+      "repo": "nolly-studio/cult-ui",
+      "url": "https://github.com/nolly-studio/cult-ui",
+      "stars": 7774,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-29",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Dynamic island, texture buttons, expandable cards and popovers with motion. Cult Pro is paid."
+    },
+    {
+      "name": "Fancy Components",
+      "section": "components",
+      "repo": "danielpetho/fancy",
+      "url": "https://github.com/danielpetho/fancy",
+      "stars": 3328,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Unusual, physics-y text and interaction components (gravity, scramble, underline, float)."
+    },
+    {
+      "name": "Eldora UI",
+      "section": "components",
+      "repo": "karthikmudunuri/eldoraui",
+      "url": "https://github.com/karthikmudunuri/eldoraui",
+      "stars": 1978,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-26",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Animated text, marquees and landing sections."
+    },
+    {
+      "name": "Kokonut UI",
+      "section": "components",
+      "repo": "kokonut-labs/kokonutui",
+      "url": "https://github.com/kokonut-labs/kokonutui",
+      "stars": 2447,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "AI-flavoured animated inputs, cards and buttons."
+    },
+    {
+      "name": "Smooth UI",
+      "section": "components",
+      "repo": "educlopez/smoothui",
+      "url": "https://github.com/educlopez/smoothui",
+      "stars": 1076,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Small, polished Motion interactions: expandable cards, animated inputs, notifications."
+    },
+    {
+      "name": "UI Layouts",
+      "section": "components",
+      "repo": "ui-layouts/uilayouts",
+      "url": "https://github.com/ui-layouts/uilayouts",
+      "stars": 3888,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Motion-heavy galleries, carousels and scroll sections."
+    },
+    {
+      "name": "SyntaxUI",
+      "section": "components",
+      "repo": "SyntaxUI/syntaxui",
+      "url": "https://github.com/SyntaxUI/syntaxui",
+      "stars": 991,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-18",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Tailwind components and effects with small animations."
+    },
+    {
+      "name": "starc007 UI components",
+      "section": "components",
+      "repo": "starc007/ui-components",
+      "url": "https://github.com/starc007/ui-components",
+      "stars": 2048,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react",
+        "react-native"
+      ],
+      "bestFor": "Animated components for React, Next.js and React Native."
+    },
+    {
+      "name": "Lightswind UI",
+      "section": "components",
+      "repo": "codingstella/Lightswind-UI-Library",
+      "url": "https://github.com/codingstella/Lightswind-UI-Library",
+      "stars": 1291,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "160+ animated components installed from a CLI."
+    },
+    {
+      "name": "useLayouts",
+      "section": "components",
+      "repo": "iurvish/uselayouts",
+      "url": "https://github.com/iurvish/uselayouts",
+      "stars": 725,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Animated components and micro-interactions built with Motion."
+    },
+    {
+      "name": "UI Beats",
+      "section": "components",
+      "repo": "nikhils4/ui-beats",
+      "url": "https://github.com/nikhils4/ui-beats",
+      "stars": 236,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-23",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "55 animated components you own, TypeScript + Tailwind + Motion."
+    },
+    {
+      "name": "Nonaxial",
+      "section": "components",
+      "repo": "AnukarOP/nonaxial",
+      "url": "https://github.com/AnukarOP/nonaxial",
+      "stars": 176,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Animated components that work with shadcn/ui."
+    },
+    {
+      "name": "Evil Buttons",
+      "section": "components",
+      "repo": "radiumcoders/Evil-Buttons",
+      "url": "https://github.com/radiumcoders/Evil-Buttons",
+      "stars": 315,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-20",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "A shadcn registry of playful, highly animated buttons."
+    },
+    {
+      "name": "PaceUI (GSAP blocks)",
+      "section": "components",
+      "repo": "paceui/gsap",
+      "url": "https://github.com/paceui/gsap",
+      "stars": 281,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-17",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "UI blocks animated with GSAP, a rare GSAP-first collection."
+    },
+    {
+      "name": "web-kits",
+      "section": "components",
+      "repo": "raphaelsalaja/web-kits",
+      "url": "https://github.com/raphaelsalaja/web-kits",
+      "stars": 610,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Interface kits with careful motion."
+    },
+    {
+      "name": "Bklit UI",
+      "section": "components",
+      "repo": "bklit/bklit-ui",
+      "url": "https://github.com/bklit/bklit-ui",
+      "stars": 2055,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-15",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "UI and chart components with animated charts."
+    },
+    {
+      "name": "MotionVariants",
+      "section": "components",
+      "repo": "ChrisAbdo/MotionVariants",
+      "url": "https://github.com/ChrisAbdo/MotionVariants",
+      "stars": 996,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2025-09-08",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Handmade Motion variants for entrances and hovers.",
+      "notes": "No licence file: inspired only."
+    },
+    {
+      "name": "Canvas UI",
+      "section": "components",
+      "repo": "DavidHDev/canvas-ui",
+      "url": "https://github.com/DavidHDev/canvas-ui",
+      "stars": 5678,
+      "license": "MIT+Commons-Clause",
+      "mayCopy": "yes-nc",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Real HTML with WebGL effects running over it."
+    },
+    {
+      "name": "ThreeUI",
+      "section": "components",
+      "repo": "MengTo/threeui",
+      "url": "https://github.com/MengTo/threeui",
+      "stars": 7540,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-17",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "A community catalog of interactive three.js components."
+    },
+    {
+      "name": "Svelte Animations",
+      "section": "components",
+      "repo": "SikandarJODD/svelte-animations",
+      "url": "https://github.com/SikandarJODD/svelte-animations",
+      "stars": 1245,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-03-04",
+      "archived": false,
+      "platforms": [
+        "svelte"
+      ],
+      "bestFor": "Magic UI and Aceternity-style components for Svelte."
+    },
+    {
+      "name": "Spark UI",
+      "section": "components",
+      "repo": "selemondev/spark-ui",
+      "url": "https://github.com/selemondev/spark-ui",
+      "stars": 633,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "vue"
+      ],
+      "bestFor": "Animated components for Vue and Nuxt."
+    },
+    {
+      "name": "nxui",
+      "section": "components",
+      "repo": "vinayakkulkarni/nxui",
+      "url": "https://github.com/vinayakkulkarni/nxui",
+      "stars": 234,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "vue"
+      ],
+      "bestFor": "388 animated copy-paste components for Vue 3 and Nuxt."
+    },
+    {
+      "name": "Motion Core",
+      "section": "components",
+      "repo": "kaltwrk/motion-core",
+      "url": "https://github.com/kaltwrk/motion-core",
+      "stars": 588,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-01",
+      "archived": false,
+      "platforms": [
+        "svelte"
+      ],
+      "bestFor": "Curated Svelte motion components."
+    },
+    {
+      "name": "Transitions.dev",
+      "section": "components",
+      "repo": "Jakubantalik/transitions.dev",
+      "url": "https://github.com/Jakubantalik/transitions.dev",
+      "stars": 6568,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "css",
+        "react"
+      ],
+      "bestFor": "43+ crafted CSS transitions (menus, modals, badges, success checks) each with a reduced-motion guard.",
+      "notes": "Free to use in your own products; you may not redistribute the collection as a library. Copy single transitions into a project; don't vendor them into this registry."
+    },
+    {
+      "name": "Thinking Orbs",
+      "section": "components",
+      "repo": "Jakubantalik/thinking-orbs",
+      "url": "https://github.com/Jakubantalik/thinking-orbs",
+      "stars": 4142,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-16",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Dotted thinking-orb loading indicators for AI and agent UIs."
+    },
+    {
+      "name": "generative-loaders",
+      "section": "components",
+      "repo": "kasturibuilds/generative-loaders",
+      "url": "https://github.com/kasturibuilds/generative-loaders",
+      "stars": 240,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-11",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Accessible loading states for generative UIs: streamed text, inline activity."
+    },
+    {
+      "name": "UI Moments",
+      "section": "components",
+      "repo": "guanmo-ai/ui-moments",
+      "url": "https://github.com/guanmo-ai/ui-moments",
+      "stars": 280,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "A hands-on gallery of interactive UI and motion moments."
+    },
+    {
+      "name": "MotionVault",
+      "section": "components",
+      "repo": "xiyu519/MotionVault",
+      "url": "https://github.com/xiyu519/MotionVault",
+      "stars": 68,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-19",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "200 web animation examples, each with a copy-ready prompt for an agent."
+    },
+    {
+      "name": "OpenHero",
+      "section": "components",
+      "repo": "CristianOlivera1/openhero",
+      "url": "https://github.com/CristianOlivera1/openhero",
+      "stars": 422,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-03",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "A free collection of cinematic video hero sections."
+    },
+    {
+      "name": "Uiverse (galaxy)",
+      "section": "components",
+      "repo": "uiverse-io/galaxy",
+      "url": "https://github.com/uiverse-io/galaxy",
+      "stars": 15385,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-09-02",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Thousands of community CSS buttons, loaders, toggles and checkboxes. Quality varies: pick carefully."
+    },
+    {
+      "name": "SpinKit",
+      "section": "loaders",
+      "repo": "tobiasahlin/SpinKit",
+      "url": "https://github.com/tobiasahlin/SpinKit",
+      "stars": 19308,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2020-08-01",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "The classic set of simple CSS spinners."
+    },
+    {
+      "name": "loaders.css",
+      "section": "loaders",
+      "repo": "ConnorAtherton/loaders.css",
+      "url": "https://github.com/ConnorAtherton/loaders.css",
+      "stars": 10215,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2023-05-03",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Pure-CSS loading animations."
+    },
+    {
+      "name": "react-spinners",
+      "section": "loaders",
+      "repo": "davidhu2000/react-spinners",
+      "url": "https://github.com/davidhu2000/react-spinners",
+      "stars": 3358,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "A collection of React spinner components."
+    },
+    {
+      "name": "LDRS",
+      "section": "loaders",
+      "repo": "GriffinJohnston/ldrs",
+      "url": "https://github.com/GriffinJohnston/ldrs",
+      "stars": 2233,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-10-22",
+      "archived": false,
+      "platforms": [
+        "js",
+        "react"
+      ],
+      "bestFor": "Modern loaders as web components, React components or CSS."
+    },
+    {
+      "name": "three-dots",
+      "section": "loaders",
+      "repo": "nzbin/three-dots",
+      "url": "https://github.com/nzbin/three-dots",
+      "stars": 1344,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2023-10-23",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Pure-CSS three-dot loaders."
+    },
+    {
+      "name": "Epic Spinners",
+      "section": "loaders",
+      "repo": "epicmaxco/epic-spinners",
+      "url": "https://github.com/epicmaxco/epic-spinners",
+      "stars": 3910,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-09-05",
+      "archived": false,
+      "platforms": [
+        "css",
+        "vue"
+      ],
+      "bestFor": "CSS spinners with Vue wrappers.",
+      "notes": "MIT in package.json but no LICENSE file: check before vendoring."
+    },
+    {
+      "name": "text-spinners",
+      "section": "loaders",
+      "repo": "maxbeier/text-spinners",
+      "url": "https://github.com/maxbeier/text-spinners",
+      "stars": 2698,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2018-01-24",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Inline text-only loading indicators."
+    },
+    {
+      "name": "cli-spinners",
+      "section": "loaders",
+      "repo": "sindresorhus/cli-spinners",
+      "url": "https://github.com/sindresorhus/cli-spinners",
+      "stars": 2946,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-18",
+      "archived": false,
+      "platforms": [
+        "cli"
+      ],
+      "bestFor": "70+ spinners for terminals; also good frames for a CLI-styled UI."
+    },
+    {
+      "name": "React Content Loader",
+      "section": "loaders",
+      "repo": "danilowoz/react-content-loader",
+      "url": "https://github.com/danilowoz/react-content-loader",
+      "stars": 13995,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-01-22",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "SVG skeleton screens shaped like the content that is loading."
+    },
+    {
+      "name": "Loading UI",
+      "section": "loaders",
+      "repo": "turbostarter/loading-ui",
+      "url": "https://github.com/turbostarter/loading-ui",
+      "stars": 558,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-02",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Spinners, loaders and loading animations for modern web apps."
+    },
+    {
+      "name": "lucide-animated",
+      "section": "icons",
+      "repo": "pqoqubbw/icons",
+      "url": "https://github.com/pqoqubbw/icons",
+      "stars": 8323,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-15",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Animated Lucide icons as React components (lucide-animated.com)."
+    },
+    {
+      "name": "itshover",
+      "section": "icons",
+      "repo": "itshover/itshover",
+      "url": "https://github.com/itshover/itshover",
+      "stars": 2742,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Icons that animate on hover with intent."
+    },
+    {
+      "name": "heroicons-animated",
+      "section": "icons",
+      "repo": "Aniket-508/heroicons-animated",
+      "url": "https://github.com/Aniket-508/heroicons-animated",
+      "stars": 210,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-14",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Animated Heroicons."
+    },
+    {
+      "name": "Material Line Icons (line-md)",
+      "section": "icons",
+      "repo": "cyberalien/line-md",
+      "url": "https://github.com/cyberalien/line-md",
+      "stars": 381,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-03-03",
+      "archived": false,
+      "platforms": [
+        "svg"
+      ],
+      "bestFor": "Line icons that draw themselves, as SVG with SMIL or CSS animation."
+    },
+    {
+      "name": "useAnimations",
+      "section": "icons",
+      "repo": "useAnimations/react-useanimations",
+      "url": "https://github.com/useAnimations/react-useanimations",
+      "stars": 1294,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-14",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Free animated micro-interaction icons (menu, heart, play, loading) for React."
+    },
+    {
+      "name": "moving icons (Svelte)",
+      "section": "icons",
+      "repo": "jis3r/icons",
+      "url": "https://github.com/jis3r/icons",
+      "stars": 469,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-16",
+      "archived": false,
+      "platforms": [
+        "svelte"
+      ],
+      "bestFor": "Moving icons for Svelte."
+    },
+    {
+      "name": "Doodle Icons",
+      "section": "icons",
+      "repo": "oreo-design/doodle-icons",
+      "url": "https://github.com/oreo-design/doodle-icons",
+      "stars": 160,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "svg"
+      ],
+      "bestFor": "204 free hand-drawn icons that draw themselves and wiggle (the Pro set is paid)."
+    },
+    {
+      "name": "Titanic (Icons8)",
+      "section": "icons",
+      "repo": "icons8/titanic",
+      "url": "https://github.com/icons8/titanic",
+      "stars": 2435,
+      "license": "ISC",
+      "mayCopy": "yes",
+      "pushed": "2026-06-30",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Animated icons with code to drop into pages.",
+      "notes": "ISC in package.json, no LICENSE file: check before vendoring."
+    },
+    {
+      "name": "Animocons (Codrops)",
+      "section": "icons",
+      "repo": "codrops/Animocons",
+      "url": "https://github.com/codrops/Animocons",
+      "stars": 1547,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2024-08-05",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Animated icon bursts powered by mo.js."
+    },
+    {
+      "name": "Paper Shaders",
+      "section": "backgrounds",
+      "repo": "paper-design/shaders",
+      "url": "https://github.com/paper-design/shaders",
+      "stars": 4056,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react",
+        "js"
+      ],
+      "bestFor": "Zero-dependency canvas shaders (mesh gradients, grain, dithering, metaballs) from npm or designed in Paper."
+    },
+    {
+      "name": "Shaders (shader-effects-inc)",
+      "section": "backgrounds",
+      "repo": "shader-effects-inc/shaders",
+      "url": "https://github.com/shader-effects-inc/shaders",
+      "stars": 6076,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react",
+        "vue",
+        "svelte",
+        "js"
+      ],
+      "bestFor": "WebGPU shader components for React, Vue, Svelte, Solid and plain JS."
+    },
+    {
+      "name": "Vanta.js",
+      "section": "backgrounds",
+      "repo": "tengbao/vanta",
+      "url": "https://github.com/tengbao/vanta",
+      "stars": 7454,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-03-03",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Animated 3D backgrounds (waves, net, birds, fog) in a few lines."
+    },
+    {
+      "name": "ShaderGradient",
+      "section": "backgrounds",
+      "repo": "ruucm/shadergradient",
+      "url": "https://github.com/ruucm/shadergradient",
+      "stars": 3300,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-23",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Moving 3D gradients for heroes, with a visual editor at shadergradient.co.",
+      "notes": "MIT on npm, no LICENSE file in the repo: check before vendoring."
+    },
+    {
+      "name": "Granim.js",
+      "section": "backgrounds",
+      "repo": "sarcadass/granim.js",
+      "url": "https://github.com/sarcadass/granim.js",
+      "stars": 5293,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2022-12-06",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Fluid animated colour gradients."
+    },
+    {
+      "name": "drei",
+      "section": "backgrounds",
+      "repo": "pmndrs/drei",
+      "url": "https://github.com/pmndrs/drei",
+      "stars": 10220,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-17",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Helpers for react-three-fiber: environments, text, shaders, effects."
+    },
+    {
+      "name": "react-three-fiber",
+      "section": "backgrounds",
+      "repo": "pmndrs/react-three-fiber",
+      "url": "https://github.com/pmndrs/react-three-fiber",
+      "stars": 34030,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-21",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "React renderer for three.js, the base for most 3D hero work."
+    },
+    {
+      "name": "OGL",
+      "section": "backgrounds",
+      "repo": "oframe/ogl",
+      "url": "https://github.com/oframe/ogl",
+      "stars": 4770,
+      "license": "Unlicense",
+      "mayCopy": "yes",
+      "pushed": "2025-04-13",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "A minimal WebGL library many React Bits backgrounds are built on."
+    },
+    {
+      "name": "VFX-JS",
+      "section": "backgrounds",
+      "repo": "fand/vfx-js",
+      "url": "https://github.com/fand/vfx-js",
+      "stars": 1207,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "WebGL effects applied to ordinary DOM elements and images."
+    },
+    {
+      "name": "tsParticles",
+      "section": "backgrounds",
+      "repo": "tsparticles/tsparticles",
+      "url": "https://github.com/tsparticles/tsparticles",
+      "stars": 9139,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "js",
+        "react",
+        "vue",
+        "svelte",
+        "angular"
+      ],
+      "bestFor": "Particles, confetti and fireworks with presets for every framework."
+    },
+    {
+      "name": "three.quarks",
+      "section": "backgrounds",
+      "repo": "Alchemist0823/three.quarks",
+      "url": "https://github.com/Alchemist0823/three.quarks",
+      "stars": 1354,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-18",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "A particle system and VFX engine for three.js."
+    },
+    {
+      "name": "three-nebula",
+      "section": "backgrounds",
+      "repo": "creativelifeform/three-nebula",
+      "url": "https://github.com/creativelifeform/three-nebula",
+      "stars": 1255,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-22",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "A WebGL particle engine for three.js."
+    },
+    {
+      "name": "Proton",
+      "section": "backgrounds",
+      "repo": "drawcall/Proton",
+      "url": "https://github.com/drawcall/Proton",
+      "stars": 2586,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-03-06",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "A 2D and 3D particle animation library."
+    },
+    {
+      "name": "canvas-nest.js",
+      "section": "backgrounds",
+      "repo": "hustcc/canvas-nest.js",
+      "url": "https://github.com/hustcc/canvas-nest.js",
+      "stars": 4330,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-05-08",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "The interactive connected-dots background."
+    },
+    {
+      "name": "Sparticles",
+      "section": "backgrounds",
+      "repo": "simeydotme/sparticles",
+      "url": "https://github.com/simeydotme/sparticles",
+      "stars": 291,
+      "license": "MPL-2.0",
+      "mayCopy": "dependency",
+      "pushed": "2026-04-25",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Fast, lightweight canvas particles (sparkles, snow).",
+      "notes": "MPL-2.0: use the package; don't vendor its files."
+    },
+    {
+      "name": "Phenomenon",
+      "section": "backgrounds",
+      "repo": "vaneenige/phenomenon",
+      "url": "https://github.com/vaneenige/phenomenon",
+      "stars": 1847,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2023-11-10",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "A 2 kB low-level WebGL API for custom particle shaders."
+    },
+    {
+      "name": "The Book of Shaders",
+      "section": "backgrounds",
+      "repo": "patriciogonzalezvivo/thebookofshaders",
+      "url": "https://github.com/patriciogonzalezvivo/thebookofshaders",
+      "stars": 7088,
+      "license": "all-rights-reserved",
+      "mayCopy": "no",
+      "pushed": "2026-02-28",
+      "archived": false,
+      "platforms": [
+        "glsl"
+      ],
+      "bestFor": "The best step-by-step course on fragment shaders.",
+      "notes": "Read and learn; the text and examples are all rights reserved."
+    },
+    {
+      "name": "Galacean Effects",
+      "section": "backgrounds",
+      "repo": "galacean/effects-runtime",
+      "url": "https://github.com/galacean/effects-runtime",
+      "stars": 761,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "A runtime for designer-made animation effects (Galacean Effects)."
+    },
+    {
+      "name": "Hydra",
+      "section": "backgrounds",
+      "repo": "hydra-synth/hydra",
+      "url": "https://github.com/hydra-synth/hydra",
+      "stars": 2778,
+      "license": "AGPL-3.0",
+      "mayCopy": "dependency",
+      "pushed": "2026-04-25",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "Live-coded video synth visuals in the browser.",
+      "notes": "AGPL-3.0: fine for learning or a live performance; don't ship it inside a closed app."
+    },
+    {
+      "name": "lottie-web",
+      "section": "vector",
+      "repo": "airbnb/lottie-web",
+      "url": "https://github.com/airbnb/lottie-web",
+      "stars": 32705,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-09-01",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "The original Lottie player for the web (After Effects to JSON)."
+    },
+    {
+      "name": "dotLottie web",
+      "section": "vector",
+      "repo": "LottieFiles/dotlottie-web",
+      "url": "https://github.com/LottieFiles/dotlottie-web",
+      "stars": 965,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "js",
+        "react",
+        "vue",
+        "svelte"
+      ],
+      "bestFor": "The faster Rust + WASM player for Lottie and .lottie, with state machines."
+    },
+    {
+      "name": "dotlottie-rs",
+      "section": "vector",
+      "repo": "LottieFiles/dotlottie-rs",
+      "url": "https://github.com/LottieFiles/dotlottie-rs",
+      "stars": 294,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "rust"
+      ],
+      "bestFor": "The Rust core behind every dotLottie player."
+    },
+    {
+      "name": "lottie-android",
+      "section": "vector",
+      "repo": "airbnb/lottie-android",
+      "url": "https://github.com/airbnb/lottie-android",
+      "stars": 35785,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-02-15",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Lottie for Android."
+    },
+    {
+      "name": "lottie-ios",
+      "section": "vector",
+      "repo": "airbnb/lottie-ios",
+      "url": "https://github.com/airbnb/lottie-ios",
+      "stars": 26955,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Lottie for iOS and macOS."
+    },
+    {
+      "name": "dotLottie iOS",
+      "section": "vector",
+      "repo": "LottieFiles/dotlottie-ios",
+      "url": "https://github.com/LottieFiles/dotlottie-ios",
+      "stars": 167,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "The official dotLottie player for Apple platforms, SwiftUI and UIKit."
+    },
+    {
+      "name": "dotLottie Android",
+      "section": "vector",
+      "repo": "LottieFiles/dotlottie-android",
+      "url": "https://github.com/LottieFiles/dotlottie-android",
+      "stars": 158,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "The official dotLottie player for Android and Jetpack Compose."
+    },
+    {
+      "name": "dotLottie Flutter",
+      "section": "vector",
+      "repo": "LottieFiles/dotlottie-flutter",
+      "url": "https://github.com/LottieFiles/dotlottie-flutter",
+      "stars": 35,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-19",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "The official dotLottie player for Flutter."
+    },
+    {
+      "name": "dotLottie React Native",
+      "section": "vector",
+      "repo": "LottieFiles/dotlottie-react-native",
+      "url": "https://github.com/LottieFiles/dotlottie-react-native",
+      "stars": 50,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-19",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "The official dotLottie player for React Native and Expo."
+    },
+    {
+      "name": "lottie-react-native",
+      "section": "vector",
+      "repo": "lottie-react-native/lottie-react-native",
+      "url": "https://github.com/lottie-react-native/lottie-react-native",
+      "stars": 17225,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Lottie for React Native."
+    },
+    {
+      "name": "lottie (Flutter)",
+      "section": "vector",
+      "repo": "xvrh/lottie-flutter",
+      "url": "https://github.com/xvrh/lottie-flutter",
+      "stars": 1301,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-17",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "A pure-Dart Lottie renderer for Flutter."
+    },
+    {
+      "name": "Compottie",
+      "section": "vector",
+      "repo": "alexzhirkevich/compottie",
+      "url": "https://github.com/alexzhirkevich/compottie",
+      "stars": 701,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-04",
+      "archived": false,
+      "platforms": [
+        "compose"
+      ],
+      "bestFor": "Lottie for Compose Multiplatform with a pure-Kotlin renderer."
+    },
+    {
+      "name": "lottie-react",
+      "section": "vector",
+      "repo": "Gamote/lottie-react",
+      "url": "https://github.com/Gamote/lottie-react",
+      "stars": 969,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-07",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "A React wrapper over lottie-web with hooks."
+    },
+    {
+      "name": "ngx-lottie",
+      "section": "vector",
+      "repo": "ngx-lottie/ngx-lottie",
+      "url": "https://github.com/ngx-lottie/ngx-lottie",
+      "stars": 239,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-06-25",
+      "archived": false,
+      "platforms": [
+        "angular"
+      ],
+      "bestFor": "Lottie for Angular."
+    },
+    {
+      "name": "Rive web runtime",
+      "section": "vector",
+      "repo": "rive-app/rive-wasm",
+      "url": "https://github.com/rive-app/rive-wasm",
+      "stars": 1046,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "js"
+      ],
+      "bestFor": "The Rive web runtime: interactive vector animation with state machines."
+    },
+    {
+      "name": "Rive React",
+      "section": "vector",
+      "repo": "rive-app/rive-react",
+      "url": "https://github.com/rive-app/rive-react",
+      "stars": 1195,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-21",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Rive for React with hooks for state-machine inputs."
+    },
+    {
+      "name": "Rive Flutter",
+      "section": "vector",
+      "repo": "rive-app/rive-flutter",
+      "url": "https://github.com/rive-app/rive-flutter",
+      "stars": 1542,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Rive for Flutter."
+    },
+    {
+      "name": "Rive Android",
+      "section": "vector",
+      "repo": "rive-app/rive-android",
+      "url": "https://github.com/rive-app/rive-android",
+      "stars": 550,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Rive for Android."
+    },
+    {
+      "name": "Rive iOS",
+      "section": "vector",
+      "repo": "rive-app/rive-ios",
+      "url": "https://github.com/rive-app/rive-ios",
+      "stars": 863,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Rive for iOS."
+    },
+    {
+      "name": "Rive React Native",
+      "section": "vector",
+      "repo": "rive-app/rive-react-native",
+      "url": "https://github.com/rive-app/rive-react-native",
+      "stars": 787,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-15",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Rive for React Native."
+    },
+    {
+      "name": "ThorVG",
+      "section": "vector",
+      "repo": "thorvg/thorvg",
+      "url": "https://github.com/thorvg/thorvg",
+      "stars": 1940,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "c++"
+      ],
+      "bestFor": "A C++ vector engine for SVG and Lottie, used by many players."
+    },
+    {
+      "name": "Lottie spec",
+      "section": "vector",
+      "repo": "lottie/lottie-spec",
+      "url": "https://github.com/lottie/lottie-spec",
+      "stars": 120,
+      "license": "custom",
+      "mayCopy": "link",
+      "pushed": "2026-06-23",
+      "archived": false,
+      "platforms": [
+        "spec"
+      ],
+      "bestFor": "The Lottie format specification (Lottie Animation Community)."
+    },
+    {
+      "name": "react-native-skottie",
+      "section": "vector",
+      "repo": "margelo/react-native-skottie",
+      "url": "https://github.com/margelo/react-native-skottie",
+      "stars": 1026,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-01-21",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Lottie in React Native through Skia's Skottie, fast on low-end phones."
+    },
+    {
+      "name": "OmniLottie",
+      "section": "vector",
+      "repo": "OpenVGLab/OmniLottie",
+      "url": "https://github.com/OpenVGLab/OmniLottie",
+      "stars": 815,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-04-06",
+      "archived": false,
+      "platforms": [
+        "research"
+      ],
+      "bestFor": "Research model that generates Lottie animations from text and images (CVPR 2026)."
+    },
+    {
+      "name": "Reanimated",
+      "section": "mobile",
+      "repo": "software-mansion/react-native-reanimated",
+      "url": "https://github.com/software-mansion/react-native-reanimated",
+      "stars": 11107,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Animations on the UI thread for React Native, including layout animations."
+    },
+    {
+      "name": "Moti",
+      "section": "mobile",
+      "repo": "nandorojo/moti",
+      "url": "https://github.com/nandorojo/moti",
+      "stars": 4546,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-03-11",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "A Motion-style declarative API over Reanimated."
+    },
+    {
+      "name": "React Native Skia",
+      "section": "mobile",
+      "repo": "wcandillon/react-native-skia",
+      "url": "https://github.com/wcandillon/react-native-skia",
+      "stars": 8796,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Skia drawing for React Native: shaders, paths, custom animated graphics."
+    },
+    {
+      "name": "Gesture Handler",
+      "section": "mobile",
+      "repo": "software-mansion/react-native-gesture-handler",
+      "url": "https://github.com/software-mansion/react-native-gesture-handler",
+      "stars": 6808,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Native gestures that drive Reanimated animations."
+    },
+    {
+      "name": "RN Marquee",
+      "section": "mobile",
+      "repo": "animate-react-native/marquee",
+      "url": "https://github.com/animate-react-native/marquee",
+      "stars": 355,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-11",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "A Reanimated marquee."
+    },
+    {
+      "name": "RN Accordion",
+      "section": "mobile",
+      "repo": "animate-react-native/accordion",
+      "url": "https://github.com/animate-react-native/accordion",
+      "stars": 118,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-11",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "An accordion on Reanimated layout animations."
+    },
+    {
+      "name": "number-flow-react-native",
+      "section": "mobile",
+      "repo": "Rednegniw/number-flow-react-native",
+      "url": "https://github.com/Rednegniw/number-flow-react-native",
+      "stars": 428,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-20",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Rolling digit counters for React Native."
+    },
+    {
+      "name": "react-native-splash-motion",
+      "section": "mobile",
+      "repo": "seyedmostafahasani/react-native-splash-motion",
+      "url": "https://github.com/seyedmostafahasani/react-native-splash-motion",
+      "stars": 63,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "An animated Lottie splash screen rendered natively before JS loads."
+    },
+    {
+      "name": "expo-thinking-orbs",
+      "section": "mobile",
+      "repo": "mahdidavoodi7/expo-thinking-orbs",
+      "url": "https://github.com/mahdidavoodi7/expo-thinking-orbs",
+      "stars": 42,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-16",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "AI thinking indicators and a voice-agent orb for Expo."
+    },
+    {
+      "name": "rnui.dev",
+      "section": "mobile",
+      "repo": "mrpmohiburrahman/rnui.dev",
+      "url": "https://github.com/mrpmohiburrahman/rnui.dev",
+      "stars": 366,
+      "license": "MIT",
+      "mayCopy": "link",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "A curated catalog of React Native UI components and animations."
+    },
+    {
+      "name": "flutter_animate",
+      "section": "mobile",
+      "repo": "gskinner/flutter_animate",
+      "url": "https://github.com/gskinner/flutter_animate",
+      "stars": 1119,
+      "license": "BSD-3-Clause",
+      "mayCopy": "yes",
+      "pushed": "2024-11-25",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Chainable effects for Flutter (fade, slide, shimmer) in one line each."
+    },
+    {
+      "name": "simple_animations",
+      "section": "mobile",
+      "repo": "felixblaschke/simple_animations",
+      "url": "https://github.com/felixblaschke/simple_animations",
+      "stars": 1055,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-23",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Custom tweens and loops in Flutter without boilerplate."
+    },
+    {
+      "name": "flutter_spinkit",
+      "section": "mobile",
+      "repo": "jogboms/flutter_spinkit",
+      "url": "https://github.com/jogboms/flutter_spinkit",
+      "stars": 3148,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-22",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "SpinKit loaders for Flutter."
+    },
+    {
+      "name": "Pow",
+      "section": "mobile",
+      "repo": "EmergeTools/Pow",
+      "url": "https://github.com/EmergeTools/Pow",
+      "stars": 4434,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-04-13",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Delightful SwiftUI change and transition effects (shine, spray, jump)."
+    },
+    {
+      "name": "Hero",
+      "section": "mobile",
+      "repo": "HeroTransitions/Hero",
+      "url": "https://github.com/HeroTransitions/Hero",
+      "stars": 22498,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-01-23",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Shared-element transitions for UIKit."
+    },
+    {
+      "name": "Wave",
+      "section": "mobile",
+      "repo": "jtrivedi/Wave",
+      "url": "https://github.com/jtrivedi/Wave",
+      "stars": 2408,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-03-25",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "A spring animation engine for iOS and macOS."
+    },
+    {
+      "name": "SkeletonView",
+      "section": "mobile",
+      "repo": "Juanpe/SkeletonView",
+      "url": "https://github.com/Juanpe/SkeletonView",
+      "stars": 12902,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-23",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Skeleton loading for UIKit."
+    },
+    {
+      "name": "NVActivityIndicatorView",
+      "section": "mobile",
+      "repo": "ninjaprox/NVActivityIndicatorView",
+      "url": "https://github.com/ninjaprox/NVActivityIndicatorView",
+      "stars": 10712,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-03-18",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "30+ loading animations for iOS."
+    },
+    {
+      "name": "SwiftUI thinking-text animations",
+      "section": "mobile",
+      "repo": "amosgyamfi/SwiftUI-Agent-Thinking-Text-Animations",
+      "url": "https://github.com/amosgyamfi/SwiftUI-Agent-Thinking-Text-Animations",
+      "stars": 234,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-26",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Copy-paste SwiftUI text and thinking animations."
+    },
+    {
+      "name": "SwiftUI-Animation",
+      "section": "mobile",
+      "repo": "Arvindcs/SwiftUI-Animation",
+      "url": "https://github.com/Arvindcs/SwiftUI-Animation",
+      "stars": 1076,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-07-12",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "SwiftUI animation examples."
+    },
+    {
+      "name": "swiftui-animation-demo",
+      "section": "mobile",
+      "repo": "HuangRunHua/swiftui-animation-demo",
+      "url": "https://github.com/HuangRunHua/swiftui-animation-demo",
+      "stars": 343,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2025-11-19",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "SwiftUI animation demos."
+    },
+    {
+      "name": "SwiftfulLoadingIndicators",
+      "section": "mobile",
+      "repo": "SwiftfulThinking/SwiftfulLoadingIndicators",
+      "url": "https://github.com/SwiftfulThinking/SwiftfulLoadingIndicators",
+      "stars": 345,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2021-03-29",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Lightweight SwiftUI loading animations.",
+      "notes": "No licence: inspired only."
+    },
+    {
+      "name": "Accessible iOS animations",
+      "section": "mobile",
+      "repo": "GetStream/accessible-inclusive-ios-animations",
+      "url": "https://github.com/GetStream/accessible-inclusive-ios-animations",
+      "stars": 115,
+      "license": "none",
+      "mayCopy": "link",
+      "pushed": "2023-10-02",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "How to reduce or replace motion people find jarring, in SwiftUI.",
+      "notes": "No licence; read it for the reduced-motion patterns."
+    },
+    {
+      "name": "recyclerview-animators",
+      "section": "mobile",
+      "repo": "wasabeef/recyclerview-animators",
+      "url": "https://github.com/wasabeef/recyclerview-animators",
+      "stars": 11524,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2023-12-30",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Item animators for RecyclerView lists."
+    },
+    {
+      "name": "AndroidViewAnimations",
+      "section": "mobile",
+      "repo": "daimajia/AndroidViewAnimations",
+      "url": "https://github.com/daimajia/AndroidViewAnimations",
+      "stars": 12429,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2021-08-18",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "A classic collection of Android view animations."
+    },
+    {
+      "name": "Jetpack Compose Tutorials",
+      "section": "mobile",
+      "repo": "SmartToolFactory/Jetpack-Compose-Tutorials",
+      "url": "https://github.com/SmartToolFactory/Jetpack-Compose-Tutorials",
+      "stars": 3659,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-09-10",
+      "archived": false,
+      "platforms": [
+        "compose"
+      ],
+      "bestFor": "Tutorials that include most Compose animation APIs."
+    },
+    {
+      "name": "ComposePlayground",
+      "section": "mobile",
+      "repo": "furkanaskin/ComposePlayground",
+      "url": "https://github.com/furkanaskin/ComposePlayground",
+      "stars": 240,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-10-15",
+      "archived": false,
+      "platforms": [
+        "compose"
+      ],
+      "bestFor": "Compose UI and animation experiments."
+    },
+    {
+      "name": "Shape Shifter",
+      "section": "mobile",
+      "repo": "alexjlockwood/ShapeShifter",
+      "url": "https://github.com/alexjlockwood/ShapeShifter",
+      "stars": 4077,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-10-15",
+      "archived": false,
+      "platforms": [
+        "android",
+        "web"
+      ],
+      "bestFor": "A web tool for building SVG path morphs and Android AnimatedVectorDrawables."
+    },
+    {
+      "name": "Appyx",
+      "section": "mobile",
+      "repo": "bumble-tech/appyx",
+      "url": "https://github.com/bumble-tech/appyx",
+      "stars": 1266,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-25",
+      "archived": false,
+      "platforms": [
+        "compose"
+      ],
+      "bestFor": "Gesture-driven navigation transitions for Compose Multiplatform."
+    },
+    {
+      "name": "Konfetti",
+      "section": "mobile",
+      "repo": "DanielMartinus/Konfetti",
+      "url": "https://github.com/DanielMartinus/Konfetti",
+      "stars": 3393,
+      "license": "ISC",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "android",
+        "compose"
+      ],
+      "bestFor": "Confetti for Android and Compose."
+    },
+    {
+      "name": "Motion Canvas",
+      "section": "tools",
+      "repo": "motion-canvas/motion-canvas",
+      "url": "https://github.com/motion-canvas/motion-canvas",
+      "stars": 20577,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-02",
+      "archived": false,
+      "platforms": [
+        "ts"
+      ],
+      "bestFor": "Code-driven animated explainers and videos with a live editor."
+    },
+    {
+      "name": "Remotion",
+      "section": "tools",
+      "repo": "remotion-dev/remotion",
+      "url": "https://github.com/remotion-dev/remotion",
+      "stars": 76565,
+      "license": "custom",
+      "mayCopy": "dependency",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Videos made with React: product demos, launch films, social clips.",
+      "notes": "Free for individuals and companies of up to 3 people; bigger companies need a paid licence."
+    },
+    {
+      "name": "Revideo",
+      "section": "tools",
+      "repo": "midrender/revideo",
+      "url": "https://github.com/midrender/revideo",
+      "stars": 4249,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-15",
+      "archived": false,
+      "platforms": [
+        "ts"
+      ],
+      "bestFor": "A Motion Canvas fork for rendering videos from code at scale."
+    },
+    {
+      "name": "Motionity",
+      "section": "tools",
+      "repo": "alyssaxuu/motionity",
+      "url": "https://github.com/alyssaxuu/motionity",
+      "stars": 4161,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2022-09-12",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "A web-based motion graphics editor."
+    },
+    {
+      "name": "manim (3b1b)",
+      "section": "tools",
+      "repo": "3b1b/manim",
+      "url": "https://github.com/3b1b/manim",
+      "stars": 97090,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-09",
+      "archived": false,
+      "platforms": [
+        "python"
+      ],
+      "bestFor": "3Blue1Brown's engine for mathematical animation."
+    },
+    {
+      "name": "Manim Community",
+      "section": "tools",
+      "repo": "ManimCommunity/manim",
+      "url": "https://github.com/ManimCommunity/manim",
+      "stars": 43123,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "python"
+      ],
+      "bestFor": "The community-maintained manim, better documented."
+    },
+    {
+      "name": "TiXL",
+      "section": "tools",
+      "repo": "tixl3d/tixl",
+      "url": "https://github.com/tixl3d/tixl",
+      "stars": 5212,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "desktop"
+      ],
+      "bestFor": "Open-source realtime motion graphics (formerly Tooll3)."
+    },
+    {
+      "name": "remocn",
+      "section": "tools",
+      "repo": "Remocn/remocn",
+      "url": "https://github.com/Remocn/remocn",
+      "stars": 2028,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Animations, transitions and scenes as a shadcn-style registry for Remotion."
+    },
+    {
+      "name": "snapcn",
+      "section": "tools",
+      "repo": "shadcn-labs/snapcn",
+      "url": "https://github.com/shadcn-labs/snapcn",
+      "stars": 720,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "A shadcn registry of Remotion components for product demo videos."
+    },
+    {
+      "name": "Emil Kowalski's skills",
+      "section": "skills",
+      "repo": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "stars": 61221,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Emil Kowalski's design-engineering skills, including how to make UI animation feel right."
+    },
+    {
+      "name": "LottieFiles motion-design skill",
+      "section": "skills",
+      "repo": "LottieFiles/motion-design-skill",
+      "url": "https://github.com/LottieFiles/motion-design-skill",
+      "stars": 3894,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Motion principles for agents: timing, easing, choreography and Disney's principles."
+    },
+    {
+      "name": "scroll-craft",
+      "section": "skills",
+      "repo": "nateherkai/scroll-craft",
+      "url": "https://github.com/nateherkai/scroll-craft",
+      "stars": 5583,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-30",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Building immersive scroll-driven sites."
+    },
+    {
+      "name": "oil-motion",
+      "section": "skills",
+      "repo": "oil-oil/oil-motion",
+      "url": "https://github.com/oil-oil/oil-motion",
+      "stars": 3018,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Scroll- and pointer-driven web animation."
+    },
+    {
+      "name": "iart motion-skills",
+      "section": "tools",
+      "repo": "iart-ai/motion-skills",
+      "url": "https://github.com/iart-ai/motion-skills",
+      "stars": 2397,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-18",
+      "archived": false,
+      "platforms": [
+        "video"
+      ],
+      "bestFor": "56 skills for motion graphics and animation."
+    },
+    {
+      "name": "iart web-animation-skills",
+      "section": "skills",
+      "repo": "iart-ai/web-animation-skills",
+      "url": "https://github.com/iart-ai/web-animation-skills",
+      "stars": 121,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-11",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "GSAP, SVG, Lottie, micro-interactions and page transitions."
+    },
+    {
+      "name": "reanimate",
+      "section": "skills",
+      "repo": "NiazMorshed2007/reanimate",
+      "url": "https://github.com/NiazMorshed2007/reanimate",
+      "stars": 2811,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-31",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Reverse-engineers an animation frame by frame, then checks the rebuild against it."
+    },
+    {
+      "name": "motiscope",
+      "section": "skills",
+      "repo": "KumarSashank/motiscope",
+      "url": "https://github.com/KumarSashank/motiscope",
+      "stars": 132,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-28",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Recreates a web animation from a screen recording."
+    },
+    {
+      "name": "motion2code",
+      "section": "skills",
+      "repo": "lovisdotio/motion2code",
+      "url": "https://github.com/lovisdotio/motion2code",
+      "stars": 367,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-20",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Rebuilds a motion-design video as looping SVG + GSAP code."
+    },
+    {
+      "name": "motion.dev animations skill",
+      "section": "skills",
+      "repo": "199-biotechnologies/motion-dev-animations-skill",
+      "url": "https://github.com/199-biotechnologies/motion-dev-animations-skill",
+      "stars": 247,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-03-30",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "A Motion.dev skill: springs, scroll effects, layout animation."
+    },
+    {
+      "name": "awesome motion-design agent skills",
+      "section": "skills",
+      "repo": "frankxai/awesome-motion-design-agent-skills",
+      "url": "https://github.com/frankxai/awesome-motion-design-agent-skills",
+      "stars": 313,
+      "license": "CC0-1.0",
+      "mayCopy": "link",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "A curated list of motion skills for GSAP, Motion, Remotion, Lottie and Rive."
+    },
+    {
+      "name": "HyperFrames",
+      "section": "tools",
+      "repo": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "stars": 92671,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "video"
+      ],
+      "bestFor": "HeyGen's open-source agent video editor (HTML + GSAP frames)."
+    },
+    {
+      "name": "OpenMotion",
+      "section": "tools",
+      "repo": "nexu-io/openmotion",
+      "url": "https://github.com/nexu-io/openmotion",
+      "stars": 17554,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "video"
+      ],
+      "bestFor": "Turns a reference video into editable motion graphics."
+    },
+    {
+      "name": "pixel2motion",
+      "section": "skills",
+      "repo": "nolangz/pixel2motion",
+      "url": "https://github.com/nolangz/pixel2motion",
+      "stars": 2737,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-21",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Turns raster logos into SVG logo animations."
+    },
+    {
+      "name": "Kubai Icons",
+      "section": "skills",
+      "repo": "kubai087/kubai-icons",
+      "url": "https://github.com/kubai087/kubai-icons",
+      "stars": 1470,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Draws animated icons in one consistent style."
+    },
+    {
+      "name": "awesome-creative-coding",
+      "section": "lists",
+      "repo": "terkelg/awesome-creative-coding",
+      "url": "https://github.com/terkelg/awesome-creative-coding",
+      "stars": 15671,
+      "license": "none",
+      "mayCopy": "link",
+      "pushed": "2026-07-21",
+      "archived": false,
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Generative art, shaders, creative coding resources."
+    },
+    {
+      "name": "motion-ui-design",
+      "section": "lists",
+      "repo": "fliptheweb/motion-ui-design",
+      "url": "https://github.com/fliptheweb/motion-ui-design",
+      "stars": 957,
+      "license": "none",
+      "mayCopy": "link",
+      "pushed": "2026-05-15",
+      "archived": false,
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Motion design inspiration, software and libraries."
+    },
+    {
+      "name": "awesome-web-animation",
+      "section": "lists",
+      "repo": "sergey-pimenov/awesome-web-animation",
+      "url": "https://github.com/sergey-pimenov/awesome-web-animation",
+      "stars": 1612,
+      "license": "CC0-1.0",
+      "mayCopy": "link",
+      "pushed": "2026-09-20",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Web animation libraries, books, apps and articles."
+    },
+    {
+      "name": "awesome-animation (Animatious)",
+      "section": "lists",
+      "repo": "Animatious/awesome-animation",
+      "url": "https://github.com/Animatious/awesome-animation",
+      "stars": 1678,
+      "license": "MIT",
+      "mayCopy": "link",
+      "pushed": "2016-03-13",
+      "archived": false,
+      "platforms": [
+        "mobile"
+      ],
+      "bestFor": "An old but still useful list of open-source UI motion."
+    },
+    {
+      "name": "awesome-ios-animation (v5tech)",
+      "section": "lists",
+      "repo": "v5tech/awesome-ios-animation",
+      "url": "https://github.com/v5tech/awesome-ios-animation",
+      "stars": 5480,
+      "license": "none",
+      "mayCopy": "link",
+      "pushed": "2025-10-28",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "iOS animation libraries."
+    },
+    {
+      "name": "awesome-ios-animation (onmyway133)",
+      "section": "lists",
+      "repo": "onmyway133/awesome-ios-animation",
+      "url": "https://github.com/onmyway133/awesome-ios-animation",
+      "stars": 5449,
+      "license": "MIT",
+      "mayCopy": "link",
+      "pushed": "2023-11-29",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "iOS animation repos."
+    },
+    {
+      "name": "awesome-canvas",
+      "section": "lists",
+      "repo": "raphamorim/awesome-canvas",
+      "url": "https://github.com/raphamorim/awesome-canvas",
+      "stars": 1879,
+      "license": "MIT",
+      "mayCopy": "link",
+      "pushed": "2026-06-14",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "HTML5 canvas libraries and examples."
+    },
+    {
+      "name": "ui-vault",
+      "section": "lists",
+      "repo": "en970/ui-vault",
+      "url": "https://github.com/en970/ui-vault",
+      "stars": 49,
+      "license": "MIT",
+      "mayCopy": "link",
+      "pushed": "2026-09-17",
+      "archived": false,
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Free or cheap resources for bold 3D web and app UI."
+    },
+    {
+      "name": "Libraries.dev",
+      "section": "lists",
+      "repo": "Jakubantalik/Libraries.dev",
+      "url": "https://github.com/Jakubantalik/Libraries.dev",
+      "stars": 5220,
+      "license": "MIT",
+      "mayCopy": "link",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Libraries and models for next-gen UI."
+    },
+    {
+      "name": "Animate.css",
+      "section": "css",
+      "repo": "animate-css/animate.css",
+      "url": "https://github.com/animate-css/animate.css",
+      "stars": 83083,
+      "license": "Hippocratic-2.1",
+      "mayCopy": "no",
+      "pushed": "2024-07-29",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "The classic drop-in CSS animation classes (bounce, fade, slide).",
+      "notes": "Hippocratic Licence 2.1, not on the allow-list: use the package if you accept its terms; don't vendor it."
+    },
+    {
+      "name": "Hover.css",
+      "section": "css",
+      "repo": "IanLunn/Hover",
+      "url": "https://github.com/IanLunn/Hover",
+      "stars": 29413,
+      "license": "MIT (personal) / paid",
+      "mayCopy": "no",
+      "pushed": "2023-10-28",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "CSS hover effects for links and buttons.",
+      "notes": "MIT only for personal or open-source use since v2.2.0; commercial use needs a paid licence."
+    },
+    {
+      "name": "CSShake",
+      "section": "css",
+      "repo": "elrumordelaluz/csshake",
+      "url": "https://github.com/elrumordelaluz/csshake",
+      "stars": 4856,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-06-19",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "CSS shake classes."
+    },
+    {
+      "name": "Magic Animations",
+      "section": "css",
+      "repo": "miniMAC/magic",
+      "url": "https://github.com/miniMAC/magic",
+      "stars": 8595,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2022-08-23",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Special-effect CSS3 animations."
+    },
+    {
+      "name": "Open Props",
+      "section": "css",
+      "repo": "argyleink/open-props",
+      "url": "https://github.com/argyleink/open-props",
+      "stars": 5589,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-11",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "CSS custom properties, including ready animation keyframes and easing curves."
+    },
+    {
+      "name": "font-awesome-animation",
+      "section": "css",
+      "repo": "l-lin/font-awesome-animation",
+      "url": "https://github.com/l-lin/font-awesome-animation",
+      "stars": 911,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-07",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Simple CSS animations for Font Awesome icons."
+    },
+    {
+      "name": "tailwindcss-snippets",
+      "section": "css",
+      "repo": "pondorasti/tailwindcss-snippets",
+      "url": "https://github.com/pondorasti/tailwindcss-snippets",
+      "stars": 501,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2023-04-11",
+      "archived": false,
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Animation snippets made for Tailwind."
+    },
+    {
+      "name": "Page Transitions",
+      "section": "codrops",
+      "repo": "codrops/PageTransitions",
+      "url": "https://github.com/codrops/PageTransitions",
+      "stars": 2318,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2024-08-05",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Page transition effects in CSS.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Sidebar Transitions",
+      "section": "codrops",
+      "repo": "codrops/SidebarTransitions",
+      "url": "https://github.com/codrops/SidebarTransitions",
+      "stars": 1652,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2024-08-05",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Off-canvas navigation transitions.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Hover Effect Ideas",
+      "section": "codrops",
+      "repo": "codrops/HoverEffectIdeas",
+      "url": "https://github.com/codrops/HoverEffectIdeas",
+      "stars": 1645,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2023-10-17",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Subtle hover effects for image grids.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Distorted Button Effects",
+      "section": "codrops",
+      "repo": "codrops/DistortedButtonEffects",
+      "url": "https://github.com/codrops/DistortedButtonEffects",
+      "stars": 1119,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2016-10-08",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Distortion effects for buttons with SVG filters.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Modal Window Effects",
+      "section": "codrops",
+      "repo": "codrops/ModalWindowEffects",
+      "url": "https://github.com/codrops/ModalWindowEffects",
+      "stars": 1011,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2013-07-02",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Modal window appearance effects.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Text Input Effects",
+      "section": "codrops",
+      "repo": "codrops/TextInputEffects",
+      "url": "https://github.com/codrops/TextInputEffects",
+      "stars": 951,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2017-03-19",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Text input focus effects.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Notification Styles",
+      "section": "codrops",
+      "repo": "codrops/NotificationStyles",
+      "url": "https://github.com/codrops/NotificationStyles",
+      "stars": 921,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2018-03-05",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Notification entrance styles.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Creative Buttons",
+      "section": "codrops",
+      "repo": "codrops/CreativeButtons",
+      "url": "https://github.com/codrops/CreativeButtons",
+      "stars": 732,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2020-10-01",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Creative button styles and effects.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Creative Link Effects",
+      "section": "codrops",
+      "repo": "codrops/CreativeLinkEffects",
+      "url": "https://github.com/codrops/CreativeLinkEffects",
+      "stars": 723,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2014-06-07",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Experimental link hover effects.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Page Loading Effects",
+      "section": "codrops",
+      "repo": "codrops/PageLoadingEffects",
+      "url": "https://github.com/codrops/PageLoadingEffects",
+      "stars": 638,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2014-04-23",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Revealing content with SVG animations.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Progress Button Styles",
+      "section": "codrops",
+      "repo": "codrops/ProgressButtonStyles",
+      "url": "https://github.com/codrops/ProgressButtonStyles",
+      "stars": 610,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2013-12-12",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Buttons that become progress indicators.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Image Tilt Effect",
+      "section": "codrops",
+      "repo": "codrops/ImageTiltEffect",
+      "url": "https://github.com/codrops/ImageTiltEffect",
+      "stars": 566,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2018-10-06",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "A subtle tilt effect for images.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "CSS Glitch Effect",
+      "section": "codrops",
+      "repo": "codrops/CSSGlitchEffect",
+      "url": "https://github.com/codrops/CSSGlitchEffect",
+      "stars": 702,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2017-12-22",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "A glitch effect with CSS clip-path.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Letter Effects",
+      "section": "codrops",
+      "repo": "codrops/LetterEffects",
+      "url": "https://github.com/codrops/LetterEffects",
+      "stars": 207,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2016-10-18",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Letter animations for display type (anime.js).",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Rain Effect",
+      "section": "codrops",
+      "repo": "codrops/RainEffect",
+      "url": "https://github.com/codrops/RainEffect",
+      "stars": 1797,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2022-09-12",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Rain and water-drop effects in WebGL.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "Particle Effects Buttons",
+      "section": "codrops",
+      "repo": "codrops/ParticleEffectsButtons",
+      "url": "https://github.com/codrops/ParticleEffectsButtons",
+      "stars": 1266,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2024-08-05",
+      "archived": false,
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Bursting particle effects on buttons.",
+      "notes": "Codrops: newer downloadable demos are MIT; older repos say \"integrate or build upon it freely, don't republish or sell as-is\". Read each README."
+    },
+    {
+      "name": "LottieFiles free animations",
+      "section": "assets",
+      "url": "https://lottiefiles.com/free-animations",
+      "license": "Lottie Simple License",
+      "mayCopy": "assets",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "The largest Lottie library: illustrations, loaders, icons, success and empty states.",
+      "notes": "Free files allow commercial use and changes, attribution optional; you may not collect them into a competing library, so link to files rather than copying many into this repo."
+    },
+    {
+      "name": "Rive Marketplace",
+      "section": "assets",
+      "url": "https://rive.app/community/files/",
+      "license": "CC-BY-4.0",
+      "mayCopy": "assets",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Interactive .riv files (buttons, toggles, characters, loaders) you can remix in the Rive editor.",
+      "notes": "CC BY: credit the author and link the licence."
+    },
+    {
+      "name": "IconScout Lottie",
+      "section": "assets",
+      "url": "https://iconscout.com/free-lottie-animations",
+      "license": "IconScout licence",
+      "mayCopy": "assets",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Free Lottie animations and animated icons.",
+      "notes": "Free items need an attribution link to IconScout."
+    },
+    {
+      "name": "Lordicon",
+      "section": "assets",
+      "url": "https://lordicon.com/",
+      "license": "Lordicon free licence",
+      "mayCopy": "assets",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Polished animated icons with an editor; export Lottie, GIF, SVG.",
+      "notes": "Free tier: commercial use with a visible \"Animated icons by Lordicon.com\" credit, and no derivative icons (based on CC BY-ND). PRO removes the credit."
+    },
+    {
+      "name": "useAnimations",
+      "section": "assets",
+      "url": "https://useanimations.com/",
+      "license": "MIT",
+      "mayCopy": "yes",
+      "platforms": [
+        "react",
+        "web"
+      ],
+      "bestFor": "Free micro-interaction icons as Lottie and React (the react-useanimations repo is MIT)."
+    },
+    {
+      "name": "lucide-animated",
+      "section": "assets",
+      "url": "https://lucide-animated.com/",
+      "license": "MIT",
+      "mayCopy": "yes",
+      "platforms": [
+        "react"
+      ],
+      "bestFor": "Browse and copy animated Lucide icons (source: pqoqubbw/icons)."
+    },
+    {
+      "name": "Storyset",
+      "section": "assets",
+      "url": "https://storyset.com/",
+      "license": "Freepik licence",
+      "mayCopy": "assets",
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Illustrations you can animate in the browser and export as HTML/SVG/CSS, GIF or MP4.",
+      "notes": "Free with attribution; may not be put into a library or collection for redistribution."
+    },
+    {
+      "name": "Jitter templates",
+      "section": "assets",
+      "url": "https://jitter.video/templates/",
+      "license": "Jitter terms",
+      "mayCopy": "assets",
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "300+ editable motion templates; export Lottie, GIF or video. The free plan includes Lottie export."
+    },
+    {
+      "name": "Codrops Demos Hub",
+      "section": "assets",
+      "url": "https://tympanus.net/codrops/demos/",
+      "license": "MIT (demos)",
+      "mayCopy": "verify",
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "500+ creative demos: WebGL, scroll, page transitions, cursors, text, layouts, each with an article.",
+      "notes": "Codrops says downloadable demos are MIT unless stated; older ones forbid republishing as-is."
+    },
+    {
+      "name": "CodePen",
+      "section": "assets",
+      "url": "https://codepen.io/",
+      "license": "MIT (public pens)",
+      "mayCopy": "yes",
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "The deepest pool of one-off CSS and JS animation experiments.",
+      "notes": "Public pens are MIT; keep the author's notice. Private pens have no licence."
+    },
+    {
+      "name": "Uiverse.io",
+      "section": "assets",
+      "url": "https://uiverse.io/",
+      "license": "MIT",
+      "mayCopy": "yes",
+      "platforms": [
+        "css",
+        "react"
+      ],
+      "bestFor": "Community CSS and Tailwind buttons, loaders, toggles, cards.",
+      "notes": "Quality varies a lot."
+    },
+    {
+      "name": "CSS Loaders",
+      "section": "assets",
+      "url": "https://css-loaders.com/",
+      "license": "no stated licence",
+      "mayCopy": "verify",
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "600+ single-element CSS loaders by Temani Afif, sorted into about 45 families.",
+      "notes": "Described as free to use; there is no formal licence, so write originals for this repo."
+    },
+    {
+      "name": "Animista",
+      "section": "assets",
+      "url": "https://animista.net/",
+      "license": "BSD-2-Clause (generated CSS)",
+      "mayCopy": "yes",
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Tweak and generate only the CSS keyframes you need."
+    },
+    {
+      "name": "keyframes.app",
+      "section": "assets",
+      "url": "https://keyframes.app/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "A visual CSS keyframe editor and a set of CSS tools."
+    },
+    {
+      "name": "Unicorn Studio",
+      "section": "assets",
+      "url": "https://www.unicorn.studio/",
+      "license": "Unicorn Studio terms",
+      "mayCopy": "no",
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "No-code WebGL scenes (90+ effects) embedded with a 57 KB runtime, and an MCP for agents.",
+      "notes": "The free plan is personal and non-commercial only and adds branding; commercial use needs the paid plan."
+    },
+    {
+      "name": "ShaderGradient",
+      "section": "assets",
+      "url": "https://www.shadergradient.co/",
+      "license": "MIT (package)",
+      "mayCopy": "yes",
+      "platforms": [
+        "react",
+        "web"
+      ],
+      "bestFor": "Visual editor for moving 3D gradient backgrounds."
+    },
+    {
+      "name": "Shadertoy",
+      "section": "assets",
+      "url": "https://www.shadertoy.com/",
+      "license": "CC-BY-NC-SA-3.0 by default",
+      "mayCopy": "no",
+      "platforms": [
+        "glsl"
+      ],
+      "bestFor": "The biggest public shader collection.",
+      "notes": "Shaders without their own licence are CC BY-NC-SA 3.0: no commercial use. Copy only shaders that carry MIT or similar in their header."
+    },
+    {
+      "name": "Godot Shaders",
+      "section": "assets",
+      "url": "https://godotshaders.com/",
+      "license": "per shader",
+      "mayCopy": "verify",
+      "platforms": [
+        "glsl"
+      ],
+      "bestFor": "Shaders tagged CC0, MIT or GPL per post, easy to port to WebGL.",
+      "notes": "Posts marked \"Shadertoy port\" keep the original Shadertoy licence."
+    },
+    {
+      "name": "60fps.design",
+      "section": "inspiration",
+      "url": "https://60fps.design/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "ios",
+        "web"
+      ],
+      "bestFor": "2,100+ recorded interactions from top iOS and web apps, filterable by gesture, pattern and effect; has snippets and an MCP.",
+      "notes": "Freemium."
+    },
+    {
+      "name": "Design Spells",
+      "section": "inspiration",
+      "url": "https://designspells.com/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "web",
+        "ios"
+      ],
+      "bestFor": "350+ micro-interactions, transitions and easter eggs from real products."
+    },
+    {
+      "name": "Mobbin",
+      "section": "inspiration",
+      "url": "https://mobbin.com/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "ios",
+        "android",
+        "web"
+      ],
+      "bestFor": "Screens and flows from shipped apps, with animations on paid plans and an MCP for agents.",
+      "notes": "Flows, animations and the MCP need a paid plan."
+    },
+    {
+      "name": "Godly",
+      "section": "inspiration",
+      "url": "https://godly.design/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Curated high-end web design with lots of motion."
+    },
+    {
+      "name": "Awwwards",
+      "section": "inspiration",
+      "url": "https://www.awwwards.com/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Award-winning sites; filter by animation and transitions."
+    },
+    {
+      "name": "Motion examples",
+      "section": "inspiration",
+      "url": "https://motion.dev/examples",
+      "license": "MIT (free examples)",
+      "mayCopy": "yes",
+      "platforms": [
+        "react",
+        "js"
+      ],
+      "bestFor": "Canonical Motion patterns: layout, scroll, gestures, AnimatePresence.",
+      "notes": "Motion+ examples are paid."
+    },
+    {
+      "name": "GSAP showcase",
+      "section": "inspiration",
+      "url": "https://gsap.com/showcase/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Sites built with GSAP, for scroll and timeline ideas."
+    },
+    {
+      "name": "Scroll-driven Animations",
+      "section": "inspiration",
+      "url": "https://scroll-driven-animations.style/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Bramus's demos and tools for CSS animation-timeline, each with an explanation."
+    },
+    {
+      "name": "View Transitions demos",
+      "section": "inspiration",
+      "url": "https://view-transitions.chrome.dev/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "css",
+        "js"
+      ],
+      "bestFor": "Chrome's View Transitions demos and docs."
+    },
+    {
+      "name": "Transitions.dev",
+      "section": "inspiration",
+      "url": "https://transitions.dev/",
+      "license": "custom",
+      "mayCopy": "verify",
+      "platforms": [
+        "css",
+        "react"
+      ],
+      "bestFor": "Interactive cards of crafted CSS transitions with copy buttons.",
+      "notes": "See the transitions.dev repo entry for the licence."
+    },
+    {
+      "name": "Material 3 motion",
+      "section": "guides",
+      "url": "https://m3.material.io/styles/motion/overview",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Spring physics (Expressive) and the easing and duration tokens, with CSS, Android, Flutter and iOS values."
+    },
+    {
+      "name": "Apple HIG: Motion",
+      "section": "guides",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/motion",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "When motion helps on Apple platforms and how to respect Reduce Motion."
+    },
+    {
+      "name": "Carbon: Motion",
+      "section": "guides",
+      "url": "https://carbondesignsystem.com/elements/motion/overview/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Productive versus expressive motion, with duration and easing tokens."
+    },
+    {
+      "name": "Fluent 2: Motion",
+      "section": "guides",
+      "url": "https://fluent2.microsoft.design/motion",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Microsoft's motion principles and tokens."
+    },
+    {
+      "name": "WCAG 2.3.3 Animation from Interactions",
+      "section": "guides",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "The accessibility rule behind honouring reduced motion."
+    },
+    {
+      "name": "MDN: prefers-reduced-motion",
+      "section": "guides",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "The media query and how to use it."
+    },
+    {
+      "name": "cubic-bezier.com",
+      "section": "guides",
+      "url": "https://cubic-bezier.com/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Lea Verou's tool for designing and comparing easing curves."
+    },
+    {
+      "name": "easings.net",
+      "section": "guides",
+      "url": "https://easings.net/",
+      "license": "-",
+      "mayCopy": "link",
+      "platforms": [
+        "css"
+      ],
+      "bestFor": "Easing functions with previews and CSS values."
+    },
+    {
+      "name": "Open Design",
+      "section": "skills",
+      "repo": "nexu-io/open-design",
+      "url": "https://github.com/nexu-io/open-design",
+      "stars": 110204,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "An open-source AI design workspace that makes motion, prototypes and websites with your agents. A workspace more than a single skill."
+    },
+    {
+      "name": "Huashu Design",
+      "section": "skills",
+      "repo": "alchaincyf/huashu-design",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "stars": 31229,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "An HTML-native design skill: web and app prototypes, animations and infographics, with 92 sample styles and three directions to choose from."
+    },
+    {
+      "name": "GSAP skills (official)",
+      "section": "skills",
+      "repo": "greensock/gsap-skills",
+      "url": "https://github.com/greensock/gsap-skills",
+      "stars": 19286,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-29",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "GreenSock's own skills: correct GSAP usage, timelines, ScrollTrigger and plugin patterns. Start here before any other GSAP skill."
+    },
+    {
+      "name": "pixelfx",
+      "section": "skills",
+      "repo": "patch-gg/pixelfx",
+      "url": "https://github.com/patch-gg/pixelfx",
+      "stars": 9921,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-13",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "244 pixel-art effects, each a small piece of code, plus a skill for making your own."
+    },
+    {
+      "name": "ShipSwift",
+      "section": "skills",
+      "repo": "signerlabs/ShipSwift",
+      "url": "https://github.com/signerlabs/ShipSwift",
+      "stars": 3284,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-12",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "SwiftUI components with animations and Metal shaders that an agent builds from."
+    },
+    {
+      "name": "Papermorph",
+      "section": "skills",
+      "repo": "DozenTwelve/Papermorph",
+      "url": "https://github.com/DozenTwelve/Papermorph",
+      "stars": 2396,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Turns a book into an animated, interactive web experience."
+    },
+    {
+      "name": "line-art-animation",
+      "section": "skills",
+      "repo": "JDhruv14/line-art-animation",
+      "url": "https://github.com/JDhruv14/line-art-animation",
+      "stars": 1432,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "A skill and TypeScript library for animated line-art SVG components: ink figures that walk and react, day/night scenes."
+    },
+    {
+      "name": "Rossark Motion",
+      "section": "skills",
+      "repo": "rossark0/rossark-motion-skill",
+      "url": "https://github.com/rossark0/rossark-motion-skill",
+      "stars": 980,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-22",
+      "archived": false,
+      "platforms": [
+        "react-native",
+        "ios"
+      ],
+      "bestFor": "Turns any SVG into a 60 fps animation (faces, full-body acting, scenes) for React Native and SwiftUI."
+    },
+    {
+      "name": "genjutsu",
+      "section": "skills",
+      "repo": "AThevon/genjutsu",
+      "url": "https://github.com/AThevon/genjutsu",
+      "stars": 908,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-16",
+      "archived": false,
+      "platforms": [
+        "web",
+        "android",
+        "ios"
+      ],
+      "bestFor": "Motion and micro-interactions across GSAP, Motion, Three.js, CSS, Compose and SwiftUI; proposes an interaction idea for you to approve before it writes code."
+    },
+    {
+      "name": "live-panel",
+      "section": "skills",
+      "repo": "ythx-101/live-panel-skill",
+      "url": "https://github.com/ythx-101/live-panel-skill",
+      "stars": 883,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-12",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Turns a JSON config or an Excalidraw file into an animated architecture diagram, as a looping web page or MP4."
+    },
+    {
+      "name": "3dicon",
+      "section": "skills",
+      "repo": "samyost1/3dicon",
+      "url": "https://github.com/samyost1/3dicon",
+      "stars": 690,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-07",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "One prompt to a looping animated 3D icon with real transparency."
+    },
+    {
+      "name": "shader-skills",
+      "section": "skills",
+      "repo": "gokayfem/shader-skills",
+      "url": "https://github.com/gokayfem/shader-skills",
+      "stars": 641,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Procedural GLSL for agents: 197 functions in 21 modules, 27 WebGL2 studies, WebGPU examples, a bundler and a checker."
+    },
+    {
+      "name": "open-3d-skills",
+      "section": "skills",
+      "repo": "Moh4696/open-3d-skills",
+      "url": "https://github.com/Moh4696/open-3d-skills",
+      "stars": 564,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-09",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Eight skills for 3D and animated websites: three.js scenes, scroll films, cursor rigs, exploded views, browser checks."
+    },
+    {
+      "name": "architecture-diagram-skill",
+      "section": "skills",
+      "repo": "konraddzbik/architecture-diagram-skill",
+      "url": "https://github.com/konraddzbik/architecture-diagram-skill",
+      "stars": 175,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-22",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Click-through animated architecture diagrams as one HTML file, so people watch the data flow."
+    },
+    {
+      "name": "arch-diagram (RokoAI)",
+      "section": "skills",
+      "repo": "bassnova42/arch-diagram-skill",
+      "url": "https://github.com/bassnova42/arch-diagram-skill",
+      "stars": 155,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-08",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Turns a repo or article into an animated architecture diagram (HTML, GIF, MP4 or Mermaid) with a live trace log."
+    },
+    {
+      "name": "Codex-Skills",
+      "section": "skills",
+      "repo": "TheGoat395/Codex-Skills",
+      "url": "https://github.com/TheGoat395/Codex-Skills",
+      "stars": 140,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-22",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Codex-first skills for premium frontends, websites and motion, with accessibility and QA."
+    },
+    {
+      "name": "hand-drawn storybook animation",
+      "section": "skills",
+      "repo": "lhlGitHub/hand-drawn-storybook-animation-skill",
+      "url": "https://github.com/lhlGitHub/hand-drawn-storybook-animation-skill",
+      "stars": 139,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-10-18",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Story animations drawn live in the browser in 2D styles: watercolour picture books, ink-wash, gongbi scrolls with WebGL ink."
+    },
+    {
+      "name": "scroll-video-website",
+      "section": "skills",
+      "repo": "musoyangrigor/scroll-video-website-skill",
+      "url": "https://github.com/musoyangrigor/scroll-video-website-skill",
+      "stars": 74,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-04",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Turns a video into a scroll-controlled canvas sequence with optimised WebP frames and progressive loading."
+    },
+    {
+      "name": "iart webgl-animation-skills",
+      "section": "skills",
+      "repo": "iart-ai/webgl-animation-skills",
+      "url": "https://github.com/iart-ai/webgl-animation-skills",
+      "stars": 73,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-11",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Three.js, GLSL shaders, particle systems and GPU troubleshooting for 3D web motion."
+    },
+    {
+      "name": "diorama",
+      "section": "skills",
+      "repo": "educlopez/diorama",
+      "url": "https://github.com/educlopez/diorama",
+      "stars": 58,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-19",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Animated isometric illustrations for the web as self-contained HTML: SVG figures, Three.js miniature worlds or dithered pixel art."
+    },
+    {
+      "name": "ui-motion-skill",
+      "section": "skills",
+      "repo": "linyi-ui/ui-motion-skill",
+      "url": "https://github.com/linyi-ui/ui-motion-skill",
+      "stars": 55,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Polished UI/UX interaction motion for Claude Code, Codex and Cursor."
+    },
+    {
+      "name": "transitions-dev skill",
+      "section": "skills",
+      "repo": "Jakubantalik/transitions-dev",
+      "url": "https://github.com/Jakubantalik/transitions-dev",
+      "stars": 48,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-20",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "The Transitions.dev CSS transitions packaged as an agent skill (this repo is MIT)."
+    },
+    {
+      "name": "wiggle",
+      "section": "skills",
+      "repo": "talknerdytome-labs/wiggle-claude-skill",
+      "url": "https://github.com/talknerdytome-labs/wiggle-claude-skill",
+      "stars": 48,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2025-10-19",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Animates logos."
+    },
+    {
+      "name": "svg-creator-skill",
+      "section": "skills",
+      "repo": "upbrew-tech/svg-creator-skill",
+      "url": "https://github.com/upbrew-tech/svg-creator-skill",
+      "stars": 47,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-07-29",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "SVG illustrations, characters and animations with a render, check and fix loop."
+    },
+    {
+      "name": "HarmonyOS-Design",
+      "section": "skills",
+      "repo": "dososo/HarmonyOS-Design",
+      "url": "https://github.com/dososo/HarmonyOS-Design",
+      "stars": 42,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-10-31",
+      "archived": false,
+      "platforms": [
+        "harmonyos"
+      ],
+      "bestFor": "Design and motion skills, rules and an evaluation baseline for HarmonyOS and ArkUI apps."
+    },
+    {
+      "name": "animaxxing-skills",
+      "section": "skills",
+      "repo": "johnpolacek/animaxxing-skills",
+      "url": "https://github.com/johnpolacek/animaxxing-skills",
+      "stars": 38,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-28",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Advanced GSAP animation, page transitions and component lifecycle skills for web frameworks."
+    },
+    {
+      "name": "svg-character-animator",
+      "section": "skills",
+      "repo": "molauu/svg-character-animator",
+      "url": "https://github.com/molauu/svg-character-animator",
+      "stars": 37,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-19",
+      "archived": false,
+      "platforms": [
+        "web",
+        "ios"
+      ],
+      "bestFor": "SVG character animation: morph state machines, idle motion, SwiftUI export."
+    },
+    {
+      "name": "rive-skills (BowTiedSwan)",
+      "section": "skills",
+      "repo": "BowTiedSwan/rive-skills",
+      "url": "https://github.com/BowTiedSwan/rive-skills",
+      "stars": 35,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-01-26",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "Rive scripting (Luau), React/Next.js integration, state machines and the drawing API."
+    },
+    {
+      "name": "promptfilm",
+      "section": "skills",
+      "repo": "Seokwoooo/promptfilm",
+      "url": "https://github.com/Seokwoooo/promptfilm",
+      "stars": 35,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-02",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "One sentence to a researched 3D motion graphic: a looping real-time Three.js HTML film or an exact MP4."
+    },
+    {
+      "name": "shipswift-skills",
+      "section": "skills",
+      "repo": "signerlabs/shipswift-skills",
+      "url": "https://github.com/signerlabs/shipswift-skills",
+      "stars": 34,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-11-12",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "SwiftUI animation, chart and component skills from ShipSwift."
+    },
+    {
+      "name": "archflow",
+      "section": "skills",
+      "repo": "rafaelolsr/archflow",
+      "url": "https://github.com/rafaelolsr/archflow",
+      "stars": 33,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-09-08",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Turns a codebase into an animated HTML architecture diagram."
+    },
+    {
+      "name": "animated-sketch-diagram",
+      "section": "skills",
+      "repo": "OLDyade/animated-sketch-diagram",
+      "url": "https://github.com/OLDyade/animated-sketch-diagram",
+      "stars": 33,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-07-15",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Hand-drawn animated architecture diagrams, ink on paper with flowing dots, as one HTML file or a looping GIF."
+    },
+    {
+      "name": "frontend-ui-motion-skills",
+      "section": "skills",
+      "repo": "noahneancy-byte/frontend-ui-motion-skills",
+      "url": "https://github.com/noahneancy-byte/frontend-ui-motion-skills",
+      "stars": 30,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-09-08",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "React UI motion skills: particle text and silk WebGL backgrounds."
+    },
+    {
+      "name": "SoraLabs motion skills",
+      "section": "skills",
+      "repo": "SoraLabsOSS/skills",
+      "url": "https://github.com/SoraLabsOSS/skills",
+      "stars": 29,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-08-28",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Animating icons and giving motion a meaning (when and why to move)."
+    },
+    {
+      "name": "code-slowmo",
+      "section": "skills",
+      "repo": "precious112/code-slowmo",
+      "url": "https://github.com/precious112/code-slowmo",
+      "stars": 27,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-20",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Interactive explainers that run code in slow motion: system maps, step timelines, line-by-line runs."
+    },
+    {
+      "name": "lottie-animator-skill",
+      "section": "skills",
+      "repo": "obeskay/lottie-animator-skill",
+      "url": "https://github.com/obeskay/lottie-animator-skill",
+      "stars": 25,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-16",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Generates Lottie animations from SVGs."
+    },
+    {
+      "name": "interactive-slides",
+      "section": "skills",
+      "repo": "sylvial928/interactive-slides",
+      "url": "https://github.com/sylvial928/interactive-slides",
+      "stars": 21,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-03-05",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Interactive, animated web presentations with style presets, a brand kit and PowerPoint export."
+    },
+    {
+      "name": "ui-clone-skills",
+      "section": "skills",
+      "repo": "voidmatcha/ui-clone-skills",
+      "url": "https://github.com/voidmatcha/ui-clone-skills",
+      "stars": 20,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-09-27",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "Motion forensics: rebuilds a live page in React + Tailwind using the real animation values from its GSAP, Framer Motion or Webflow code, checked by visual diff."
+    },
+    {
+      "name": "mascot-studio",
+      "section": "skills",
+      "repo": "Harriszed/mascot-studio",
+      "url": "https://github.com/Harriszed/mascot-studio",
+      "stars": 19,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-10-14",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "22 animated mascot states as transparent SVGs, a React component and a skill for making more."
+    },
+    {
+      "name": "web-motion-skill",
+      "section": "skills",
+      "repo": "Schmandarine/web-motion-skill",
+      "url": "https://github.com/Schmandarine/web-motion-skill",
+      "stars": 19,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-08-17",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Lets the agent scroll your page while recording, study it frame by frame and tune the animation."
+    },
+    {
+      "name": "Forge",
+      "section": "skills",
+      "repo": "Webba-Creative-Technologies/forge",
+      "url": "https://github.com/Webba-Creative-Technologies/forge",
+      "stars": 19,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-17",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "A React component library with built-in motion and themeable tokens, plus skill packs for Claude Code and Cursor."
+    },
+    {
+      "name": "css-animation-skill",
+      "section": "skills",
+      "repo": "neonwatty/css-animation-skill",
+      "url": "https://github.com/neonwatty/css-animation-skill",
+      "stars": 19,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-19",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Self-contained HTML/CSS animations of app features for walkthroughs, demos and onboarding."
+    },
+    {
+      "name": "Components",
+      "section": "skills",
+      "repo": "AnayDhawan/Components",
+      "url": "https://github.com/AnayDhawan/Components",
+      "stars": 18,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-08",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "Lets the agent fetch proven animated React + Tailwind components instead of writing them from scratch."
+    },
+    {
+      "name": "GOATED-UI-SKILL",
+      "section": "skills",
+      "repo": "flash-hero/GOATED-UI-SKILL",
+      "url": "https://github.com/flash-hero/GOATED-UI-SKILL",
+      "stars": 18,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-30",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "474 recipes: GSAP ScrollTrigger + Lenis, CSS scroll-driven animations, view transitions, text effects, WebGL."
+    },
+    {
+      "name": "PrettySites web-builder",
+      "section": "skills",
+      "repo": "prettysites/web-builder",
+      "url": "https://github.com/prettysites/web-builder",
+      "stars": 18,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Motion-led websites built from a spec, with real media and a screenshot review."
+    },
+    {
+      "name": "animate-css-skill",
+      "section": "skills",
+      "repo": "msrbuilds/animate-css-skill",
+      "url": "https://github.com/msrbuilds/animate-css-skill",
+      "stars": 17,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-04-08",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Adds Animate.css animations to HTML, JSX or WordPress templates, with scroll triggers and reduced-motion support."
+    },
+    {
+      "name": "Reanimated skill (estevg)",
+      "section": "skills",
+      "repo": "estevg/skills",
+      "url": "https://github.com/estevg/skills",
+      "stars": 16,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-02-06",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "React Native Reanimated animation."
+    },
+    {
+      "name": "awwwards-animations-skill",
+      "section": "skills",
+      "repo": "DevMartinese/awwwards-animations-skill",
+      "url": "https://github.com/DevMartinese/awwwards-animations-skill",
+      "stars": 15,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-02-09",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "Awwwards-level React web animation: scroll experiences, physics, audio-reactive visuals, with proper hooks and cleanup."
+    },
+    {
+      "name": "MotionGit skill",
+      "section": "skills",
+      "repo": "adunext/motiongit-skill",
+      "url": "https://github.com/adunext/motiongit-skill",
+      "stars": 15,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-10-30",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Extracts and packages reusable .motion templates for MotionGit."
+    },
+    {
+      "name": "character-animation-skill",
+      "section": "skills",
+      "repo": "karem505/character-animation-skill",
+      "url": "https://github.com/karem505/character-animation-skill",
+      "stars": 15,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-29",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Turns a character image into a looping animated sprite as moving SVG, WebP or GIF."
+    },
+    {
+      "name": "micro-interactions-skill",
+      "section": "skills",
+      "repo": "solinkz/micro-interactions-skill",
+      "url": "https://github.com/solinkz/micro-interactions-skill",
+      "stars": 14,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-03-18",
+      "archived": false,
+      "platforms": [
+        "web",
+        "ios",
+        "android"
+      ],
+      "bestFor": "20+ micro-interaction patterns for web and mobile, with springs, easing, accessibility and performance."
+    },
+    {
+      "name": "repo-story",
+      "section": "skills",
+      "repo": "BaeriShapira/repo-story",
+      "url": "https://github.com/BaeriShapira/repo-story",
+      "stars": 14,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-02-18",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Animated HTML phone-mockup demos generated from your codebase."
+    },
+    {
+      "name": "frontend-ux-motion-skills",
+      "section": "skills",
+      "repo": "AbdullahNaveed/frontend-ux-motion-skills",
+      "url": "https://github.com/AbdullahNaveed/frontend-ux-motion-skills",
+      "stars": 13,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-15",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "28 skills with runnable HTML, CSS and JS: landing pages, card hovers, scroll animation, Canvas and SVG motion."
+    },
+    {
+      "name": "gsap-choreography",
+      "section": "skills",
+      "repo": "Costumary/gsap-choreography",
+      "url": "https://github.com/Costumary/gsap-choreography",
+      "stars": 13,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-05-27",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "Scripted GSAP product-demo animations in React: cursor choreography, timelines, scene transitions."
+    },
+    {
+      "name": "framer-motion-skill (ali-abassi)",
+      "section": "skills",
+      "repo": "ali-abassi/framer-motion-skill",
+      "url": "https://github.com/ali-abassi/framer-motion-skill",
+      "stars": 13,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-01-23",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "Motion (Framer Motion) principles and patterns with 101 working demos."
+    },
+    {
+      "name": "rive-skills (stevysmith)",
+      "section": "skills",
+      "repo": "stevysmith/rive-skills",
+      "url": "https://github.com/stevysmith/rive-skills",
+      "stars": 13,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-01-26",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Rive best practices for interactive animations, following the Agent Skills standard."
+    },
+    {
+      "name": "framer-motion-skills (C-Jeril)",
+      "section": "skills",
+      "repo": "C-Jeril/framer-motion-skills",
+      "url": "https://github.com/C-Jeril/framer-motion-skills",
+      "stars": 11,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-04-02",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "Correct Motion usage: components, variants, gestures, scroll and layout animations."
+    },
+    {
+      "name": "SwiftUI animation demos",
+      "section": "skills",
+      "repo": "jamesrochabrun/SkillSwiftUIAnimationDemos",
+      "url": "https://github.com/jamesrochabrun/SkillSwiftUIAnimationDemos",
+      "stars": 11,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-12-17",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "A SwiftUI animation project built with a SwiftUI animation skill, useful as worked examples."
+    },
+    {
+      "name": "motion-ref-skill",
+      "section": "skills",
+      "repo": "joepUI/motion-ref-skill",
+      "url": "https://github.com/joepUI/motion-ref-skill",
+      "stars": 11,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-26",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "111 production-ready UI effects in 13 categories: describe the scenario, get CSS/JS to ship."
+    },
+    {
+      "name": "entrance-motion-skill",
+      "section": "skills",
+      "repo": "mathofdynamic/entrance-motion-skill",
+      "url": "https://github.com/mathofdynamic/entrance-motion-skill",
+      "stars": 11,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-29",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Calm, reduced-motion-safe entrance motion for frontends."
+    },
+    {
+      "name": "liquid-glass-frontend-skill",
+      "section": "skills",
+      "repo": "ngocanhnckh/liquid-glass-frontend-skill",
+      "url": "https://github.com/ngocanhnckh/liquid-glass-frontend-skill",
+      "stars": 11,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-15",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Apple-style liquid glass, motion.dev animation and editorial layouts."
+    },
+    {
+      "name": "rive-skill (uianimation)",
+      "section": "skills",
+      "repo": "uianimation/rive-skill",
+      "url": "https://github.com/uianimation/rive-skill",
+      "stars": 11,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-09",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Rive Editor, state machines, data binding, scripting, runtimes, performance and handoff."
+    },
+    {
+      "name": "Kling sprite-sheet skill",
+      "section": "skills",
+      "repo": "TamerinTECH/claude-skill-klingai-animation",
+      "url": "https://github.com/TamerinTECH/claude-skill-klingai-animation",
+      "stars": 11,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-05",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Turns a static character image into a lightweight CSS sprite-sheet animation using Kling AI."
+    },
+    {
+      "name": "Bexa frontend design skills",
+      "section": "skills",
+      "repo": "BekhruzTursunboev/Bexa-professional-frontend-design-skills-for-ai-agents",
+      "url": "https://github.com/BekhruzTursunboev/Bexa-professional-frontend-design-skills-for-ai-agents",
+      "stars": 10,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-04-28",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Design-engineer skills for non-generic, animated frontends."
+    },
+    {
+      "name": "nongeneric",
+      "section": "skills",
+      "repo": "codewithasnari/nongeneric",
+      "url": "https://github.com/codewithasnari/nongeneric",
+      "stars": 10,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-23",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "An anti-slop design and GSAP motion pack with an 82-rule UI detector."
+    },
+    {
+      "name": "dawitlabs ui-skills",
+      "section": "skills",
+      "repo": "dawitlabs/ui-skills",
+      "url": "https://github.com/dawitlabs/ui-skills",
+      "stars": 10,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-16",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Composable UI skills: colour, accessibility, tokens, copy, animation, landing pages."
+    },
+    {
+      "name": "React Native animations skill",
+      "section": "skills",
+      "repo": "enzomanuelmangano/skill",
+      "url": "https://github.com/enzomanuelmangano/skill",
+      "stars": 10,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-03-28",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Reanimated, Gesture Handler and Skia animation patterns."
+    },
+    {
+      "name": "brief2motion",
+      "section": "skills",
+      "repo": "qualixar/brief2motion",
+      "url": "https://github.com/qualixar/brief2motion",
+      "stars": 10,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "From a plain brief to a site with GSAP ScrollTrigger, three.js, kinetic type and page transitions, in 32 styles, checked in Chrome."
+    },
+    {
+      "name": "presentation-chef",
+      "section": "skills",
+      "repo": "sacredvoid/presentation-chef",
+      "url": "https://github.com/sacredvoid/presentation-chef",
+      "stars": 10,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-02-25",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Keynote-style HTML presentations with cinematic animation, as one self-contained file."
+    },
+    {
+      "name": "swiftui-claude-skills",
+      "section": "skills",
+      "repo": "199-biotechnologies/swiftui-claude-skills",
+      "url": "https://github.com/199-biotechnologies/swiftui-claude-skills",
+      "stars": 9,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-03-19",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "SwiftUI animations, Liquid Glass and UI patterns."
+    },
+    {
+      "name": "claude-lottie-skill",
+      "section": "skills",
+      "repo": "b1rdmania/claude-lottie-skill",
+      "url": "https://github.com/b1rdmania/claude-lottie-skill",
+      "stars": 8,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-05-23",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Searches LottieFiles and embeds Lottie animations that match the brand."
+    },
+    {
+      "name": "three.js-skills",
+      "section": "skills",
+      "repo": "wolffe/three.js-skills",
+      "url": "https://github.com/wolffe/three.js-skills",
+      "stars": 8,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-02",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Three.js geometry, shaders, materials, particles and fluids."
+    },
+    {
+      "name": "motion-guide-skill",
+      "section": "skills",
+      "repo": "JarvixGaby/motion-guide-skill",
+      "url": "https://github.com/JarvixGaby/motion-guide-skill",
+      "stars": 7,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-17",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Helps an agent decide when and how UI should move in a product."
+    },
+    {
+      "name": "ai-ui-ux-motion-engine",
+      "section": "skills",
+      "repo": "OpaceDigitalAgency/ai-ui-ux-motion-engine",
+      "url": "https://github.com/OpaceDigitalAgency/ai-ui-ux-motion-engine",
+      "stars": 7,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-05",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Website design, UI/UX motion and 3D web."
+    },
+    {
+      "name": "ascii-shader-tsx",
+      "section": "skills",
+      "repo": "Codeptor/ascii-shader-tsx",
+      "url": "https://github.com/Codeptor/ascii-shader-tsx",
+      "stars": 6,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-03-18",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "Animated ASCII art, dithering and shader-like effects as React/TSX components."
+    },
+    {
+      "name": "framer-motion-skill (Schoepplake)",
+      "section": "skills",
+      "repo": "Schoepplake/framer-motion-skill",
+      "url": "https://github.com/Schoepplake/framer-motion-skill",
+      "stars": 6,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-06-09",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "Motion (Framer Motion) animation."
+    },
+    {
+      "name": "css-skills",
+      "section": "skills",
+      "repo": "dabaibian/css-skills",
+      "url": "https://github.com/dabaibian/css-skills",
+      "stars": 6,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-22",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Pure-CSS hover effects and micro-interactions, zero JS."
+    },
+    {
+      "name": "lottie-marketplace",
+      "section": "skills",
+      "repo": "enegaltech/lottie-marketplace",
+      "url": "https://github.com/enegaltech/lottie-marketplace",
+      "stars": 6,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-04-30",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react",
+        "react-native",
+        "flutter"
+      ],
+      "bestFor": "Searches, fetches and embeds free Lottie animations in React, React Native, Flutter or plain JS."
+    },
+    {
+      "name": "Fluke Motion",
+      "section": "skills",
+      "repo": "luthfierlmbang/Fluke-Motion",
+      "url": "https://github.com/luthfierlmbang/Fluke-Motion",
+      "stars": 6,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-12",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react-native",
+        "flutter"
+      ],
+      "bestFor": "UI motion from micro-interactions to scrollytelling, WebGL and React Native/Flutter, with easing, duration and accessibility basics."
+    },
+    {
+      "name": "JS-Animation-Webpage",
+      "section": "skills",
+      "repo": "SomSamantray/JS-Animation-Webpage",
+      "url": "https://github.com/SomSamantray/JS-Animation-Webpage",
+      "stars": 5,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-02-25",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Adds JS animation to a web project with recipes for GSAP, Three.js, anime.js, Motion and 30+ libraries."
+    },
+    {
+      "name": "swiftui-expert-skill",
+      "section": "skills",
+      "repo": "SwiftyJourney/swiftui-expert-skill",
+      "url": "https://github.com/SwiftyJourney/swiftui-expert-skill",
+      "stars": 5,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-10",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "SwiftUI state, performance, animation and accessibility review."
+    },
+    {
+      "name": "find-ui-motion-skill",
+      "section": "skills",
+      "repo": "jjacy2024/find-ui-motion-skill",
+      "url": "https://github.com/jjacy2024/find-ui-motion-skill",
+      "stars": 5,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-09-12",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Finds real UI motion references and rebuilds them."
+    },
+    {
+      "name": "animation-skill (pgrust)",
+      "section": "skills",
+      "repo": "pgrust/animation-skill",
+      "url": "https://github.com/pgrust/animation-skill",
+      "stars": 5,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-15",
+      "archived": false,
+      "platforms": [
+        "web",
+        "react"
+      ],
+      "bestFor": "React SVG animation (and a Blender mode)."
+    },
+    {
+      "name": "web-animation-skill",
+      "section": "skills",
+      "repo": "yuzhang-ai/web-animation-skill",
+      "url": "https://github.com/yuzhang-ai/web-animation-skill",
+      "stars": 5,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-11-22",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "29 live web animation templates across 13 stacks, each with a prompt, code and a motion spec."
+    },
+    {
+      "name": "motion-debugger",
+      "section": "skills",
+      "repo": "ShadowKingYT444/motion-debugger",
+      "url": "https://github.com/ShadowKingYT444/motion-debugger",
+      "stars": 5,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-12",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Upgrades a vibe-coded site with premium motion, then a critic records the page in a real browser to check it."
+    },
+    {
+      "name": "html-animation",
+      "section": "skills",
+      "repo": "drewharvey/claude-html-animation-skill",
+      "url": "https://github.com/drewharvey/claude-html-animation-skill",
+      "stars": 5,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-21",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Self-contained HTML/CSS/JS animations, exportable as MP4."
+    },
+    {
+      "name": "motion-skill-kit",
+      "section": "skills",
+      "repo": "ergou-yu/motion-skill-kit",
+      "url": "https://github.com/ergou-yu/motion-skill-kit",
+      "stars": 5,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-10-20",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "42 zero-dependency frontend motion and art-style snippets for an agent to search and insert."
+    },
+    {
+      "name": "Scott Tolinski's motion skills",
+      "section": "skills",
+      "repo": "stolinski/motion-skills",
+      "url": "https://github.com/stolinski/motion-skills",
+      "stars": 5,
+      "license": "none",
+      "mayCopy": "no",
+      "pushed": "2026-02-18",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Two skills for interaction and motion design in web products, including CSS motion systems."
+    },
+    {
+      "name": "cinematic-scroll-kit",
+      "section": "skills",
+      "repo": "yojahny55/cinematic-scroll-kit",
+      "url": "https://github.com/yojahny55/cinematic-scroll-kit",
+      "stars": 5,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-08-03",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "A method and skill pack for scroll-driven cinematic storytelling sites."
+    },
+    {
+      "name": "awesome-ui-motion-skills",
+      "section": "lists",
+      "repo": "romanticamaj/awesome-ui-motion-skills",
+      "url": "https://github.com/romanticamaj/awesome-ui-motion-skills",
+      "stars": 6,
+      "license": "MIT",
+      "mayCopy": "link",
+      "pushed": "2026-07-20",
+      "archived": false,
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "An opinionated index of skills for UI motion and design (web and mobile animation, 3D, tokens), kept up to date by a scout skill."
+    },
+    {
+      "name": "awesome-agent-motion-skills",
+      "section": "lists",
+      "repo": "charetterat/awesome-agent-motion-skills",
+      "url": "https://github.com/charetterat/awesome-agent-motion-skills",
+      "stars": 5,
+      "license": "custom",
+      "mayCopy": "link",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "An index of tested motion, transition and video skills with install and stack notes."
+    }
+  ]
+}

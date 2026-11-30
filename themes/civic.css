@@ -1,0 +1,94 @@
+/* Civic: maximum legibility. White page, black text, plain blue actions and a thick focus
+   ring you cannot miss. Inspired by public-service design systems; looks like none of them.
+   Use for: government/public services, health, education, accessibility, form-heavy flows.
+   Fonts: npm i @fontsource-variable/atkinson-hyperlegible-next
+          next/font/google: Atkinson_Hyperlegible_Next
+   Density: roomy · Radius: 2px · Motion: minimal */
+[data-theme="civic"] {
+  color-scheme: light;
+  --font-body: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --font-code: ui-monospace, "Cascadia Code", Menlo, monospace;
+  --radius: 0.125rem;
+  --ring-width: 3px;
+  --ring-offset: 1px;
+
+  --background: #ffffff;
+  --foreground: #0b0c0c;
+  --card: #f4f3f1;
+  --card-foreground: #0b0c0c;
+  --popover: #ffffff;
+  --popover-foreground: #0b0c0c;
+  --primary: #1d4f91;
+  --primary-foreground: #ffffff;
+  --secondary: #e9e8e5;
+  --secondary-foreground: #0b0c0c;
+  --muted: #f4f3f1;
+  --muted-foreground: #464a4c;
+  --accent: #e8eef7;
+  --accent-foreground: #0b0c0c;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fbeae8;
+  --success: #11683a;
+  --success-foreground: #ffffff;
+  --success-soft: #e3f2e8;
+  --warning: #7f4800;
+  --warning-foreground: #ffffff;
+  --warning-soft: #fdf0d5;
+  --info: #1d4f91;
+  --info-foreground: #ffffff;
+  --info-soft: #e8eef7;
+  --highlight: #ffdd00;
+  --border: #b1b4b6;
+  --input: #505a5f;
+  --ring: #0b0c0c;
+  --chart-1: #1d4f91;
+  --chart-2: #11683a;
+  --chart-3: #a35200;
+  --chart-4: #6b3fa0;
+  --chart-5: #b42318;
+  --elevation-1: none;
+  --elevation-2: 0 0 0 2px #0b0c0c;
+}
+
+[data-theme="civic"].dark {
+  color-scheme: dark;
+  --background: #0d0f12;
+  --foreground: #f3f3f3;
+  --card: #181b20;
+  --card-foreground: #f3f3f3;
+  --popover: #1c2026;
+  --popover-foreground: #f3f3f3;
+  --primary: #9cc3ff;
+  --primary-foreground: #0a1a33;
+  --secondary: #252a31;
+  --secondary-foreground: #f3f3f3;
+  --muted: #1d2127;
+  --muted-foreground: #bcc0c6;
+  --accent: #1f2b3d;
+  --accent-foreground: #f3f3f3;
+  --destructive: #ffaaa0;
+  --destructive-foreground: #3a0b06;
+  --destructive-soft: #3b1c19;
+  --success: #86dfa8;
+  --success-foreground: #062915;
+  --success-soft: #133021;
+  --warning: #ffcf70;
+  --warning-foreground: #2e1d00;
+  --warning-soft: #372a11;
+  --info: #9cc3ff;
+  --info-foreground: #0a1a33;
+  --info-soft: #1a2a42;
+  --highlight: #6b5a00;
+  --border: #3b4048;
+  --input: #9aa0a8;
+  --ring: #ffdd00;
+  --chart-1: #9cc3ff;
+  --chart-2: #86dfa8;
+  --chart-3: #ffb86b;
+  --chart-4: #d3b6ff;
+  --chart-5: #ffaaa0;
+  --elevation-1: none;
+  --elevation-2: 0 0 0 2px #f3f3f3;
+}

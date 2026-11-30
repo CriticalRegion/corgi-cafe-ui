@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pattern Gallery · Hack Design</title>
+  <link rel="stylesheet" href="../templates/design-tokens.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a href="../README.md">Hack Design</a>
+    <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+  </header>
+  <main>
+    <h1>Pattern gallery</h1>
+    <p>Working examples with sample data.</p>
+    <nav aria-label="Examples">
+      <a href="#queue">Record inspector</a>
+      <a href="#booking">Guided form</a>
+      <a href="#evidence">AI evidence review</a>
+    </nav>
+
+    <section class="example" id="queue" aria-labelledby="queue-title">
+      <div class="section-heading">
+        <h2 id="queue-title">Deployment queue</h2>
+        <p><a href="../docs/PATTERNS.md#queue-and-record-inspector">Queue and inspector pattern</a></p>
+      </div>
+      <div class="workspace">
+        <div>
+          <label for="deploy-filter">Filter deployments</label>
+          <select id="deploy-filter">
+            <option value="any">All deployments</option>
+            <option value="failed">Failed</option>
+            <option value="healthy">Healthy</option>
+            <option value="running">Running</option>
+          </select>
+          <ul id="deployment-list" class="record-list" aria-label="Deployments"></ul>
+          <p id="queue-empty" class="message" hidden>No deployments match this filter.</p>
+        </div>
+        <div id="deployment-detail" class="inspector" aria-label="Selected deployment">
+          <p id="deploy-id" class="identifier"></p>
+          <h3 id="deploy-title"></h3>
+          <p id="deploy-status" class="status"></p>
+          <p id="deploy-log"></p>
+          <button id="retry" type="button" class="primary">Retry deployment</button>
+        </div>
+        <p id="queue-feedback" class="feedback" role="status"></p>
+      </div>
+    </section>
+
+    <section class="example" id="booking" aria-labelledby="booking-title">
+      <div class="section-heading">
+        <h2 id="booking-title">Equipment booking</h2>
+        <p><a href="../docs/PATTERNS.md#guided-form">Guided form pattern</a></p>
+      </div>
+      <div class="workspace">
+        <form id="booking-form" class="form" novalidate>
+          <label for="slot">Microscope session</label>
+          <select id="slot" name="slot" required>
+            <option>10:00 Monday</option>
+            <option>14:30 Monday</option>
+          </select>
+          <label for="training-id">Training ID</label>
+          <p id="training-hint" class="hint">Try LAB-1042. Format is LAB followed by a hyphen and four digits.</p>
+          <input id="training-id" name="training-id" autocomplete="off" aria-describedby="training-hint training-error" required>
+          <p id="training-error" class="error" hidden>Enter an ID in the format LAB-1042.</p>
+          <button class="primary" type="submit">Review booking</button>
+        </form>
+        <div id="review" class="inspector review">
+          <h3 id="review-title" tabindex="-1">Booking summary</h3>
+          <p id="review-message">Your session details will appear here after review.</p>
+          <div id="review-actions" class="actions" hidden>
+            <button id="confirm" class="primary" type="button">Submit request</button>
+            <button id="edit" type="button">Edit details</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="example" id="evidence" aria-labelledby="evidence-title">
+      <div class="section-heading">
+        <h2 id="evidence-title">Evidence review</h2>
+        <p><a href="../docs/PATTERNS.md#ai-task-workspace">AI task workspace pattern</a></p>
+      </div>
+      <div class="workspace">
+        <div>
+          <p class="identifier">Sample research question</p>
+          <h3>When did the library change its closing time?</h3>
+          <p class="hint">Run a replay of the research workflow.</p>
+          <button id="run" class="primary" type="button">Run sample review</button>
+          <p id="run-state" class="feedback" role="status"></p>
+        </div>
+        <div class="inspector" aria-label="Review result">
+          <h3>Proposed finding</h3>
+          <p id="finding-placeholder">The result and its supporting sources will appear here.</p>
+          <div id="finding" hidden>
+            <p>The library moved from 18:00 to 20:00 on 4 October in the sample records.</p>
+            <details>
+              <summary>Staff bulletin · 1 October</summary>
+              <blockquote>From 4 October, the West Study Library will close at 20:00 on weekdays.</blockquote>
+            </details>
+            <details>
+              <summary>Visitor guide · September edition</summary>
+              <blockquote>The West Study Library closes at 18:00 on weekdays.</blockquote>
+            </details>
+            <button id="accept" type="button">Accept finding</button>
+            <p id="finding-state" class="feedback" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "id": "error-summary",
+  "name": "Error Summary",
+  "category": "forms",
+  "kind": "component",
+  "summary": "A form-level error summary that takes focus after a failed submit and lists every problem as a link that focuses the field it belongs to.",
+  "tags": ["error summary", "form errors", "validation", "accessibility", "gov.uk", "alert", "submit"],
+  "useWhen": [
+    "Long or multi-section forms where errors can be off-screen after submit",
+    "Any form that must meet WCAG error identification and suggestion criteria",
+    "Server-side validation results that return several field errors at once"
+  ],
+  "avoidWhen": [
+    "A one or two field form where inline errors are already visible",
+    "Non-blocking warnings: use an alert",
+    "Errors without a field to point at (network failure): use a banner or toast"
+  ],
+  "states": ["hidden (no errors)", "visible", "focused after submit", "link hover", "link focus"],
+  "a11y": [
+    "role=alert region labelled by its h2, tabIndex=-1 so it can receive programmatic focus after a failed submit",
+    "focusSignal moves focus once per failed submit; it never steals focus on first render",
+    "Each message is a link to the field id: Enter or click focuses and scrolls the field instead of changing the hash",
+    "Messages should mirror the inline error text so users hear the same words twice and can trust them",
+    "Focus outline uses the destructive token; colour is paired with an icon and the heading"
+  ],
+  "notes": [
+    "Show both: the summary on top and the inline error under each field (TextField's error prop)",
+    "Write messages as what to do (Enter the name on the bank account), not what is wrong (Required)",
+    "Order errors the way the fields appear on the page",
+    "Quiet by design: soft destructive surface, one icon, no animation"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "civic", "ledger"],
+  "dependencies": ["lucide-react"],
+  "requires": ["button", "text-field"],
+  "source": {
+    "kind": "inspired",
+    "name": "GOV.UK Design System error summary",
+    "url": "https://design-system.service.gov.uk/components/error-summary/"
+  },
+  "status": "stable"
+}

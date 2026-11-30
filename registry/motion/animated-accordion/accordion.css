@@ -1,0 +1,33 @@
+/* Height-to-auto for Radix Accordion. Radix measures the content into
+   --radix-accordion-content-height and keeps it mounted until the close animation ends. */
+@keyframes hd-accordion-open {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+@keyframes hd-accordion-close {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+.hd-accordion-content[data-state="open"] {
+  animation: hd-accordion-open var(--duration-slow, 360ms) var(--ease-emphasized, ease-out);
+}
+.hd-accordion-content[data-state="closed"] {
+  animation: hd-accordion-close var(--duration-base, 220ms) var(--ease-exit, ease-in);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hd-accordion-content[data-state] {
+    animation: none;
+  }
+}

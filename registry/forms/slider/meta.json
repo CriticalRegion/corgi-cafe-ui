@@ -1,0 +1,45 @@
+{
+  "id": "slider",
+  "name": "Slider and Range",
+  "category": "forms",
+  "kind": "component",
+  "summary": "A single or two-thumb slider with a formatted live value, optional tick marks, per-thumb labels, hint and error.",
+  "tags": ["slider", "range", "price range", "budget", "input range", "base ui"],
+  "useWhen": [
+    "Picking a number where relative position matters more than the exact value: budget, volume, threshold",
+    "A min/max range filter such as price",
+    "Settings with sensible bounds and a step"
+  ],
+  "avoidWhen": [
+    "Exact numeric entry: use number-stepper (or pair them)",
+    "A handful of named options: use segmented-control or radios",
+    "Very wide ranges needing precision: use a number field with a slider as a hint"
+  ],
+  "states": ["default", "hover", "focus-visible", "dragging", "range", "marks", "disabled", "invalid"],
+  "a11y": [
+    "Each thumb is a native range input (Base UI) with role=slider semantics, value text and min/max",
+    "Arrow keys step, PageUp/PageDown move by 10 steps, Home/End jump",
+    "Visible label is linked by aria-labelledby; range thumbs get their own names via thumbLabels",
+    "Value is mirrored in an <output>; hint and error come from the Field",
+    "Thumb scale transition is removed under reduced motion"
+  ],
+  "notes": [
+    "Always show the current value as text next to the label; a bare thumb is guesswork",
+    "Marks are decoration; keep them to 3 to 5 and align with real thresholds",
+    "The thumb has a 2px primary ring over a background fill so it survives any track colour",
+    "Quiet; resist adding a coloured gradient track"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "ledger"],
+  "dependencies": ["@base-ui/react"],
+  "requires": ["text-field"],
+  "source": {
+    "kind": "adapted",
+    "name": "coss ui (Origin UI) on Base UI",
+    "url": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "author": "coss.com and Origin UI",
+    "files": ["apps/ui/registry/default/ui/slider.tsx"]
+  },
+  "status": "stable"
+}

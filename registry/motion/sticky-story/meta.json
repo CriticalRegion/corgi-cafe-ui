@@ -1,0 +1,41 @@
+{
+  "id": "sticky-story",
+  "name": "Sticky Story and Parallax",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "Scroll-linked storytelling: text steps scroll past a sticky visual that crossfades per step, plus a Parallax layer that drifts at a fraction of scroll speed.",
+  "tags": ["scrollytelling", "sticky", "parallax", "useScroll", "useTransform", "scroll-linked", "feature tour", "landing"],
+  "useWhen": [
+    "A product walkthrough on a landing page with 3-5 steps that each have a picture (continuity between text and visual)",
+    "Explaining a process in order (onboarding, how it works) where the reader controls the pace by scrolling",
+    "Parallax on one hero or section background to add depth"
+  ],
+  "avoidWhen": [
+    "Anything inside an app or dashboard",
+    "Steps with no distinct visual: use a plain list or in-view-reveal",
+    "Mobile-first pages with long step text: the stacked layout works, but a carousel or simple sections are shorter",
+    "Parallax on text or on several layers at once (motion sickness, reduced readability)"
+  ],
+  "states": ["step active", "step inactive (dimmed)", "visual swap", "stacked on narrow screens", "reduced motion (no drift, fade swap)"],
+  "a11y": [
+    "All step text is in the DOM in reading order; the active step gets aria-current=step",
+    "Visuals are illustrative; put essential information in the step text",
+    "Reduced motion: Parallax does not move, visual swaps are opacity only, dims are instant"
+  ],
+  "notes": [
+    "Activation uses a middle band (-45% margins), so the step you are reading is the active one",
+    "Parallax speed 0.1-0.3; above that the layer visibly slides out of its frame",
+    "Expressive: one sticky story per page at most",
+    "Inactive steps dim to 35% opacity; do not hide them, people scan ahead"
+  ],
+  "tone": "expressive",
+  "themes": ["atelier", "studio", "neutral"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": {
+    "kind": "inspired",
+    "name": "Motion examples",
+    "url": "https://motion.dev/examples"
+  },
+  "status": "stable"
+}

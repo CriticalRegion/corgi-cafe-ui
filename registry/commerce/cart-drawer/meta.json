@@ -1,0 +1,44 @@
+{
+  "id": "cart-drawer",
+  "name": "Cart drawer",
+  "category": "commerce",
+  "kind": "block",
+  "summary": "Slide-over shopping bag with line items, quantity steppers with per-line pending state, a free-delivery progress line, totals and a loading checkout button; also exported as an inline panel.",
+  "tags": ["cart", "bag", "drawer", "sheet", "mini cart", "quantity stepper", "checkout", "ecommerce"],
+  "useWhen": [
+    "Add-to-bag feedback on a storefront without leaving the page",
+    "A /cart page (use CartPanel inline)",
+    "Any list of purchasable lines with editable quantities"
+  ],
+  "avoidWhen": [
+    "The final review step of checkout: use checkout-summary",
+    "Single-item instant purchases: go straight to checkout"
+  ],
+  "states": ["items", "empty", "line updating (pending)", "max quantity reached", "below / at free-delivery threshold", "checking out", "drawer open/closed", "reduced motion (fade)"],
+  "a11y": [
+    "Radix Dialog: focus trap, Escape and overlay click close, focus returns to the trigger, labelled by Dialog.Title",
+    "Each stepper is a labelled group; buttons are named 'Increase quantity of <item>' and disable at min/max",
+    "Quantity and free-delivery messages are aria-live polite; busy lines set aria-busy",
+    "Remove buttons include the item name for screen readers",
+    "Slide-in becomes a fade under reduced motion (useReducedMotionConfig)"
+  ],
+  "notes": [
+    "The free-delivery line is the one persuasive element; keep it factual and hide it when there is no threshold",
+    "Totals are a quiet <dl>; only Total is medium weight",
+    "No glass blur on the panel (Next.js Commerce uses it): a solid card reads better over product photos",
+    "Keep state outside: the component is controlled so it works with any cart API or optimistic updates"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "neutral", "studio"],
+  "dependencies": ["lucide-react", "motion", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Next.js Commerce",
+    "url": "https://github.com/vercel/commerce",
+    "license": "MIT",
+    "author": "Vercel, Inc.",
+    "files": ["components/cart/modal.tsx", "components/cart/edit-item-quantity-button.tsx"]
+  },
+  "status": "stable"
+}

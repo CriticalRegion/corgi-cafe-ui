@@ -1,0 +1,90 @@
+/* Neutral: the safe default. Quiet cool greys and one confident ink-blue accent.
+   Use for: anything, when the project has no brand yet. Re-skin before the demo if you can.
+   Fonts: system UI stack (no install). Swap in another theme for personality.
+   Density: medium · Radius: 8px · Motion: standard */
+[data-theme="neutral"] {
+  color-scheme: light;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-code: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, monospace;
+  --radius: 0.5rem;
+
+  --background: #f6f7fa;
+  --foreground: #141c2e;
+  --card: #ffffff;
+  --card-foreground: #141c2e;
+  --popover: #ffffff;
+  --popover-foreground: #141c2e;
+  --primary: #2748c7;
+  --primary-foreground: #ffffff;
+  --secondary: #e6eaf2;
+  --secondary-foreground: #141c2e;
+  --muted: #eceff4;
+  --muted-foreground: #4c5b73;
+  --accent: #e8edfb;
+  --accent-foreground: #141c2e;
+  --destructive: #a32a37;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fdecee;
+  --success: #065f46;
+  --success-foreground: #ffffff;
+  --success-soft: #dff5ea;
+  --warning: #7a4200;
+  --warning-foreground: #ffffff;
+  --warning-soft: #fdf1d3;
+  --info: #1e4f8a;
+  --info-foreground: #ffffff;
+  --info-soft: #e3edfa;
+  --highlight: #fde68a;
+  --border: #dbe0e8;
+  --input: #78869c;
+  --ring: #2444c3;
+  --chart-1: #2748c7;
+  --chart-2: #0f766e;
+  --chart-3: #b45309;
+  --chart-4: #7e3fb8;
+  --chart-5: #be123c;
+  --elevation-1: 0 1px 2px rgb(20 28 46 / 0.06), 0 1px 1px rgb(20 28 46 / 0.04);
+  --elevation-2: 0 18px 40px -12px rgb(20 28 46 / 0.22), 0 3px 8px rgb(20 28 46 / 0.08);
+}
+
+[data-theme="neutral"].dark {
+  color-scheme: dark;
+  --background: #111827;
+  --foreground: #f4f7ff;
+  --card: #1a2335;
+  --card-foreground: #f4f7ff;
+  --popover: #1e283b;
+  --popover-foreground: #f4f7ff;
+  --primary: #afc0ff;
+  --primary-foreground: #121a33;
+  --secondary: #263149;
+  --secondary-foreground: #f4f7ff;
+  --muted: #212b3f;
+  --muted-foreground: #b7c2d5;
+  --accent: #26324d;
+  --accent-foreground: #f4f7ff;
+  --destructive: #ffb3ba;
+  --destructive-foreground: #3a0d14;
+  --destructive-soft: #43232b;
+  --success: #8ee6bf;
+  --success-foreground: #0b2a20;
+  --success-soft: #133429;
+  --warning: #ffd184;
+  --warning-foreground: #2e1d00;
+  --warning-soft: #3a2c14;
+  --info: #9cc7ff;
+  --info-foreground: #0d1f38;
+  --info-soft: #172a45;
+  --highlight: #6b5410;
+  --border: #2b3750;
+  --input: #8491a8;
+  --ring: #b9c9ff;
+  --chart-1: #afc0ff;
+  --chart-2: #5eead4;
+  --chart-3: #fbbf24;
+  --chart-4: #d8b4fe;
+  --chart-5: #fda4af;
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --elevation-2: 0 24px 48px -12px rgb(0 0 0 / 0.65), 0 0 0 1px rgb(255 255 255 / 0.06);
+}

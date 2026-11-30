@@ -1,0 +1,45 @@
+{
+  "id": "text-field",
+  "name": "Text Field and Textarea",
+  "category": "forms",
+  "kind": "component",
+  "summary": "A labelled input and an autosizing textarea with hint, error and character count, plus the Field parts every other form entry reuses.",
+  "tags": ["input", "textarea", "text field", "field", "label", "validation", "character count", "autosize", "base ui"],
+  "useWhen": [
+    "Any single-line or multi-line text entry in a settings page, signup or checkout form",
+    "A field that needs a visible label, helper text and a validation message tied together",
+    "A comment or bio box that should grow with its content and show a character budget"
+  ],
+  "avoidWhen": [
+    "Choosing from a fixed list: use select or combobox",
+    "Numeric entry with steppers and formatting: use number-stepper",
+    "One-time codes: use otp-input"
+  ],
+  "states": ["default", "hover", "focus-visible", "filled", "disabled", "read-only", "invalid", "optional", "required", "character count warning/over"],
+  "a11y": [
+    "Base UI Field links the label (for/id), hint and error (aria-describedby) automatically",
+    "error sets aria-invalid and renders in a Field.Error that is announced when it appears",
+    "Character count is aria-hidden; a polite role=status line speaks only at 90% and when over the limit",
+    "Required asterisk is decorative; the native required attribute carries the semantics",
+    "Textarea autosize keeps native resize/scroll; no reliance on field-sizing support"
+  ],
+  "notes": [
+    "The border uses the input token so it passes 3:1; focus adds a ring-token outline, not a glow",
+    "Replace the hint with the error rather than stacking both, so the column never jumps by two lines",
+    "Export controlClasses and Field* parts and reuse them: select, combobox, number-stepper and tag-input all share this recipe",
+    "Quiet by design; do not add icons inside the input unless they carry meaning"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["@base-ui/react"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "coss ui (Origin UI) on Base UI",
+    "url": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "author": "coss.com and Origin UI",
+    "files": ["apps/ui/registry/default/ui/field.tsx", "apps/ui/registry/default/ui/input.tsx", "apps/ui/registry/default/ui/textarea.tsx"]
+  },
+  "status": "stable"
+}

@@ -1,0 +1,25 @@
+/* View Transitions API timing for the region named "hd-route" (see RouteViewTransition). */
+::view-transition-old(hd-route) {
+  animation: hd-route-out var(--duration-fast, 150ms) var(--ease-exit, ease-in) both;
+}
+::view-transition-new(hd-route) {
+  animation: hd-route-in var(--duration-base, 220ms) var(--ease-emphasized, ease-out) both;
+}
+@keyframes hd-route-out {
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes hd-route-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(hd-route),
+  ::view-transition-new(hd-route) {
+    animation: none;
+  }
+}

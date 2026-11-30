@@ -1,0 +1,40 @@
+{
+  "id": "filter-grid",
+  "name": "FLIP Filter Grid",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A grid or list whose items glide to their new positions when filtered, sorted or shuffled (FLIP via Motion layout), with popLayout exits and a fading empty state.",
+  "tags": ["flip", "layout animation", "filter", "sort", "shuffle", "grid", "popLayout", "AnimatePresence", "search results"],
+  "useWhen": [
+    "Filter chips, sort toggles or search that rearrange a visible collection: movement shows where each item went (continuity)",
+    "Removing an item from a list where the gap should close smoothly",
+    "Collections up to roughly 100 visible items"
+  ],
+  "avoidWhen": [
+    "Virtualised lists or tables with hundreds of rows: layout measurement gets expensive; swap instantly",
+    "Server-paginated results where the new page shares nothing with the old: crossfade with presence-transition",
+    "User-driven ordering: use reorder-list (drag + keyboard)"
+  ],
+  "states": ["filtered", "sorted", "item enter", "item exit", "empty", "reduced motion (fade only)"],
+  "a11y": [
+    "Pure presentation: keeps your ul/li semantics and DOM order matches visual order",
+    "Pair result changes with a polite live region (the demo announces the count)",
+    "Reduced motion: no layout travel or scale, a short opacity fade"
+  ],
+  "notes": [
+    "layout='position' avoids squashing text when cards change size; switch to layout only if size animation is wanted",
+    "popLayout is the important bit: exiting items leave the flow so siblings move at once instead of waiting",
+    "Keys must be stable ids, never array indexes, or items teleport",
+    "Gets noisy if filters fire on every keystroke over a large grid; debounce search by ~150ms"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "studio"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "inspired",
+    "name": "Motion examples",
+    "url": "https://github.com/motiondivision/motion/blob/main/dev/react/src/examples/AnimatePresence-layout-animations-siblings.tsx"
+  },
+  "status": "stable"
+}

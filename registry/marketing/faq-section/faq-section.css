@@ -1,0 +1,9 @@
+/* Height animation for Radix Accordion content. Radix sets --radix-accordion-content-height. */
+@keyframes faq-section-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes faq-section-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}

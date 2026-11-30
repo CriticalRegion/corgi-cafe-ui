@@ -1,0 +1,45 @@
+{
+  "id": "resizable-panels",
+  "name": "Resizable Panels",
+  "category": "layout",
+  "kind": "component",
+  "summary": "Draggable, keyboard-resizable split panes (horizontal, vertical, nested, collapsible) on react-resizable-panels, with a thin separator that thickens on hover, focus and drag.",
+  "tags": ["resizable", "split pane", "panels", "layout", "sidebar", "master detail", "react-resizable-panels"],
+  "useWhen": [
+    "Master-detail screens: inbox and message, file tree and editor, list and inspector",
+    "Dev-tool or editor layouts where users tune pane sizes",
+    "A collapsible side pane whose width should be remembered"
+  ],
+  "avoidWhen": [
+    "Fixed marketing layouts: use CSS grid",
+    "Mobile: panes are cramped under about 640px; stack them or use sheet and drawer",
+    "A simple collapsible sidebar with fixed width: use app-shell"
+  ],
+  "states": ["default", "separator hover", "dragging", "keyboard focus", "collapsed", "min and max clamped", "nested groups"],
+  "a11y": [
+    "Each separator is role=separator with aria-orientation and aria-valuenow, focusable with Tab",
+    "Arrow keys resize in steps; Home and End jump to min and max; Enter toggles collapse where supported",
+    "Give every handle an aria-label naming the pane it resizes",
+    "A 8px invisible hit area keeps the 1px line easy to grab; withHandle adds a visible grip for touch",
+    "Resizing is instant and has no animation, so there is nothing to reduce"
+  ],
+  "notes": [
+    "In react-resizable-panels v4 numeric sizes are pixels: pass strings like '30%' for percentages",
+    "The 1px border colour is the default; it only gets loud while you interact with it",
+    "Give the group a fixed height or h-full inside a sized parent, otherwise it collapses",
+    "Persist sizes with the re-exported useDefaultLayout hook if the layout should survive reloads"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "studio"],
+  "dependencies": ["lucide-react", "react-resizable-panels"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/resizable.tsx"]
+  },
+  "status": "stable"
+}

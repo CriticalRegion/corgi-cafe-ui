@@ -1,0 +1,45 @@
+{
+  "id": "field-message",
+  "name": "Field message",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "Inline validation for any form control: label, hint and an error, warning or success message wired through aria-describedby into a persistent polite live region.",
+  "tags": ["validation", "form", "field", "error message", "inline", "helper text", "aria-describedby"],
+  "useWhen": [
+    "Any form field that can be invalid, risky or confirmed (email, amount, username availability)",
+    "You want accessible wiring (label, hint, message, aria-invalid) without repeating ids by hand",
+    "Soft validation: warnings the user may override and success confirmations"
+  ],
+  "avoidWhen": [
+    "A form-level failure (save failed, server error): use alert-callout above the form",
+    "Rich form layouts with groups and fieldsets: use the forms category's field set components",
+    "Confirmations after submit that need to persist elsewhere: use toast-sonner"
+  ],
+  "states": ["default with hint", "error", "warning", "success", "required", "optional", "disabled input", "validate on blur"],
+  "a11y": [
+    "Label is bound with htmlFor and the control receives id, aria-describedby (hint and message) and aria-invalid on error",
+    "The message container is a permanently mounted aria-live=polite region, so new text is announced without role=alert noise per field",
+    "Nothing moves focus; on submit, focus handling is the form's decision",
+    "Message text always has an icon and words, colour is never the only signal",
+    "Required is marked with * (aria-hidden) plus aria-required; optional fields say 'Optional'"
+  ],
+  "notes": [
+    "Say what to do, not what went wrong: 'Add an @ and a domain' beats 'Invalid email'",
+    "Validate on blur first and on change after the first error, so people are not scolded mid-typing",
+    "The input is a thin local FieldInput; swap in your own input and spread the render-prop props onto it",
+    "Gets noisy with success messages on every field; use them only where confirmation helps (availability checks)"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "civic", "ledger"],
+  "dependencies": ["lucide-react"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui Field",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/field.tsx"]
+  },
+  "status": "stable"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "reorder-list",
+  "name": "Reorder List",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A drag-to-reorder list on Motion's Reorder with a real drag handle, Arrow/Home/End keyboard moves, live announcements and a lifted drag state.",
+  "tags": ["reorder", "drag and drop", "sortable", "drag handle", "Reorder.Group", "priority", "list order"],
+  "useWhen": [
+    "The user sets an order that matters: route stops, priority queue, column order, playlist, checkout steps",
+    "Short vertical lists (up to ~30 items) where seeing neighbours slide out of the way confirms the drop (feedback)"
+  ],
+  "avoidWhen": [
+    "Moving items between columns or nested trees: use dnd-kit (multi-container, collision strategies)",
+    "Long or virtualised lists: give each row Move up / Move down actions or a position input",
+    "Order that the system decides (sorting by date): use filter-grid sort"
+  ],
+  "states": ["idle", "handle hover", "handle focus", "dragging (lifted, shadow-overlay)", "keyboard move", "reduced motion (no glide)"],
+  "a11y": [
+    "Each row has a focusable handle button: ArrowUp/ArrowDown move one place, Home/End to first/last",
+    "Focus follows the moved item; a polite live region announces the new position",
+    "Handle label states the item name and its position, e.g. 'position 2 of 5'",
+    "touch-none on the handle only, so the rest of the row still scrolls on touch"
+  ],
+  "notes": [
+    "The handle is the design decision: whole-row drag steals text selection and scroll on mobile",
+    "Lift is scale 1.02 plus shadow-overlay; no rotation, no colour change",
+    "spring.snappy keeps siblings quick; a bouncy spring makes a list feel loose",
+    "onReorder fires on every swap during a drag: debounce saves to the server"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "civic", "ledger"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": [],
+  "source": {
+    "kind": "inspired",
+    "name": "Motion examples",
+    "url": "https://github.com/motiondivision/motion/blob/main/dev/react/src/examples/Reorder-grid.tsx"
+  },
+  "status": "stable"
+}

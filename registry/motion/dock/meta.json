@@ -1,0 +1,43 @@
+{
+  "id": "dock",
+  "name": "Magnification Dock",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A macOS-style dock whose icons magnify with pointer proximity, rebuilt as an accessible toolbar with real buttons, Arrow-key focus, focus magnification and token tooltips.",
+  "tags": ["dock", "magnification", "toolbar", "macos", "launcher", "hover", "spring", "icons"],
+  "useWhen": [
+    "A playful launcher or a portfolio/landing navigation where the interaction itself is part of the personality (attention)",
+    "Canvas or whiteboard apps with a floating tool bar and few tools (5-9)"
+  ],
+  "avoidWhen": [
+    "Primary navigation in a product app: use a sidebar or top nav with visible labels",
+    "Touch-first layouts: magnification is disabled on coarse pointers, so it is just icon buttons",
+    "More than ~10 items: the magnified dock overflows narrow screens"
+  ],
+  "states": ["rest", "pointer magnification", "focus magnification", "tooltip shown", "active dot", "touch (static)", "reduced motion (static)"],
+  "a11y": [
+    "role=toolbar with an aria-label; items are native buttons with aria-labels",
+    "Arrow Left/Right (wrapping), Home and End move focus between items",
+    "The label tooltip appears on keyboard focus as well as hover; focused items grow too",
+    "Reduced motion and coarse pointers: fixed size, no springs"
+  ],
+  "notes": [
+    "magnification 1.6x the base is the tasteful ceiling; 2x+ makes neighbours jump",
+    "Spring is short (0.18s) with a little bounce so sweeping feels liquid, not laggy",
+    "Neutral muted tiles with currentColor icons; app-icon colours belong only to real app launchers",
+    "Expressive: one per page, never inside dense UI"
+  ],
+  "tone": "expressive",
+  "themes": ["studio", "neutral", "atelier"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "motion-primitives",
+    "url": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "author": "ibelick",
+    "files": ["components/core/dock.tsx"]
+  },
+  "status": "stable"
+}

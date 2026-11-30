@@ -1,0 +1,45 @@
+{
+  "id": "breadcrumb",
+  "name": "Breadcrumb",
+  "category": "navigation",
+  "kind": "component",
+  "summary": "A semantic breadcrumb trail with truncating labels, a plain-text current page and a collapsed-levels slot that can be a real menu.",
+  "tags": ["breadcrumb", "navigation", "path", "hierarchy", "wayfinding", "shadcn"],
+  "useWhen": [
+    "Hierarchies at least three levels deep: workspace, project, record",
+    "Detail pages reached from a list, so users can go back up",
+    "Page headers (pair with page-header)"
+  ],
+  "avoidWhen": [
+    "Flat sites with one or two levels: a back link is enough",
+    "Showing steps in a flow: use stepper",
+    "Switching between peer views: use tabs"
+  ],
+  "states": ["default", "link hover", "focus-visible", "current page", "collapsed ellipsis", "truncated long labels"],
+  "a11y": [
+    "nav landmark with aria-label=Breadcrumb and an ordered list",
+    "The current page is a span with aria-current=page rather than a disabled link",
+    "Separators are aria-hidden presentation items",
+    "The collapsed ellipsis has an sr-only label; make it a menu trigger so hidden levels stay reachable",
+    "Focus outlines come from the global ring token"
+  ],
+  "notes": [
+    "Muted trail, foreground current page: the contrast carries the hierarchy, no bold needed",
+    "Collapse to the first, an ellipsis menu and the last two levels past about four items",
+    "Use a router Link via asChild on BreadcrumbLink",
+    "Truncation widths are max-w-48 for links and max-w-64 for the current page: adjust to taste"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic", "atelier"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": ["dropdown-menu"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/breadcrumb.tsx"]
+  },
+  "status": "stable"
+}

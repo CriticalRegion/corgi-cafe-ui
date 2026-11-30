@@ -1,0 +1,45 @@
+/* Dialog motion. Keyframes only; the classes live in index.tsx. Reduced motion removes the travel
+   and scale and keeps a short fade. */
+[data-slot="dialog-content"] {
+  --dialog-shift: 8px;
+  --dialog-scale: 0.97;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="dialog-content"] {
+    --dialog-shift: 0px;
+    --dialog-scale: 1;
+  }
+}
+:root[data-reduced-motion] [data-slot="dialog-content"] {
+  --dialog-shift: 0px;
+  --dialog-scale: 1;
+}
+
+@keyframes dialog-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes dialog-overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes dialog-content-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + var(--dialog-shift))) scale(var(--dialog-scale));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes dialog-content-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + var(--dialog-shift))) scale(var(--dialog-scale));
+  }
+}

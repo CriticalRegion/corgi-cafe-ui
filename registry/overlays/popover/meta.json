@@ -1,0 +1,46 @@
+{
+  "id": "popover",
+  "name": "Popover",
+  "category": "overlays",
+  "kind": "component",
+  "summary": "A small anchored panel for interactive content such as a mini form or share link, with collision-aware placement and a short motion that travels away from its trigger.",
+  "tags": ["popover", "overlay", "anchored", "floating", "form", "radix", "shadcn"],
+  "useWhen": [
+    "Interactive content that belongs to a specific control: a reminder form, share link, filter editor",
+    "A short task that should not block or dim the page",
+    "Content too rich for a tooltip but too small for a dialog"
+  ],
+  "avoidWhen": [
+    "Plain text hints: use tooltip",
+    "Read-only previews on hover: use hover-card (popover opens on click only)",
+    "A list of actions: use dropdown-menu, which adds arrow-key navigation and typeahead",
+    "Anything long or multi-step: use dialog or sheet"
+  ],
+  "states": ["closed", "open", "placement: top, right, bottom, left", "flipped by collision", "form inside"],
+  "a11y": [
+    "Trigger is a button with aria-expanded and aria-controls; content is role=dialog (non-modal)",
+    "Focus moves to the first focusable element on open and returns to the trigger on close",
+    "Escape and an outside click close it; Tab leaves the popover and closes it when focus exits",
+    "Give icon-only triggers an aria-label",
+    "Reduced motion removes the travel and scale and keeps a short fade"
+  ],
+  "notes": [
+    "Keep it under about 20rem wide; set className to override w-72",
+    "Put the primary action bottom-right and keep a Cancel as a ghost button",
+    "Offset is 8px so the arrow-less panel reads as attached without touching",
+    "popover.css holds the keyframes; copy it with index.tsx"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "studio"],
+  "dependencies": ["radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/popover.tsx"]
+  },
+  "status": "stable"
+}

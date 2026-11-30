@@ -1,0 +1,41 @@
+{
+  "id": "tag-input",
+  "name": "Tag Input",
+  "category": "forms",
+  "kind": "component",
+  "summary": "A free-text chip input with Enter/comma/paste adding, validation, duplicate and limit handling, arrow-key chip navigation and spoken announcements.",
+  "tags": ["tag input", "chips", "token input", "email recipients", "labels", "multi value", "keywords"],
+  "useWhen": [
+    "Entering several free-text values: email recipients, domains, keywords, labels",
+    "Pasting a list of values that should split into chips",
+    "A value list with rules (valid email, max count, no duplicates)"
+  ],
+  "avoidWhen": [
+    "Choosing from a known list: use combobox with multiple",
+    "A single value: use text-field",
+    "Long structured records: use a repeatable form row"
+  ],
+  "states": ["empty", "typing", "chips", "invalid value rejected", "duplicate ignored", "limit reached", "suggestions", "disabled", "field error", "required"],
+  "a11y": [
+    "A real labelled text input; hint and error linked with aria-describedby, aria-invalid on error",
+    "Enter, comma (configurable), blur or paste add values; Backspace on empty input removes the last chip",
+    "ArrowLeft from the start of the empty input moves into the chips; Left/Right move, Backspace/Delete remove, Right past the last returns to the input",
+    "Every add, duplicate, rejection and removal is announced in a polite live region",
+    "Remove buttons are named per tag; chips are not tab stops, so the field is one stop"
+  ],
+  "notes": [
+    "validate returns a message to reject, so the same function drives inline errors and chip styling for pre-filled bad values",
+    "Do not auto-add on blur for fields where a half-typed value would be wrong; remove the blur handler there",
+    "Counts and limits live under the field on the right, aligned with the hint",
+    "Quiet; chips use the secondary token, invalid ones switch to destructive-soft"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["lucide-react"],
+  "requires": ["text-field"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

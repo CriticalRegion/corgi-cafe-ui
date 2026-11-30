@@ -1,0 +1,40 @@
+{
+  "id": "checkout-summary",
+  "name": "Checkout steps and order summary",
+  "category": "commerce",
+  "kind": "block",
+  "summary": "A compact checkout step indicator plus an order summary with line items, a discount-code field (applying, invalid, applied), and subtotal, discount, delivery, tax and total rows.",
+  "tags": ["checkout", "order summary", "steps", "stepper", "discount code", "totals", "ecommerce"],
+  "useWhen": [
+    "Multi-step checkout pages: steps on top, summary in a sticky right column",
+    "Order review and confirmation pages",
+    "Any purchase flow that needs honest totals before payment"
+  ],
+  "avoidWhen": [
+    "Editing quantities: do it in cart-drawer before checkout",
+    "Subscription plan selection: use pricing-table",
+    "Onboarding wizards that are not purchases: use a generic stepper"
+  ],
+  "states": ["step current / completed / upcoming", "clickable completed steps", "discount applying", "discount invalid", "discount applied with remove", "shipping and tax unknown", "tax included or added", "collapsible on mobile"],
+  "a11y": [
+    "Steps are an ordered list in a labelled nav; the current step has aria-current=step and completed steps say so",
+    "Discount input is labelled, sets aria-invalid with an alert message on failure; Apply sets aria-busy",
+    "Totals are a <dl>; quantities on thumbnails have sr-only text",
+    "Mobile disclosure uses aria-expanded and aria-controls"
+  ],
+  "notes": [
+    "Show 'Calculated at next step' rather than a fake £0 for unknown shipping and tax",
+    "The currency code beside the total prevents surprises for international shoppers",
+    "Discount success uses the soft success tint once; the rest is neutral",
+    "Keep the step labels to one word each; four steps at most"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "neutral", "ledger"],
+  "dependencies": ["lucide-react"],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

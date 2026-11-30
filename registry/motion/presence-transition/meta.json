@@ -1,0 +1,43 @@
+{
+  "id": "presence-transition",
+  "name": "Presence Transition",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "Two tiny AnimatePresence wrappers: Presence fades or slides content in and out on a boolean, PresenceSwap cross-swaps keyed content such as labels and panels.",
+  "tags": ["presence", "fade", "slide", "enter", "exit", "AnimatePresence", "swap", "crossfade", "mount"],
+  "useWhen": [
+    "Something appears or disappears because of what the user did (dismiss, reveal, inline error): the exit confirms the action (feedback)",
+    "A status label or small panel changes in place and you want the change noticed without a layout jump (continuity)",
+    "Tab or step content that should not hard-cut"
+  ],
+  "avoidWhen": [
+    "Content that is on screen at page load: keep initial={false} (the default) so nothing moves on arrival",
+    "Overlays with focus management: use a dialog, popover or sheet entry with its own motion",
+    "Lists where siblings must slide into the gap: use filter-grid (layout + popLayout)"
+  ],
+  "states": ["shown", "hidden", "entering", "exiting", "swapping", "reduced motion"],
+  "a11y": [
+    "Reduced motion: opacity only, 150ms",
+    "Content leaves the DOM when hidden, so it is not focusable or read",
+    "Put aria-live on the parent of a PresenceSwap (not the swapped node) for status text"
+  ],
+  "notes": [
+    "Exits are faster than entrances and use the exit ease: that asymmetry is what makes it feel responsive",
+    "Travel is 4-8px; anything over 16px reads as decoration",
+    "Give PresenceSwap a fixed-size slot so the swap never reflows the row",
+    "blur is the loud preset; keep it for hero copy"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "civic"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Magic UI",
+    "url": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "author": "Magic UI",
+    "files": ["apps/www/registry/magicui/blur-fade.tsx"]
+  },
+  "status": "stable"
+}

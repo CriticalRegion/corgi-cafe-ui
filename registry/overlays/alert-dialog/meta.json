@@ -1,0 +1,46 @@
+{
+  "id": "alert-dialog",
+  "name": "Alert Dialog",
+  "category": "overlays",
+  "kind": "component",
+  "summary": "A confirmation dialog for consequential actions: focus starts on Cancel, the scrim will not dismiss it, and a tonal icon tile signals the stakes.",
+  "tags": ["alert dialog", "confirm", "destructive", "overlay", "modal", "radix"],
+  "useWhen": [
+    "Deleting, voiding, revoking or anything the user cannot easily undo",
+    "Warning about unsaved changes before navigating away",
+    "An async confirm where the action button must show a pending state"
+  ],
+  "avoidWhen": [
+    "Collecting input or showing rich content: use dialog",
+    "Reversible actions: do it and offer an Undo toast instead of asking first",
+    "Routine confirmations on every click: users learn to hit Confirm without reading"
+  ],
+  "states": ["closed", "open", "action loading", "cancel disabled while busy", "size default and sm", "tones: destructive, warning, info, neutral"],
+  "a11y": [
+    "role=alertdialog with aria-modal; title and description are wired as label and description",
+    "Focus moves to Cancel on open (the safe choice), is trapped, and returns to the trigger on close",
+    "Escape cancels; a click outside does not dismiss it, by design",
+    "The media tile is aria-hidden; the message never relies on colour alone",
+    "Reduced motion drops travel and scale and keeps a short fade"
+  ],
+  "notes": [
+    "Name the thing and the consequence in the title and say what is lost in the description",
+    "Label buttons with verbs that match the title (Delete project / Keep project), never Yes and No",
+    "Use destructive only on the action that destroys; the Cancel stays outline",
+    "For async work call preventDefault in the action onClick, show loading, then close manually",
+    "alert-dialog.css holds the keyframes; copy it with index.tsx"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic", "signal"],
+  "dependencies": ["class-variance-authority", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/alert-dialog.tsx"]
+  },
+  "status": "stable"
+}

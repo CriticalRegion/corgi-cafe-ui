@@ -1,0 +1,40 @@
+{
+  "id": "record-inspector",
+  "name": "Record Inspector",
+  "category": "data",
+  "kind": "block",
+  "summary": "A detail panel for the selected row: title, id and status header, scrolling sections of key-value details or custom content, and a pinned action footer.",
+  "tags": ["inspector", "detail panel", "side panel", "record", "master detail", "properties", "drawer content"],
+  "useWhen": [
+    "Master-detail screens: select a row in data-table and inspect it beside the list",
+    "The content of a Sheet or Drawer that shows one record",
+    "A properties panel in an editor or admin tool"
+  ],
+  "avoidWhen": [
+    "A full-page record view: compose page-header, description-list and tabs",
+    "Editing many fields at once: use a form",
+    "Mobile where the panel must overlay: place this inside the drawer or sheet entry"
+  ],
+  "states": ["default", "loading", "closable", "with custom section content", "with footer actions"],
+  "a11y": [
+    "aside labelled by its heading; each section is a labelled region with an h3",
+    "Close button names the record it closes",
+    "Body scrolls independently so the header and actions stay visible",
+    "Loading sets aria-busy and swaps content for skeletons that stop pulsing under reduced motion"
+  ],
+  "notes": [
+    "Sections are uppercase 12px eyebrows over stacked key-value rows: dense without lines everywhere",
+    "The footer sits on a muted band so actions are visually separate from reading",
+    "It has no overlay or focus trap on purpose; wrap it in the Sheet entry when it must be modal",
+    "Give the parent a fixed height (h-full in a split layout) so the middle scrolls"
+  ],
+  "tone": "quiet",
+  "themes": ["ledger", "neutral", "civic"],
+  "dependencies": ["lucide-react"],
+  "requires": ["button", "description-list", "status-badge", "activity-timeline"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

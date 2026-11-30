@@ -1,0 +1,44 @@
+{
+  "id": "status-badge",
+  "name": "Status Badge",
+  "category": "data",
+  "kind": "component",
+  "summary": "A small pill for record status with six semantic tones, a dot or icon so colour is never the only signal, and an optional live pulse.",
+  "tags": ["badge", "status", "pill", "tag", "state", "label", "invoice", "shadcn"],
+  "useWhen": [
+    "Showing the state of a record in a table, list or header: Paid, Overdue, Draft",
+    "Live or in-progress indicators (Syncing, Live) with the pulsing dot",
+    "Version or count tags in a neutral or primary tone"
+  ],
+  "avoidWhen": [
+    "Clickable filters or removable tags: use filter-bar chips",
+    "System messages that need explanation: use an alert callout from feedback",
+    "Counts on icons (notification dots): build a small count badge, not a status pill"
+  ],
+  "states": ["neutral", "primary", "success", "warning", "info", "danger", "outline", "live", "with icon", "two sizes"],
+  "a11y": [
+    "Status is the text; the dot is aria-hidden decoration",
+    "Soft backgrounds with matching foreground tokens keep contrast in every theme and in dark mode",
+    "The live pulse is hidden under prefers-reduced-motion",
+    "Not interactive: wrap it in a button or link yourself if it should be"
+  ],
+  "notes": [
+    "Keep one word per status and one tone per word: statusTone maps the common ones",
+    "Soft fill with a dot beats solid fills: a column of solid badges shouts",
+    "Give badges in one column the same width (w-24 justify-center) so they align like a ledger",
+    "Do not use warning for 'important'; it means needs attention soon"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "civic"],
+  "dependencies": ["class-variance-authority"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/badge.tsx"]
+  },
+  "status": "stable"
+}

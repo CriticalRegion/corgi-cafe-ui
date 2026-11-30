@@ -1,0 +1,41 @@
+{
+  "id": "site-footer",
+  "name": "Site footer",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "Marketing-site footer with brand and blurb, a live status pill, labelled link groups with small badges, and a copyright and legal bar.",
+  "tags": ["footer", "site footer", "links", "legal", "status", "navigation"],
+  "useWhen": [
+    "The bottom of any marketing, docs or shop site",
+    "You have 2-4 groups of up to 6 links",
+    "Showing system status or open roles without a separate banner"
+  ],
+  "avoidWhen": [
+    "Inside an app shell: use a sidebar or settings page for these links",
+    "Sitemaps with dozens of links: use a mega-footer with more columns, or a sitemap page"
+  ],
+  "states": ["operational / degraded / outage status", "link badges", "2 to 4 groups", "with aside slot", "2-column groups on mobile"],
+  "a11y": [
+    "<footer> landmark, each link group is a <nav> labelled by its title",
+    "Status colour is paired with a text label, never colour alone",
+    "Links are plain anchors with visible hover and focus states"
+  ],
+  "notes": [
+    "Quiet by design: muted links, one border, no big logo or social icon row",
+    "The status pill and the registered-company line make it feel like a real business",
+    "Keep group titles to one word and drop links nobody clicks"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "atelier", "ledger"],
+  "dependencies": [],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Tailark",
+    "url": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "author": "Irung",
+    "files": ["registry/bases/base/mist/blocks/footer/two.tsx"]
+  },
+  "status": "stable"
+}

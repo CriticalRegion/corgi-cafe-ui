@@ -1,0 +1,43 @@
+{
+  "id": "agent-plan",
+  "name": "Agent Plan",
+  "category": "ai",
+  "kind": "component",
+  "summary": "An agent's run as an ordered checklist: pending, active, done, failed and skipped steps on a connector line, with a '3 of 5' header, a thin progress bar and per-step timing.",
+  "tags": ["agent", "plan", "steps", "timeline", "progress", "todo", "run", "chain of thought", "task list"],
+  "useWhen": [
+    "An agent announces a plan and works through it (coding agents, research agents, back-office automations)",
+    "Long runs where people glance at progress and only open details on failure",
+    "Showing where and why a run stopped"
+  ],
+  "avoidWhen": [
+    "Free-form thinking text: use reasoning",
+    "A single call's payload: use tool-call (or nest one as a step's children)",
+    "A user-driven multi-step form: use a stepper"
+  ],
+  "states": ["pending", "active", "done", "failed", "skipped", "complete", "collapsed", "static (no collapse)"],
+  "a11y": [
+    "Ordered list; the active step has aria-current=step and every step carries a screen-reader status word",
+    "Progress bar is role=progressbar with value and max",
+    "Header toggle is a Radix Collapsible trigger; steps are inert while collapsed",
+    "Spinners and width transitions stop under reduced motion"
+  ],
+  "notes": [
+    "Only the status dot carries colour: filled primary for done, a primary ring for active, destructive for failed",
+    "The connector line turns primary/40 behind finished steps so progress reads at a glance",
+    "A failure step's description should name the cause and the unblock action, never just 'Error'"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "neutral", "signal"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/chain-of-thought.tsx"]
+  },
+  "status": "stable"
+}

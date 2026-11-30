@@ -1,0 +1,34 @@
+{
+  "id": "celebration-burst",
+  "name": "Celebration Burst",
+  "category": "feedback",
+  "kind": "animation",
+  "summary": "A hook that fires one short confetti burst from the element that caused it, coloured from the theme's chart tokens at runtime, and does nothing under reduced motion.",
+  "tags": ["confetti", "celebration", "success", "reward", "milestone", "canvas", "burst"],
+  "useWhen": [
+    "A rare, real milestone in a consumer product: first order, first payout, a streak, a launch (feedback, once)",
+    "The end of an onboarding or a long form the user just finished",
+    "Celebratory moments in a demo where the product's tone is playful"
+  ],
+  "avoidWhen": [
+    "Routine success (saved, sent, uploaded): use success-check or a toast; success-check and file-dropzone say no confetti there",
+    "Finance, health, public services or anything sombre",
+    "Repeating actions: a burst on every click becomes noise within a minute"
+  ],
+  "states": ["idle", "burst", "reduced motion (no particles)"],
+  "a11y": [
+    "Purely decorative: the success message must be in text (role=status) next to the trigger",
+    "Respects reduced motion twice: the hook returns early and canvas-confetti's disableForReducedMotion is on"
+  ],
+  "notes": [
+    "One burst of ~90 particles under 1.5s; never loop or rain confetti",
+    "Fire it from the button (pass its element) so the eye goes where the action was",
+    "Colours come from --chart-1..4 and --primary, so every theme recolours it"
+  ],
+  "tone": "expressive",
+  "themes": ["atelier", "studio", "neutral"],
+  "dependencies": ["canvas-confetti", "motion"],
+  "requires": ["button"],
+  "source": { "kind": "adapted", "name": "canvas-confetti", "url": "https://github.com/catdad/canvas-confetti", "license": "ISC", "author": "Kiril Vatev" },
+  "status": "stable"
+}

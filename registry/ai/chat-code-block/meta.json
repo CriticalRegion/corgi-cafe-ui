@@ -1,0 +1,43 @@
+{
+  "id": "chat-code-block",
+  "name": "Chat Code Block",
+  "category": "ai",
+  "kind": "component",
+  "summary": "A code block for model output with a filename header, language tag, copy-with-confirmation, wrap toggle, line numbers and changed-line tints, highlighted lazily by shiki on the theme's own chart tokens.",
+  "tags": ["code", "code block", "syntax highlighting", "shiki", "copy", "filename", "chat", "llm", "snippet"],
+  "useWhen": [
+    "Fenced code inside an assistant reply (pass it as renderCode to message-thread's Markdown)",
+    "Showing a file the agent wrote or a command it proposes, with a filename",
+    "Highlighting the exact lines that changed"
+  ],
+  "avoidWhen": [
+    "Reviewing an edit line by line: use a diff (tool-approval shows one)",
+    "Inline identifiers in prose: use inline code",
+    "Terminal output with ANSI colours: a log viewer fits better"
+  ],
+  "states": ["plain first paint", "highlighted", "copied (2s)", "wrapped", "unknown language (plain)", "overflow (scrolls, max height)"],
+  "a11y": [
+    "figure labelled by the filename; the scroll body is focusable so keyboard users can scroll it",
+    "Copy announces 'Code copied to clipboard' through a polite status",
+    "Wrap is a toggle button with aria-pressed; line numbers are aria-hidden and unselectable"
+  ],
+  "notes": [
+    "Colours are theme tokens via shiki's css-variables theme: keyword chart-1, constant chart-2, string chart-3, function chart-5, comments muted",
+    "Highlighted lines use the highlight token plus a 2px primary rule, the same marker language as citations",
+    "Shiki and each grammar load on first use, so the first paint is plain text and never blocks streaming",
+    "Keep the header quiet: one filename, one small language tag, ghost buttons"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "neutral", "signal"],
+  "dependencies": ["lucide-react", "shiki"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/code-block.tsx"]
+  },
+  "status": "stable"
+}

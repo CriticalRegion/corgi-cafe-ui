@@ -1,0 +1,45 @@
+{
+  "id": "date-picker",
+  "name": "Date Picker and Range",
+  "category": "forms",
+  "kind": "component",
+  "summary": "A labelled date field that opens a keyboard-navigable calendar popover, with min/max, disabled days, month and year dropdowns, a range mode and a clear button.",
+  "tags": ["date picker", "calendar", "date range", "react-day-picker", "booking", "due date", "popover"],
+  "useWhen": [
+    "Choosing a due date, delivery date or booking window with limits",
+    "A date range where the user needs to see both months (reports, stays)",
+    "Birth dates and distant dates, using the dropdown caption"
+  ],
+  "avoidWhen": [
+    "A date a few days away that users know by heart: a plain typed text-field with a format hint is faster",
+    "Time of day: this is dates only",
+    "Always-visible scheduling: render Calendar inline instead of the popover"
+  ],
+  "states": ["empty", "selected", "open", "today marker", "outside days", "disabled days", "range start/middle/end", "disabled", "invalid", "required"],
+  "a11y": [
+    "Trigger is a real button labelled by the visible label and described by the hint or error; the error is role=alert",
+    "react-day-picker provides a grid with aria labels, roving focus, and arrow/PageUp/PageDown/Home/End keys",
+    "Escape closes the popover and returns focus to the trigger; clear is a separate named button",
+    "Selected days show a fill, today a ring, disabled days dim and are not focusable targets for selection",
+    "Hidden input(s) submit ISO dates with name; popover scale is removed under reduced motion"
+  ],
+  "notes": [
+    "Display text is formatted with Intl, so there is no date-fns import in your code; pass locale for other regions",
+    "Calendar is exported on its own for inline use or a custom trigger",
+    "Disabled days use the Matcher syntax from react-day-picker: { dayOfWeek: [0, 6] }, { before: date }, functions",
+    "Quiet; range middle uses the accent tint, endpoints the primary fill"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["@base-ui/react", "lucide-react", "react-day-picker"],
+  "requires": ["text-field"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui Calendar on react-day-picker",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/calendar.tsx"]
+  },
+  "status": "stable"
+}

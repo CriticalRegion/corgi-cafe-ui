@@ -1,0 +1,44 @@
+{
+  "id": "chart-container",
+  "name": "Chart Container",
+  "category": "charts",
+  "kind": "component",
+  "summary": "The shared Recharts shell: token colours as CSS variables, a themed tooltip and legend, and a ChartFigure wrapper that adds a caption, screen-reader summary, View data table, loading and empty states.",
+  "tags": ["chart", "recharts", "tooltip", "legend", "figure", "accessible chart", "shadcn", "data table fallback"],
+  "useWhen": [
+    "Writing your own Recharts chart that must pick up the theme and dark mode",
+    "Any chart that needs a text alternative: ChartFigure adds a summary and a data table",
+    "Using area-chart, bar-chart or donut-chart (they require this entry)"
+  ],
+  "avoidWhen": [
+    "A tiny inline trend inside a row or card: use sparkline",
+    "Ranked categories with long labels: use bar-list, which needs no chart library",
+    "A single progress value: use progress-meter"
+  ],
+  "states": ["default", "loading (same-height skeleton, aria-busy)", "empty", "tooltip on hover and keyboard focus"],
+  "a11y": [
+    "figure + figcaption with an sr-only summary linked by aria-describedby",
+    "Native details 'View data' table with th scope=col and scope=row, so the numbers are readable without the picture",
+    "Recharts accessibilityLayer gives arrow-key navigation through data points",
+    "Loading state is role=status; skeleton pulse stops under prefers-reduced-motion"
+  ],
+  "notes": [
+    "Series colour comes from the config position: var(--chart-1)..var(--chart-5). Keep to five series, then group the rest as 'Other'",
+    "Always label axes with units and write the summary as a sentence a person would say out loud",
+    "Tooltip is a popover (bg-popover, shadow-overlay), not a black pill: it stays calm in both modes",
+    "ChartFigure draws the card; pass className to drop the border when the chart sits inside another card"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal"],
+  "dependencies": ["recharts"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/chart.tsx"]
+  },
+  "status": "stable"
+}

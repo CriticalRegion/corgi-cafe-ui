@@ -1,0 +1,44 @@
+{
+  "id": "tracker",
+  "name": "Status Tracker",
+  "category": "charts",
+  "kind": "component",
+  "summary": "A strip of status blocks for uptime or daily health, with tooltips that open on hover and keyboard focus and one tab stop instead of sixty.",
+  "tags": ["tracker", "uptime", "status page", "heatmap strip", "health", "incident history", "tremor"],
+  "useWhen": [
+    "Uptime or health history, one block per day or hour (status pages, monitor lists)",
+    "Daily streaks and compliance: up, degraded, down, no data",
+    "Any ordered series of discrete states"
+  ],
+  "avoidWhen": [
+    "Continuous values: use area-chart or sparkline",
+    "A single current status: use status-badge",
+    "Contribution calendars with intensity: build a grid heatmap instead"
+  ],
+  "states": ["up", "degraded", "down", "unknown (no data)", "hover", "focus-visible"],
+  "a11y": [
+    "Group has an aria-label with the counts per status, so the whole strip can be understood without hovering",
+    "Roving tabindex: one tab stop; ArrowLeft, ArrowRight, Home and End move between blocks",
+    "Each block has its own aria-label with the date and status; tooltip opens on focus",
+    "Status is told by text in the tooltip and label, not colour alone"
+  ],
+  "notes": [
+    "Blocks are 2px apart with 2px radius so the strip reads as one object",
+    "Pair it with a headline uptime figure and 'N days ago / Today' axis labels, as the demo does",
+    "Warning means degraded and destructive means outage; keep that mapping across your whole product",
+    "Stay under about 90 blocks; for longer ranges aggregate by week"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal"],
+  "dependencies": ["radix-ui"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Tremor Raw",
+    "url": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "author": "Tremor",
+    "files": ["src/components/Tracker/Tracker.tsx"]
+  },
+  "status": "stable"
+}

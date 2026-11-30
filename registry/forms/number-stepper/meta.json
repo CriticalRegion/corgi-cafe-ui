@@ -1,0 +1,44 @@
+{
+  "id": "number-stepper",
+  "name": "Number Stepper",
+  "category": "forms",
+  "kind": "component",
+  "summary": "A number input with joined minus and plus buttons that parses, formats and clamps, with label, hint, error and large-step keyboard shortcuts.",
+  "tags": ["number input", "stepper", "quantity", "counter", "currency input", "base ui", "number field"],
+  "useWhen": [
+    "Quantities and counts: seats, guests, units, replicas",
+    "Currency, percent or unit values that need locale-aware formatting and min/max",
+    "Any numeric field where small adjustments are common"
+  ],
+  "avoidWhen": [
+    "IDs, phone numbers, card numbers or ZIP codes: those are text, use text-field with inputMode",
+    "Relative choices on a continuum: use slider",
+    "Very large numbers typed once: a plain text-field with inputMode=decimal is quieter"
+  ],
+  "states": ["default", "hover buttons", "focus-within", "empty", "at min/max (buttons disable)", "disabled", "invalid", "required"],
+  "a11y": [
+    "Base UI NumberField: input with role=spinbutton semantics, aria-valuemin/max, hidden input for forms",
+    "ArrowUp/Down step, Shift+Arrow and PageUp/PageDown take the large step, Home/End jump to min/max",
+    "Buttons are labelled Decrease and Increase and repeat while held",
+    "Pointer-coarse devices get 44px buttons; label, hint and error come from the Field"
+  ],
+  "notes": [
+    "tabular-nums keeps digits from jittering while stepping",
+    "format takes Intl.NumberFormat options, so currency and percent need no extra code",
+    "Show the consequence of the number next to it (price per month), as the seats demo does",
+    "Quiet; the control is deliberately one rounded rectangle, not three separate buttons"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "requires": ["text-field"],
+  "source": {
+    "kind": "adapted",
+    "name": "coss ui (Origin UI) on Base UI",
+    "url": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "author": "coss.com and Origin UI",
+    "files": ["apps/ui/registry/default/ui/number-field.tsx"]
+  },
+  "status": "stable"
+}

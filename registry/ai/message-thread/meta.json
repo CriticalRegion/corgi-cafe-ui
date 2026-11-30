@@ -1,0 +1,45 @@
+{
+  "id": "message-thread",
+  "name": "Message Thread",
+  "category": "ai",
+  "kind": "block",
+  "summary": "A chat transcript kit: stick-to-bottom scrolling, user bubbles against unboxed assistant prose in the display font, dependency-free markdown, and copy, regenerate and feedback actions with an inline error turn.",
+  "tags": ["chat", "thread", "conversation", "messages", "assistant", "markdown", "copy", "regenerate", "feedback", "llm"],
+  "useWhen": [
+    "The transcript of any assistant or agent chat",
+    "Showing a streamed answer that should follow the bottom until the reader scrolls up",
+    "Per-turn actions: copy, regenerate, thumbs up/down"
+  ],
+  "avoidWhen": [
+    "Person-to-person messaging with avatars, read receipts and reactions: a messenger layout fits better",
+    "A one-shot generator with a single output: render streaming-text in a card",
+    "Heavy GFM (tables, math): keep the components but pass streamdown output instead of Markdown"
+  ],
+  "states": ["empty", "streaming (caret, aria-busy)", "complete with actions", "hover-revealed actions on older turns", "copied", "feedback pressed", "interrupted / error with retry", "scrolled up (jump-to-latest button)"],
+  "a11y": [
+    "Transcript is role=log with a label; streamed replies set aria-busy instead of spamming a live region",
+    "Actions sit in a role=toolbar; every icon button has an aria-label and a tooltip",
+    "Feedback buttons are toggles with aria-pressed; copy announces through a polite status",
+    "Hover-revealed actions also show on focus-within and on touch devices (hover: none)",
+    "Error turn is role=alert with a Retry button"
+  ],
+  "notes": [
+    "Assistant turns are not bubbles: Newsreader-style prose at 17px on the page, so long answers read like writing",
+    "User bubbles are bg-secondary with one squared corner; no brand colour on either side",
+    "Only the latest turn shows its actions permanently; older ones reveal on hover to keep the column calm",
+    "Pass renderCode to plug in chat-code-block for fenced code"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "neutral"],
+  "dependencies": ["lucide-react", "radix-ui", "use-stick-to-bottom"],
+  "requires": ["button", "chat-code-block", "prompt-composer"],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/message.tsx", "packages/elements/src/conversation.tsx"]
+  },
+  "status": "stable"
+}

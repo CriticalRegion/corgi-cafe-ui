@@ -1,0 +1,41 @@
+{
+  "id": "copy-button",
+  "name": "Copy Button",
+  "category": "actions",
+  "kind": "component",
+  "summary": "A copy-to-clipboard button with an animated check confirmation, a polite announcement, failure handling and a read-only copy field.",
+  "tags": ["copy", "clipboard", "copy button", "copy link", "api key", "code block", "confirmation"],
+  "useWhen": [
+    "Sharing links, IDs, webhook URLs, API keys or install commands",
+    "A code or command block that users paste elsewhere",
+    "Any place where a visible confirmation after a click prevents a second guess"
+  ],
+  "avoidWhen": [
+    "Secrets that must not sit on the clipboard: show once and prompt storage instead",
+    "Copying rich content or files: use a download or share action",
+    "Long text the user should select and edit: let them select it normally"
+  ],
+  "states": ["idle", "hover", "focus-visible", "copied (2s)", "copy failed", "disabled", "icon-only", "labelled"],
+  "a11y": [
+    "A native button; Enter and Space copy",
+    "A sibling role=status region announces Copied or Copy failed; icon-only buttons also update their accessible name",
+    "Icon-only buttons require the label prop; the swapping icon is aria-hidden",
+    "Uses navigator.clipboard when available and falls back to execCommand on insecure origins; errors are shown, not swallowed",
+    "Icon swap uses a fade with no scale under reduced motion; the success colour is paired with a check icon"
+  ],
+  "notes": [
+    "useCopy is exported if you need the behaviour on another element",
+    "Keep the confirmation short (2s) and in place; a toast for a copy is too heavy",
+    "Pass value as a function when the text is computed at click time (a freshly generated link)",
+    "Quiet; do not animate the whole button, only the icon"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "studio"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

@@ -1,0 +1,45 @@
+{
+  "id": "action-menu",
+  "name": "Action Menu and Split Button",
+  "category": "actions",
+  "kind": "component",
+  "summary": "A data-driven dropdown menu and a split button that keeps the primary action one click away, with icons, shortcuts, checkbox items and a destructive style.",
+  "tags": ["menu", "dropdown", "split button", "actions", "context actions", "overflow menu", "base ui"],
+  "useWhen": [
+    "A primary action with a few related alternatives (Send, Send later, Save draft)",
+    "Per-row or per-card overflow actions behind an icon button",
+    "Grouping 4 to 10 secondary actions that would clutter a toolbar"
+  ],
+  "avoidWhen": [
+    "Choosing a form value: use select",
+    "Site navigation: use the navigation components",
+    "Only one or two actions: show them as buttons"
+  ],
+  "states": ["closed", "open", "highlighted item", "disabled item", "destructive item", "checkbox item", "primary loading", "disabled"],
+  "a11y": [
+    "Base UI Menu: trigger has aria-haspopup=menu and aria-expanded; items are role=menuitem / menuitemcheckbox",
+    "Arrow keys move, Home/End jump, type-ahead selects, Enter/Space activate, Escape closes and restores focus",
+    "Icon-only triggers need a label (default 'More actions'); the split chevron is named 'More options'",
+    "Shortcuts are visual hints only; implement the real keybinding in your app",
+    "Popup scale transition is removed under reduced motion"
+  ],
+  "notes": [
+    "Put the most common action on the main half; the menu should hold alternatives, not the only way to do something important",
+    "Separate destructive items at the end so they are never next to the common ones",
+    "The chevron half keeps the button's variant and adds a divider line so the pair reads as one control",
+    "Quiet; do not add icons to every item unless they help scanning"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "coss ui (Origin UI) on Base UI",
+    "url": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "author": "coss.com and Origin UI",
+    "files": ["apps/ui/registry/default/ui/menu.tsx"]
+  },
+  "status": "stable"
+}

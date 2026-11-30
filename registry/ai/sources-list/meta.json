@@ -1,0 +1,42 @@
+{
+  "id": "sources-list",
+  "name": "Sources List",
+  "category": "ai",
+  "kind": "component",
+  "summary": "The sources behind an answer: a quiet '4 sources' pill with stacked site monograms that expands into numbered rows with site, date and snippet, or a horizontal strip of source cards.",
+  "tags": ["sources", "citations", "references", "rag", "search", "grounding", "links", "perplexity"],
+  "useWhen": [
+    "Under any answer built from retrieved documents or web results",
+    "Pairing with inline-citation: the row numbers match the markers",
+    "Search-style answers where sources lead (cards variant above the text)"
+  ],
+  "avoidWhen": [
+    "Pointing at evidence for a specific sentence: use inline-citation",
+    "Attachments the user uploaded: show them as file chips in the message",
+    "A single link: write it in the prose"
+  ],
+  "states": ["collapsed", "expanded", "cards strip (scrolls)", "with and without snippets"],
+  "a11y": [
+    "Trigger is a Radix Collapsible button with aria-expanded; the list is inert while collapsed",
+    "Ordered list of real links that open in a new tab",
+    "Monograms are aria-hidden; no favicons are fetched"
+  ],
+  "notes": [
+    "Collapsed by default: the answer is the content, sources are on demand",
+    "Monogram initials instead of favicons keep it calm and avoid third-party requests; swap in real favicons if you proxy them",
+    "Numbering is tabular and right-aligned so 9 and 10 line up"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "civic", "neutral"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/sources.tsx"]
+  },
+  "status": "stable"
+}

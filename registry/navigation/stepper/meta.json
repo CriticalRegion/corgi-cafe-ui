@@ -1,0 +1,42 @@
+{
+  "id": "stepper",
+  "name": "Stepper",
+  "category": "navigation",
+  "kind": "component",
+  "summary": "Progress steps for checkout and onboarding: numbered circles with animated connectors, vertical and compact bar variants, error and optional states.",
+  "tags": ["stepper", "progress steps", "wizard", "checkout", "onboarding", "multi-step form"],
+  "useWhen": [
+    "A linear flow with a known number of steps: checkout, onboarding, setup wizards",
+    "Showing where the user is and letting them step back to completed stages",
+    "A phone layout where the full stepper is too wide (use variant bars)"
+  ],
+  "avoidWhen": [
+    "Peer views the user can visit in any order: use tabs",
+    "Hierarchical location: use breadcrumb",
+    "More than about 6 steps: group them or use a sidebar checklist",
+    "A single long-running task with percentage progress: use a progress bar"
+  ],
+  "states": ["completed", "current", "upcoming", "error", "optional", "completed step clickable", "all done"],
+  "a11y": [
+    "nav aria-label=Progress containing an ordered list; the current item has aria-current=step",
+    "Each step has visually hidden status text (completed, current step, not started, needs attention)",
+    "Completed steps are real buttons only when onStepClick is passed; upcoming steps are never interactive",
+    "The compact variant announces the step title and count in a polite live region",
+    "Connector fill is a 220ms transform and is instant under reduced motion"
+  ],
+  "notes": [
+    "Status is encoded by icon and text as well as colour: check, number, warning",
+    "Keep titles to one or two words; use the description for detail like the chosen value",
+    "Do not allow jumping forward past unvalidated steps; the component does not either",
+    "Below sm the horizontal variant hides every label except the current one"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "civic", "studio"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

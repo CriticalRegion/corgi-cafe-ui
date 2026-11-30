@@ -1,0 +1,33 @@
+{
+  "id": "product-viewer",
+  "name": "3D Product Viewer (AR)",
+  "category": "commerce",
+  "kind": "component",
+  "summary": "Google's model-viewer wrapped for product pages: neutral studio lighting, a soft shadow, a poster until load, drag to turn with zoom off, and 'View in your space' AR on phones.",
+  "tags": ["3d", "product", "model-viewer", "ar", "gltf", "usdz", "commerce", "viewer"],
+  "useWhen": [
+    "A product page where turning the item or placing it in the room helps someone decide",
+    "The fastest good-looking 3D: no scene code, with AR for free on phones"
+  ],
+  "avoidWhen": [
+    "Custom scenes, several objects or brand-specific lighting: use scene-stage",
+    "Products without a real model; a turntable of a rough model is worse than good photos"
+  ],
+  "states": ["poster (loading)", "interactive", "turntable", "AR available", "reduced motion (no auto-rotation)"],
+  "a11y": [
+    "alt text describes the product; model-viewer exposes it to screen readers",
+    "Keyboard: arrow keys turn the model when focused",
+    "Zoom off and touch-action pan-y so the page still scrolls on phones"
+  ],
+  "notes": [
+    "Give iosSrc a USDZ for the best Quick Look on iPhone; model-viewer can also generate one",
+    "Use a poster rendered from the same camera orbit so there is no jump when the model appears",
+    "Compress the GLB (gltf-transform, Draco or meshopt, KTX2); aim under 5 MB for product pages"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "neutral", "studio"],
+  "dependencies": ["@google/model-viewer", "motion"],
+  "requires": [],
+  "source": { "kind": "adapted", "name": "model-viewer", "url": "https://github.com/google/model-viewer", "license": "Apache-2.0", "author": "Google" },
+  "status": "stable"
+}

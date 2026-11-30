@@ -1,0 +1,42 @@
+{
+  "id": "banner",
+  "name": "Banner",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "A full-width status strip for page-level state (sample data, offline, scheduled maintenance, active incident) that collapses away with a height transition when it no longer applies.",
+  "tags": ["banner", "announcement bar", "offline", "maintenance", "sample data", "status", "page-level"],
+  "useWhen": [
+    "State that is true of the whole screen: you are offline, this is sample data, maintenance is scheduled",
+    "A single high-priority notice above the app shell, with one action",
+    "An incident that affects every user until it is resolved"
+  ],
+  "avoidWhen": [
+    "Feedback about one action or one section: use alert-callout",
+    "Confirmations that should fade by themselves: use toast-sonner",
+    "Marketing announcements on a landing page: use a purpose-built announcement bar",
+    "More than one banner at once: show the most urgent and fold the rest into notification-inbox"
+  ],
+  "states": ["neutral", "info", "warning", "danger", "with action", "dismissible", "entering", "exiting"],
+  "a11y": [
+    "role=status (polite) by default; role=alert only when the state has just become urgent",
+    "Mounting the banner never moves focus",
+    "Icon is aria-hidden and the lead-in text carries the meaning",
+    "Dismiss is a labelled button; offline and error banners should not offer it",
+    "Height and opacity transition become instant under reduced motion"
+  ],
+  "notes": [
+    "Keep the copy to one line on desktop: bold lead-in states the fact, the rest says what it means for the user",
+    "A tinted strip with a hairline border sits flush under the app header and does not need a shadow",
+    "One action maximum; a second action turns it into an alert-callout",
+    "Danger plus role=alert is the loudest it gets and should be rare"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "civic"],
+  "dependencies": ["class-variance-authority", "lucide-react", "motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

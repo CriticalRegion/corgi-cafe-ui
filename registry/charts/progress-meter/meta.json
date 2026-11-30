@@ -1,0 +1,44 @@
+{
+  "id": "progress-meter",
+  "name": "Progress Meter",
+  "category": "charts",
+  "kind": "component",
+  "summary": "A labelled progress bar or ring for quotas and tasks, with automatic warning and danger thresholds, an indeterminate state and proper progressbar semantics.",
+  "tags": ["progress", "meter", "quota", "usage", "ring", "gauge", "upload", "tremor"],
+  "useWhen": [
+    "Usage against a limit: storage, seats, API quota (auto tone warns before it hurts)",
+    "Task progress: uploads, imports, onboarding steps",
+    "A compact completion figure as a ring in a dashboard grid"
+  ],
+  "avoidWhen": [
+    "Showing how a total divides into parts: use donut-chart",
+    "Trends over time: use sparkline or area-chart",
+    "Multi-step flows with named steps: use a stepper from navigation"
+  ],
+  "states": ["default", "warning (>= 80%)", "danger (>= 95%)", "success", "indeterminate", "bar", "ring"],
+  "a11y": [
+    "role=progressbar with aria-valuemin, aria-valuemax, aria-valuenow and aria-valuetext",
+    "The visible label is the accessible name (aria-labelledby)",
+    "Indeterminate omits aria-valuenow and announces 'In progress'",
+    "Width transition and the soft pulse are removed under prefers-reduced-motion; the value is always also shown as text"
+  ],
+  "notes": [
+    "Thresholds are the point: tone auto means the bar changes colour before the limit is hit",
+    "Tone never carries the meaning alone: the value text and description say the same thing",
+    "Use tone success only for finished work; a full quota is a danger, not a success",
+    "The bar is 8px tall on purpose: thinner gets lost, thicker reads as a form control"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "civic"],
+  "dependencies": [],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Tremor Raw",
+    "url": "https://github.com/tremorlabs/tremor",
+    "license": "Apache-2.0",
+    "author": "Tremor",
+    "files": ["src/components/ProgressBar/ProgressBar.tsx", "src/components/ProgressCircle/ProgressCircle.tsx"]
+  },
+  "status": "stable"
+}

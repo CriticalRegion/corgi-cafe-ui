@@ -1,0 +1,43 @@
+{
+  "id": "feature-rows",
+  "name": "Feature rows",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "Alternating rows of copy and real product UI, each with an eyebrow, a specific claim, proof points and an optional link.",
+  "tags": ["features", "feature section", "alternating", "zigzag", "product tour", "landing"],
+  "useWhen": [
+    "Explaining 2-4 core jobs of the product, each with its own screen",
+    "The page needs depth after the hero and before pricing",
+    "You can show a focused piece of UI per feature (one card, one table)"
+  ],
+  "avoidWhen": [
+    "Six or more small capabilities: use bento-features or a compact list",
+    "You have no UI to show: a three-icon-card row is not a substitute; write a short list instead",
+    "In-app onboarding: use a checklist or tour"
+  ],
+  "states": ["alternating left/right", "start side", "with or without points and link", "stacked under md"],
+  "a11y": [
+    "Each row is an <article> with an h3 under the section h2",
+    "Visual order changes with CSS order only; DOM order stays copy-then-visual for screen readers",
+    "Icons are aria-hidden; links have visible text"
+  ],
+  "notes": [
+    "Each visual is a cropped slice of the product on a muted stage, never a full-page screenshot",
+    "Titles are outcomes with numbers (9 in 10 lines), not feature names",
+    "Keep points to 2-3 and the description under 30 words",
+    "Gets loud if every visual uses a different accent colour: one coloured status per mock"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "ledger", "neutral"],
+  "dependencies": ["lucide-react"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Tailark",
+    "url": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "author": "Irung",
+    "files": ["registry/bases/base/mist/blocks/content/one.tsx"]
+  },
+  "status": "stable"
+}

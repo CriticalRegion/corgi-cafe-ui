@@ -1,0 +1,43 @@
+{
+  "id": "marquee",
+  "name": "Marquee",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "An infinite CSS marquee for logos and testimonials that pauses on hover and keyboard focus, hides duplicate copies from assistive tech, offers a pause button and becomes a static scrollable row under reduced motion.",
+  "tags": ["marquee", "infinite scroll", "ticker", "logo strip", "testimonials", "carousel", "loop", "social proof"],
+  "useWhen": [
+    "Social proof on a landing page: customer logos or short quotes that are more numerous than the space (attention, density)",
+    "Decorative tickers in a hero where no item is essential"
+  ],
+  "avoidWhen": [
+    "Anything the user must read or act on (prices, alerts, navigation): moving text is hard to read and to click",
+    "App UI of any kind",
+    "Fewer items than fit the width: just lay them out statically"
+  ],
+  "states": ["running", "paused on hover", "paused on focus", "paused by button", "reversed", "vertical", "reduced motion (static, scrollable)"],
+  "a11y": [
+    "Wrapped in a labelled section; only the first copy is exposed, duplicates are aria-hidden and inert",
+    "Pauses while any item has keyboard focus, and on hover",
+    "Optional pause/play button satisfies WCAG 2.2.2 for content that moves longer than 5 seconds",
+    "Reduced motion: no animation, a single row you can scroll horizontally"
+  ],
+  "notes": [
+    "Slow is classy: 30-60s per loop. Under 20s it looks like a news crawl",
+    "Edge fade is a mask, so it works on any background token",
+    "Logos in text-muted-foreground or grayscale; full-colour logos turn it into a billboard",
+    "Two rows in opposite directions is the maximum; three is noise"
+  ],
+  "tone": "expressive",
+  "themes": ["studio", "atelier", "neutral"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Magic UI",
+    "url": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "author": "Magic UI",
+    "files": ["apps/www/registry/magicui/marquee.tsx"]
+  },
+  "status": "stable"
+}

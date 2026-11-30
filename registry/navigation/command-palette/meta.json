@@ -1,0 +1,46 @@
+{
+  "id": "command-palette",
+  "name": "Command Palette",
+  "category": "navigation",
+  "kind": "block",
+  "summary": "A Cmd+K command palette on cmdk with groups, shortcuts, nested pages, async loading and empty states, and a fixed-height list so the dialog never jumps.",
+  "tags": ["command palette", "cmdk", "search", "keyboard", "shortcuts", "quick actions", "dialog"],
+  "useWhen": [
+    "Apps with many destinations or actions where power users want keyboard-first navigation",
+    "A global search over records (invoices, customers) with quick actions beside the results",
+    "Hackathon demos that should feel like a serious product within a minute"
+  ],
+  "avoidWhen": [
+    "Sites with fewer than about 10 destinations: a menu is enough",
+    "Choosing a value in a form: use a combobox or select",
+    "Search results pages with filters and pagination: build a real search view"
+  ],
+  "states": ["closed", "open", "filtered", "item selected (active)", "item disabled", "empty", "loading", "nested page"],
+  "a11y": [
+    "A modal dialog with a hidden title and description; focus lands in the input and returns to the opener",
+    "The input is a combobox over a listbox with aria-activedescendant; items have role=option",
+    "Arrow keys, Home, End and Ctrl+N or Ctrl+P move; Enter runs; Escape closes",
+    "Empty state is announced because it renders inside the list; set aria-busy while loading",
+    "Reduced motion applies through the dialog: no travel, a short fade"
+  ],
+  "notes": [
+    "Give items keywords (new, add, csv) so people find things by intent, not only by label",
+    "Group by task: Suggestions, Actions, Go to. Keep group names short and put the likely hit first",
+    "Show shortcuts as hints only; they must work outside the palette too",
+    "The footer hint bar teaches the three keys that matter: arrows, Enter, Escape",
+    "Fixed list height (h-72) prevents the dialog from resizing under the user's cursor as results change"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "studio"],
+  "dependencies": ["cmdk", "lucide-react"],
+  "requires": ["button", "dialog"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/command.tsx"]
+  },
+  "status": "stable"
+}

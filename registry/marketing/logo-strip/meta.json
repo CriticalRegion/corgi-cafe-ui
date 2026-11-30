@@ -1,0 +1,44 @@
+{
+  "id": "logo-strip",
+  "name": "Logo strip",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "Customer-logo proof row with an optional headline stat and an optional edge-faded marquee that pauses on hover and goes static under reduced motion.",
+  "tags": ["logos", "logo cloud", "social proof", "trusted by", "marquee", "customers"],
+  "useWhen": [
+    "Directly under a hero, to back the claim with recognisable customers",
+    "You have 4-6 real logos (static) or 8+ (marquee)",
+    "Pairing one hard number with the logos (\"2,400 finance teams\")"
+  ],
+  "avoidWhen": [
+    "You have no real customers yet: use one testimonial or a usage number instead of fake logos",
+    "Partner or integration directories with descriptions: use a card grid",
+    "Fewer than 4 logos: inline them in the hero proof line"
+  ],
+  "states": ["static wrap", "marquee", "reduced motion (static)", "linked logos", "with or without stat"],
+  "a11y": [
+    "Each logo is aria-hidden artwork with an sr-only company name",
+    "The duplicated marquee copy is aria-hidden and inert, so names are read and tabbed once",
+    "Marquee pauses on hover and while a logo link has focus",
+    "Uses useReducedMotionConfig, so the gallery toggle and OS setting both stop the loop"
+  ],
+  "notes": [
+    "Logos are tinted with muted-foreground and brighten on hover: never show them in full brand colour",
+    "Static is the default on purpose; a marquee for five logos reads as padding",
+    "Keep the label specific (\"close their books with Tally\") instead of \"Trusted by the best\"",
+    "Demo wordmarks are fictional type treatments; swap in real SVGs with fill=currentColor"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "atelier", "ledger"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Tailark",
+    "url": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "author": "Irung",
+    "files": ["registry/bases/base/mist/blocks/logo-cloud/one.tsx"]
+  },
+  "status": "stable"
+}

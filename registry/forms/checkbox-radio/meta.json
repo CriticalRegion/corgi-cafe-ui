@@ -1,0 +1,45 @@
+{
+  "id": "checkbox-radio",
+  "name": "Checkbox and Radio Group",
+  "category": "forms",
+  "kind": "component",
+  "summary": "Checkbox, radio and grouped fieldsets with legend, hint and error, where the whole label row is the click target and the group is announced as one question.",
+  "tags": ["checkbox", "radio", "radio group", "checkbox group", "fieldset", "indeterminate", "form", "base ui"],
+  "useWhen": [
+    "Picking one of 2 to 5 visible options (radio) or any number of them (checkbox)",
+    "A terms-acceptance or opt-in checkbox with an error",
+    "A select-all parent checkbox over a list (indeterminate)"
+  ],
+  "avoidWhen": [
+    "An on/off setting that applies immediately: use switch",
+    "Options that deserve rich cards: use choice-cards",
+    "More than ~6 options for one value: use select"
+  ],
+  "states": ["default", "hover", "focus-visible", "checked", "indeterminate", "disabled", "invalid", "required", "with description", "inline"],
+  "a11y": [
+    "Base UI renders a hidden native input per control, so form submission, required and autofill work",
+    "Group helpers use a fieldset + legend; hint and error hang off the Field for aria-describedby",
+    "Radios: arrow keys move and select, Tab leaves; checkboxes: Space toggles",
+    "Click target is the whole label row; the box itself is 18px so the row carries the touch target",
+    "Indicator ease-in is removed under reduced motion"
+  ],
+  "notes": [
+    "Box borders use the input token so unchecked controls pass 3:1 on any surface",
+    "Descriptions are for consequences ('Billed once a year'), not for repeating the label",
+    "ChoiceRow is exported so you can lay out custom rows (e.g. with a badge on the right)",
+    "Quiet; the only colour is the primary fill when checked"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic", "atelier"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "requires": ["button", "text-field"],
+  "source": {
+    "kind": "adapted",
+    "name": "coss ui (Origin UI) on Base UI",
+    "url": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "author": "coss.com and Origin UI",
+    "files": ["apps/ui/registry/default/ui/checkbox.tsx", "apps/ui/registry/default/ui/radio-group.tsx", "apps/ui/registry/default/ui/checkbox-group.tsx"]
+  },
+  "status": "stable"
+}

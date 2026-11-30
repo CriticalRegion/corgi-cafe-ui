@@ -1,0 +1,42 @@
+{
+  "id": "flickering-grid",
+  "name": "Flickering Grid",
+  "category": "backgrounds",
+  "kind": "animation",
+  "summary": "A canvas grid of small squares whose opacity flickers at random, tinted by theme tokens, throttled to 24fps and paused whenever it is off-screen.",
+  "tags": ["flickering grid", "canvas", "pixel", "background", "hero", "infra", "data center", "animated grid"],
+  "useWhen": [
+    "An infrastructure, network or data product hero that should feel alive",
+    "A subtle texture inside one feature or metric card",
+    "Behind a status or uptime headline"
+  ],
+  "avoidWhen": [
+    "Static texture is enough: use pattern-background (zero runtime cost)",
+    "Behind body copy or forms",
+    "More than one animated background on the page"
+  ],
+  "states": ["animating", "paused (off-screen or tab hidden)", "reduced motion (one static frame)", "theme change (recoloured)"],
+  "a11y": [
+    "aria-hidden and pointer-events-none",
+    "Reduced motion draws a single still frame and never starts the loop",
+    "Flicker is low-contrast and slow; no area flashes more than three times a second"
+  ],
+  "notes": [
+    "Always mask it (radial or diagonal); edge-to-edge flicker is visually tiring",
+    "accentColor=var(--primary) at the default 4% share gives a hint of brand without turning it into a light show",
+    "Performance: one 2D canvas, about cols x rows fillRects per frame at 24fps. A 1440x600 hero is about 8,600 squares, roughly 1-2ms per frame; it stops entirely when off-screen. Increase gridGap or lower fps on low-end targets"
+  ],
+  "tone": "expressive",
+  "themes": ["signal", "neutral", "studio"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Magic UI",
+    "url": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "author": "Magic UI",
+    "files": ["apps/www/registry/magicui/flickering-grid.tsx"]
+  },
+  "status": "stable"
+}

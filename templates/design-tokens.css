@@ -1,0 +1,64 @@
+/* Neutral starting values. Set data-theme="dark" to use the dark palette. */
+:root {
+  color-scheme: light;
+  --design-canvas: #f6f7fa;
+  --design-surface: #ffffff;
+  --design-text: #141c2e;
+  --design-text-muted: #4c5b73;
+  --design-border: #78869c;
+
+  --design-accent: #2748c7;
+  --design-on-accent: #ffffff;
+  --design-focus: #2444c3;
+
+  --design-success: #065f46;
+  --design-success-bg: #dff8ed;
+  --design-warning: #784100;
+  --design-warning-bg: #fff3cf;
+  --design-danger: #952b36;
+  --design-danger-bg: #fff0f0;
+
+  --design-font-body: system-ui, sans-serif;
+  --design-font-mono: ui-monospace, monospace;
+  --design-text-small: 0.875rem;
+  --design-text-base: 1rem;
+  --design-text-title: 1.5rem;
+  --design-leading: 1.5;
+
+  --design-space-1: 0.25rem;
+  --design-space-2: 0.5rem;
+  --design-space-3: 0.75rem;
+  --design-space-4: 1rem;
+  --design-space-6: 1.5rem;
+  --design-space-8: 2rem;
+  --design-radius-control: 0.375rem;
+  --design-radius-panel: 0.75rem;
+
+  /* Offset the focus ring so it is drawn on the surrounding surface. */
+  --design-focus-width: 2px;
+  --design-focus-offset: 3px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --design-canvas: #111827;
+  --design-surface: #1b2536;
+  --design-text: #f4f7ff;
+  --design-text-muted: #b7c2d5;
+  --design-border: #8491a8;
+
+  --design-accent: #afc0ff;
+  --design-on-accent: #151e36;
+  --design-focus: #b9c9ff;
+
+  --design-success: #91ebc4;
+  --design-success-bg: #13362e;
+  --design-warning: #ffd184;
+  --design-warning-bg: #3d2e16;
+  --design-danger: #ffc4c9;
+  --design-danger-bg: #45262d;
+}
+
+.design-tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

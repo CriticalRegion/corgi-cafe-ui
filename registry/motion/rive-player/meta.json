@@ -1,0 +1,34 @@
+{
+  "id": "rive-player",
+  "name": "Rive Player",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A Rive runtime wrapper that plays a .riv state machine and keeps its named inputs in sync with app state, so interactive vector animation reacts to what the product is doing.",
+  "tags": ["rive", "state machine", "interactive animation", "mascot", "toggle", "vector", "riv"],
+  "useWhen": [
+    "Interactive illustration that responds to state: a mascot that reacts to input, a toggle, a rating, a progress character",
+    "A designer has built the animation in Rive (or a CC BY file from the Rive Marketplace fits)"
+  ],
+  "avoidWhen": [
+    "Playback-only animation: lottie-player is simpler",
+    "Motion you can build with Motion or CSS: a .riv cannot be recoloured by the theme",
+    "Offline demos unless the .riv is bundled with the app"
+  ],
+  "states": ["loading", "playing", "input-driven", "not autoplaying (reduced motion)"],
+  "a11y": [
+    "role=img with aria-label, or aria-hidden when decorative",
+    "The state the animation shows must also be in text or the control's own state",
+    "Reduced motion: no autoplay"
+  ],
+  "notes": [
+    "Input names and the state machine name come from the .riv file; open it in the Rive editor to read them",
+    "Rive Marketplace files are CC BY: credit the author",
+    "Bundle the .riv with the app for production; the demo streams Rive's public example from its CDN"
+  ],
+  "tone": "expressive",
+  "themes": ["atelier", "studio", "neutral"],
+  "dependencies": ["@rive-app/react-canvas", "motion"],
+  "requires": ["button"],
+  "source": { "kind": "adapted", "name": "Rive React runtime", "url": "https://github.com/rive-app/rive-react", "license": "MIT", "author": "Rive" },
+  "status": "stable"
+}

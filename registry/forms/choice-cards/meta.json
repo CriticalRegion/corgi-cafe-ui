@@ -1,0 +1,42 @@
+{
+  "id": "choice-cards",
+  "name": "Choice Cards",
+  "category": "forms",
+  "kind": "component",
+  "summary": "Selectable cards that behave as a radio group or a checkbox group, with icon, description, price and a check badge so selection is not colour-only.",
+  "tags": ["choice cards", "radio cards", "selectable card", "plan picker", "option card", "pricing select", "base ui"],
+  "useWhen": [
+    "Choosing a plan, delivery method or template where each option needs a title, description and price",
+    "Picking add-ons with checkbox semantics (multiple)",
+    "Onboarding steps that ask the user to pick a persona or use case"
+  ],
+  "avoidWhen": [
+    "Options that are one short word each: use radios or segmented-control",
+    "More than ~6 options: use select or combobox",
+    "A comparison table of many plan features: use a pricing block"
+  ],
+  "states": ["default", "hover", "focus-visible", "selected", "disabled option", "invalid", "single (radio)", "multiple (checkbox)", "1 to 3 columns"],
+  "a11y": [
+    "Single mode is a Base UI RadioGroup: arrows move and select, Tab leaves; multiple mode is a CheckboxGroup: Tab and Space",
+    "Each card is role=radio/checkbox named by its title (aria-labelledby) and described by its description",
+    "Wrapped in a fieldset with a legend; hint and error are tied to the group and the error sets aria-invalid",
+    "Selection shows as a filled check badge plus a border and ring, never colour alone",
+    "Disabled cards stay in the DOM so their state is announced"
+  ],
+  "notes": [
+    "Keep titles to a couple of words and descriptions to one line; the card is a button, not a brochure",
+    "meta is for the one number that decides (price, delivery fee); do not stack more than one",
+    "Selected uses bg-accent and a primary ring, so it works on cards and on the page background",
+    "Quiet; icons sit in a muted tile rather than a coloured one"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "atelier"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "requires": ["text-field"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design",
+    "url": "https://github.com/cosscom/ui"
+  },
+  "status": "stable"
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.shots/
+*.log
+.DS_Store
+.npm-lock/
+.hackathon/
+.npm-lock/
+.audit

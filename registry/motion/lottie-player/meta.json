@@ -1,0 +1,33 @@
+{
+  "id": "lottie-player",
+  "name": "Lottie Player",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A dotLottie player for designer-made Lottie or .lottie files that plays only while on screen, pauses on a still frame under reduced motion, and takes a URL or the JSON itself.",
+  "tags": ["lottie", "dotlottie", "after effects", "illustration", "animation file", "empty state", "loader"],
+  "useWhen": [
+    "An empty, success, onboarding or loading state with a designed illustration (from LottieFiles, Jitter, Lordicon or your designer)",
+    "Replacing a heavy GIF or video loop with a small vector animation"
+  ],
+  "avoidWhen": [
+    "Simple motion you could do with Motion or CSS: a Lottie is a black box the theme cannot recolour",
+    "Interactive animation that reacts to state: use rive-player",
+    "Files whose licence you have not checked: LottieFiles free files are Lottie Simple License, IconScout and Lordicon free files need credit"
+  ],
+  "states": ["playing (in view)", "paused (off-screen)", "still (reduced motion)", "decorative or labelled"],
+  "a11y": [
+    "role=img with aria-label, or aria-hidden when label is empty and nearby text says the same",
+    "Reduced motion: paused on its first frame; off-screen it pauses too"
+  ],
+  "notes": [
+    "Lottie colours are baked into the file: pick or edit files to match the theme (Jitter and LottieFiles Creator can recolour)",
+    "Prefer .lottie (zipped) files: they are a fraction of the JSON's size",
+    "One animated illustration per screen; several Lotties compete and drain battery"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "studio", "neutral"],
+  "dependencies": ["@lottiefiles/dotlottie-react", "motion"],
+  "requires": [],
+  "source": { "kind": "adapted", "name": "dotLottie web (React)", "url": "https://github.com/LottieFiles/dotlottie-web", "license": "MIT", "author": "LottieFiles" },
+  "status": "stable"
+}

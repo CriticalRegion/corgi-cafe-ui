@@ -1,0 +1,33 @@
+{
+  "id": "shader-gradient",
+  "name": "Shader Gradient",
+  "category": "backgrounds",
+  "kind": "animation",
+  "summary": "A slow GPU mesh gradient with film grain (Paper Shaders) behind one hero, coloured from theme tokens at runtime so it follows theme and dark-mode switches, and still under reduced motion.",
+  "tags": ["shader", "gradient", "mesh gradient", "webgl", "hero", "background", "grain", "paper"],
+  "useWhen": [
+    "One landing hero or launch section that needs a brand moment behind the headline (tone expressive, once)",
+    "A quiet tinted band between sections, with muted tokens and a low speed"
+  ],
+  "avoidWhen": [
+    "App screens and anything behind data or forms",
+    "Behind long body text: put text on a solid panel (as the demo does) or use noise-texture",
+    "When gradient-orbs (CSS) is enough: it costs no GPU"
+  ],
+  "states": ["animated", "still (reduced motion, speed 0)", "recolours on theme or mode change"],
+  "a11y": [
+    "aria-hidden canvas; text sits on a solid or translucent panel for contrast",
+    "Reduced motion: speed 0, a still frame"
+  ],
+  "notes": [
+    "Keep speed at or under 0.3: motion should be felt, not watched",
+    "Default tokens are primary, chart-2, chart-3 and background; pass muted and accent for a quiet band",
+    "Text straight on the gradient will fail contrast somewhere; use a panel or scrim"
+  ],
+  "tone": "expressive",
+  "themes": ["studio", "atelier", "signal"],
+  "dependencies": ["@paper-design/shaders-react", "motion"],
+  "requires": ["button"],
+  "source": { "kind": "adapted", "name": "Paper Shaders", "url": "https://github.com/paper-design/shaders", "license": "Apache-2.0", "author": "Paper Design" },
+  "status": "stable"
+}

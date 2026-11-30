@@ -1,0 +1,43 @@
+{
+  "id": "artifact-card",
+  "name": "Artifact Card",
+  "category": "ai",
+  "kind": "component",
+  "summary": "An in-thread card for something the model made (document, code, chart, slides): a faded preview, kind icon, versioned title, meta line, open and download actions, plus generating and failed states and a small file chip.",
+  "tags": ["artifact", "file", "preview", "document", "canvas", "attachment", "generated file", "chat", "card"],
+  "useWhen": [
+    "The assistant produced a file or document the user will open in a side panel or download",
+    "Showing generation progress for a long artifact without streaming it into the thread",
+    "Attachment chips inside a user message (FileChip)"
+  ],
+  "avoidWhen": [
+    "Short code the user will copy: use chat-code-block inline",
+    "The artifact is the main workspace (editor, canvas): show it in a panel, not a card",
+    "Uploading files with progress: use an upload list"
+  ],
+  "states": ["ready", "ready without preview (compact row)", "generating (skeleton, aria-busy)", "error with retry", "hover"],
+  "a11y": [
+    "Article labelled by its title; the title is the open button and its hit area stretches over the whole card",
+    "Download and Retry stay separately focusable above the stretched link",
+    "Preview well is aria-hidden (decorative); the meta line carries the facts",
+    "Skeleton pulse and spinner stop under reduced motion"
+  ],
+  "notes": [
+    "The preview is a cropped, scaled glimpse with a fade at the bottom, never a full render",
+    "Kind is shown by icon in an accent tile; colour only changes for errors",
+    "Put a version tag on documents the model revises so 'v3' anchors the conversation"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "neutral"],
+  "dependencies": ["lucide-react"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/artifact.tsx"]
+  },
+  "status": "stable"
+}

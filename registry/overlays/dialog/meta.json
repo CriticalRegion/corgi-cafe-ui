@@ -1,0 +1,47 @@
+{
+  "id": "dialog",
+  "name": "Dialog",
+  "category": "overlays",
+  "kind": "component",
+  "summary": "The modal dialog: Radix focus trap and Escape, a soft emphasized entrance, a scrolling body slot and a tokenised scrim.",
+  "tags": ["dialog", "modal", "overlay", "form", "radix", "shadcn"],
+  "useWhen": [
+    "A short, focused task that needs the user's full attention: edit a record, invite someone, review notes",
+    "A form that should not lose the page behind it",
+    "Content that must be read before continuing"
+  ],
+  "avoidWhen": [
+    "A destructive or irreversible confirmation: use alert-dialog so Escape and outside click do not look like consent",
+    "Long multi-step flows or anything with its own URL: use a page, or a sheet for side tasks",
+    "Contextual hints or small menus: use popover or tooltip",
+    "Touch-first bottom actions: use drawer"
+  ],
+  "states": ["closed", "open", "entering", "exiting", "scrolling body", "close button focus-visible"],
+  "a11y": [
+    "role=dialog with aria-modal; the title labels it and the description describes it",
+    "Focus moves into the dialog on open, is trapped while it is open and returns to the trigger on close",
+    "Escape and a click on the scrim close it; the corner close button has an sr-only label",
+    "Page scroll is locked and the background is inert while open",
+    "Reduced motion drops the travel and scale and keeps a short fade"
+  ],
+  "notes": [
+    "Dialogs are heavy: if the task fits in a popover, use the popover",
+    "One primary action, right-aligned, with a specific verb (Save contact, not OK)",
+    "Always render DialogTitle (use sr-only if it is visually redundant) or Radix warns",
+    "The scrim is foreground in light and background in dark so it always dims the page",
+    "dialog.css holds the keyframes; copy it with index.tsx and keep the import"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic", "studio"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/dialog.tsx"]
+  },
+  "status": "stable"
+}

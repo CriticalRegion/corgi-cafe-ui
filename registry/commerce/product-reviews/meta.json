@@ -1,0 +1,39 @@
+{
+  "id": "product-reviews",
+  "name": "Ratings and reviews",
+  "category": "commerce",
+  "kind": "block",
+  "summary": "Product reviews section with an average and star distribution that filters the list, fractional accessible stars, verified-buyer and fit details, shop replies, helpful votes and an empty state.",
+  "tags": ["reviews", "ratings", "stars", "rating summary", "ugc", "pdp", "ecommerce"],
+  "useWhen": [
+    "Below the fold on a product detail page",
+    "A star rating beside a product title (Stars alone)",
+    "Marketplaces and course or venue pages with buyer reviews"
+  ],
+  "avoidWhen": [
+    "Curated marketing quotes with job titles: use testimonials",
+    "Thousands of reviews needing search and sort: add server-side filtering and pagination around this"
+  ],
+  "states": ["with reviews", "filtered by star", "no reviews (empty)", "verified / unverified", "with photos", "with shop reply", "helpful voted", "zero-count rows disabled"],
+  "a11y": [
+    "Stars is role=img with 'x.x out of 5 stars'; the visual stars are aria-hidden",
+    "Distribution rows are toggle buttons (aria-pressed) with counts and percentages in their label",
+    "The 'Showing N of M' line is aria-live, so filtering is announced",
+    "Each review is an <article> with a heading and a <time>"
+  ],
+  "notes": [
+    "Stars are foreground ink, not yellow; it keeps the section calm and on-theme",
+    "Show low ratings and shop replies: a wall of five stars reads as fake",
+    "Fit/size feedback and the bought variant are the details shoppers actually use",
+    "The average uses the display face once; everything else is body text"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "neutral", "studio"],
+  "dependencies": ["lucide-react"],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

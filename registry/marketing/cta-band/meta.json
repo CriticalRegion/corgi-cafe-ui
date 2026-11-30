@@ -1,0 +1,43 @@
+{
+  "id": "cta-band",
+  "name": "CTA band",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "Closing call-to-action band with a two-tone headline, one or two actions and a short reassurance list, in a muted or inverted tone.",
+  "tags": ["cta", "call to action", "banner", "conversion", "landing", "closing section"],
+  "useWhen": [
+    "The last section before the footer on a landing page",
+    "Between long content sections to give readers an exit",
+    "Restating the hero claim with a time-bound reason to act"
+  ],
+  "avoidWhen": [
+    "Collecting an email inline: use waitlist-form",
+    "System or product announcements inside the app: use a banner or alert",
+    "More than one band per page: it stops reading as the conclusion"
+  ],
+  "states": ["muted", "inverted (primary background)", "with or without description and reassurance", "stacked under md"],
+  "a11y": [
+    "One h2; the muted lead is part of the same heading so it reads as one sentence",
+    "Reassurance icons are aria-hidden",
+    "Inverted tone relies on primary/primary-foreground, which every theme pairs at AA contrast"
+  ],
+  "notes": [
+    "The two-tone headline is the move: muted context, then the claim in full contrast",
+    "Reassurance items remove risk (no card, cancel any time); keep them to three",
+    "Inverted is louder: use it once, for the final CTA, and give the button variant=secondary",
+    "No gradient, glow or illustration needed; the band shape and spacing are enough"
+  ],
+  "tone": "expressive",
+  "themes": ["atelier", "neutral", "signal"],
+  "dependencies": ["lucide-react"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Tailark",
+    "url": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "author": "Irung",
+    "files": ["registry/bases/base/mist/blocks/call-to-action/three.tsx"]
+  },
+  "status": "stable"
+}

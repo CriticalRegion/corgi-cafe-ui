@@ -1,0 +1,42 @@
+{
+  "id": "tilt-card",
+  "name": "Tilt Spotlight Card",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A card that tilts a few degrees toward the pointer with a soft primary-tinted light and a border highlight that follow it; flat on touch and under reduced motion.",
+  "tags": ["tilt", "3d", "spotlight", "hover", "card", "parallax", "glow border", "feature card"],
+  "useWhen": [
+    "Three to six feature or pricing cards on a landing page, where hover depth invites exploration (attention)",
+    "A single showcase card (product, template, plan) in a hero"
+  ],
+  "avoidWhen": [
+    "Clickable cards in app UI (lists, dashboards): use a plain hover border; tilting targets feel unstable",
+    "Cards with dense text or forms: rotation blurs small type",
+    "Grids of more than ~8 cards: the page starts to shimmer"
+  ],
+  "states": ["rest", "hover (tilt + light)", "leave (springs back)", "touch (flat)", "reduced motion (flat, no tilt)"],
+  "a11y": [
+    "Purely decorative layers are aria-hidden and pointer-events-none",
+    "Only mouse pointers drive it; keyboard focus and touch see a normal card",
+    "Reduced motion: no rotation (light still follows the mouse, without movement)"
+  ],
+  "notes": [
+    "maxTilt 6 is the ceiling for product brands; 10+ belongs to game or NFT sites",
+    "The light is 12% primary and the border 55% primary in color-mix: no white blobs, no purple glow",
+    "Do not add scale on hover as well; tilt plus light is already two effects",
+    "Expressive: landing and marketing pages only"
+  ],
+  "tone": "expressive",
+  "themes": ["studio", "atelier", "signal"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "motion-primitives",
+    "url": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "author": "ibelick",
+    "files": ["components/core/tilt.tsx", "components/core/spotlight.tsx"]
+  },
+  "status": "stable"
+}

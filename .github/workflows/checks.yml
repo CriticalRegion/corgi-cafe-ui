@@ -1,0 +1,43 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Registry rules (schema, licences, imports, token and slop lint)
+        run: npm run check
+      - name: Generated indexes are up to date
+        run: |
+          npm run catalog
+          git diff --exit-code -- CATALOG.md catalog.json THIRD_PARTY_NOTICES.md || { echo "::error::Run npm run catalog and commit the result"; exit 1; }
+      - name: Themes meet WCAG AA
+        run: npm run contrast
+      - name: Animation sources Markdown matches its JSON
+        run: node scripts/animation-sources.ts --check
+      - name: Font sources Markdown matches its JSON
+        run: node scripts/font-sources.ts --check
+      - name: Interaction sources Markdown matches its JSON
+        run: node scripts/interaction-sources.ts --check
+      - name: Mobile sources Markdown matches its JSON
+        run: node scripts/mobile-sources.ts --check
+      - name: 3D sources Markdown matches its JSON
+        run: node scripts/3d-sources.ts --check
+      - name: Every entry type-checks after `npm run use` into a fresh project
+        run: |
+          ids=$(node -p "require('./catalog.json').elements.map((e) => e.id).join(' ')")
+          npm run use -- "$RUNNER_TEMP/fresh" --init --theme neutral $ids
+          cd "$RUNNER_TEMP/fresh" && npx tsc --noEmit -p tsconfig.json

@@ -1,0 +1,34 @@
+{
+  "id": "handwriting-text",
+  "name": "Handwriting Text",
+  "category": "text",
+  "kind": "animation",
+  "summary": "A short phrase that is outlined stroke by stroke in the display font and then filled, as if written, with the real text kept for screen readers.",
+  "tags": ["handwriting", "signature", "write", "stroke", "svg text", "hero", "note"],
+  "useWhen": [
+    "A signature under a personal note, a thank-you or a founder letter",
+    "One hero word on a consumer or hospitality landing page (a single brand moment)",
+    "Receipts or certificates where a written name adds warmth"
+  ],
+  "avoidWhen": [
+    "Anything longer than three or four words: the outline phase gets slow and messy",
+    "App UI and data: use text-effect or plain text",
+    "More than one per page"
+  ],
+  "states": ["hidden until in view", "writing", "written", "replay", "reduced motion (filled text fades in)"],
+  "a11y": [
+    "The SVG is aria-hidden and the text is in an sr-only span, so it is read once and in full",
+    "Reduced motion: no outline phase, the filled text fades in"
+  ],
+  "notes": [
+    "It uses font-display; a serif or script display face makes it read as handwriting, a grotesk reads as a stroke effect",
+    "Width is estimated from the character count; set size so it fits the column at 390px",
+    "Colour is currentColor: text-primary for a brand word, text-foreground for a signature"
+  ],
+  "tone": "expressive",
+  "themes": ["atelier", "studio", "neutral"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": { "kind": "inspired", "name": "Tegaki", "url": "https://github.com/gkurt/tegaki" },
+  "status": "stable"
+}

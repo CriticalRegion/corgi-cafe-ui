@@ -1,0 +1,42 @@
+{
+  "id": "context-meter",
+  "name": "Context Meter",
+  "category": "ai",
+  "kind": "component",
+  "summary": "A tiny ring-and-percent button for the composer footer that opens a panel showing what fills the context window (system, tools, files, conversation), where it compacts, token usage and spend.",
+  "tags": ["context window", "tokens", "usage", "meter", "cost", "compact", "llm", "agent"],
+  "useWhen": [
+    "Long agent or coding sessions where context runs out and compaction matters",
+    "Power users who want to see token use and spend per conversation",
+    "Explaining why the assistant 'forgot' something (it compacted)"
+  ],
+  "avoidWhen": [
+    "Consumer chat where tokens mean nothing to people: hide it or show only a warning when nearly full",
+    "Account-level quota and billing: use a usage dashboard",
+    "Progress of a task: use agent-plan or a progress bar"
+  ],
+  "states": ["ok", "warning (from 70%)", "critical (at the compact line)", "open", "with and without cost/usage", "compact action"],
+  "a11y": [
+    "Trigger has an aria-label with percent and limit; Radix Popover opens on click, Enter or Space and closes on Escape",
+    "Bar is role=meter with a readable aria-valuetext",
+    "Segments are labelled in a legend list, not by colour alone; ring and width transitions stop under reduced motion"
+  ],
+  "notes": [
+    "Neutral until it matters: the ring is foreground/70 and only turns warning or destructive near the limit",
+    "Segment colours are chart-1..5 so the breakdown matches your charts in every theme",
+    "The thin compact-at marker on the bar explains the behaviour better than any copy"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "signal", "neutral"],
+  "dependencies": ["radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/context.tsx"]
+  },
+  "status": "stable"
+}

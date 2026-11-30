@@ -1,0 +1,70 @@
+{
+  "id": "area-chart",
+  "name": "Area and Line Chart",
+  "category": "charts",
+  "kind": "component",
+  "summary": "A time-series area or line chart with stacking, titled axes with units, a themed tooltip, an auto-written text summary and a View data table.",
+  "tags": [
+    "area chart",
+    "line chart",
+    "time series",
+    "trend",
+    "recharts",
+    "stacked",
+    "revenue",
+    "tremor"
+  ],
+  "useWhen": [
+    "A metric over time: revenue, latency, signups, usage",
+    "Two or three related series that share a unit (stack them to show the total)",
+    "A dashboard card that must read in both light and dark themes"
+  ],
+  "avoidWhen": [
+    "Comparing categories: use bar-chart",
+    "A tiny trend in a table row or stat card: use sparkline",
+    "Series with different units on one axis: split into two charts"
+  ],
+  "states": [
+    "default",
+    "hover and keyboard tooltip",
+    "loading",
+    "empty",
+    "single or multiple series"
+  ],
+  "a11y": [
+    "figure with an auto-generated sr-only summary (start, end and peak per series)",
+    "View data table beneath the chart with row and column headers",
+    "Arrow-key navigation through points via the Recharts accessibility layer",
+    "Series are told apart by legend and tooltip labels, not by colour alone"
+  ],
+  "notes": [
+    "Fill is a single-hue fade from 28% to 2% opacity: no gradient between colours",
+    "Always pass xLabel and yLabel with units; the demo pairs a compact tick formatter ($40k) with a precise tooltip ($40,213)",
+    "Set yDomain when a truncated baseline would exaggerate a change",
+    "Stack only series that sum to a meaningful total"
+  ],
+  "tone": "quiet",
+  "themes": [
+    "neutral",
+    "ledger",
+    "signal"
+  ],
+  "dependencies": [
+    "motion",
+    "recharts"
+  ],
+  "requires": [
+    "chart-container"
+  ],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui charts + Tremor Raw AreaChart API",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": [
+      "apps/v4/registry/new-york-v4/charts/chart-area-gradient.tsx"
+    ]
+  },
+  "status": "stable"
+}

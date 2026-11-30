@@ -1,0 +1,5 @@
+/* Marquee keyframes for LogoStrip. The track holds two copies, so -50% is one full loop. */
+@keyframes logo-strip-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

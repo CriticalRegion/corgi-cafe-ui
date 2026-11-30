@@ -1,0 +1,34 @@
+{
+  "id": "line-draw",
+  "name": "Line Draw",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "An SVG logo, signature or line illustration whose strokes draw themselves once in order with pathLength, in the primary token, when it scrolls into view.",
+  "tags": ["svg", "draw", "stroke", "pathLength", "illustration", "logo", "signature", "empty state"],
+  "useWhen": [
+    "An empty state or onboarding step with a simple line illustration that should arrive, not just appear (attention, once)",
+    "A logo reveal or signature on a landing page or receipt",
+    "Diagrams where the order of strokes explains the thing (a route, a flow)"
+  ],
+  "avoidWhen": [
+    "Filled or detailed artwork: drawing only works for strokes; use in-view-reveal for images",
+    "Anything that redraws every visit to an app screen: draw once, then show it still",
+    "Success ticks: use success-check, which is tuned for that moment"
+  ],
+  "states": ["idle (hidden until in view)", "drawing", "drawn", "replay", "reduced motion (fade in)"],
+  "a11y": [
+    "role=img with aria-label; pass label=\"\" to hide decorative drawings",
+    "Reduced motion: the finished drawing fades in, no stroke animation"
+  ],
+  "notes": [
+    "Keep it to 3-8 strokes and under ~1.5s in total; longer reads as waiting",
+    "Round caps and joins make it look drawn; keep strokeWidth consistent across paths",
+    "It takes currentColor: text-primary by default, text-foreground for signatures"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "civic", "neutral"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": { "kind": "original", "name": "Hack Design" },
+  "status": "stable"
+}

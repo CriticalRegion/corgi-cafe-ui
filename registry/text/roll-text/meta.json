@@ -1,0 +1,43 @@
+{
+  "id": "roll-text",
+  "name": "Roll Text",
+  "category": "text",
+  "kind": "animation",
+  "summary": "A label that rolls up to a second copy of itself, character by character, when its link or button is hovered or keyboard-focused, and rolls back on leave.",
+  "tags": ["rolling text", "hover", "nav link", "text roll", "flip", "cta", "stagger", "micro-interaction"],
+  "useWhen": [
+    "Top navigation or footer links on a marketing site",
+    "A pill CTA that needs one small, tactile hover detail",
+    "Large display links (an email address in a studio footer)"
+  ],
+  "avoidWhen": [
+    "Dense app chrome, tables or menus: hover motion there is noise",
+    "Touch-only surfaces, where it never plays",
+    "Labels longer than about four words (the stagger drags)"
+  ],
+  "states": ["rest", "hover / focus-visible (rolled)", "leave (rolls back)", "reduced motion (no roll)"],
+  "a11y": [
+    "Decorative: screen readers read the label once from an sr-only span; both visual copies are aria-hidden",
+    "Rolls on keyboard focus-visible as well as hover, so keyboard users see the same feedback",
+    "The interactive element (a, button) is yours; the roll has no tab stop of its own",
+    "motion-reduce disables the roll"
+  ],
+  "notes": [
+    "Put group/roll on the link, not a wrapper div, so focus and hover share one trigger",
+    "Per-character with 12-20ms stagger feels crisp; 40ms+ reads as a wave",
+    "rollClassName=text-primary on a CTA is the only colour change it needs"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "atelier", "neutral"],
+  "dependencies": [],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Animata",
+    "url": "https://github.com/codse/animata",
+    "license": "MIT",
+    "author": "Animata",
+    "files": ["animata/text/roll-text.tsx", "animata/text/roll-text.css"]
+  },
+  "status": "stable"
+}

@@ -1,0 +1,3087 @@
+{
+  "$comment": "Source of truth for docs/MOBILE_SOURCES.md. Edit by hand, then run npm run mobile-sources. Repo numbers come from --refresh.",
+  "checked": "2026-11-30",
+  "legend": {
+    "yes": "Permissive licence: may be copied with attribution.",
+    "verify": "No licence file or custom terms: read it first; installing the package is usually fine.",
+    "no": "GPL family: don't copy into a closed project.",
+    "assets": "Design kits, fonts or icons under the vendor's terms (SF Symbols are for Apple platforms only).",
+    "link": "Guidelines, inspiration or a site: learn from it."
+  },
+  "groups": {
+    "navigation": "Navigation",
+    "surfaces": "Sheets, dialogs and surfaces",
+    "lists": "Lists and content",
+    "input": "Input and forms",
+    "feedback": "Feedback and status",
+    "system": "System integration",
+    "flows": "Flows"
+  },
+  "sections": [
+    {
+      "id": "guidelines",
+      "title": "Platform guidelines",
+      "intro": "Read the platform's rules before inventing your own: people expect iOS apps to feel like iOS and Android apps like Android."
+    },
+    {
+      "id": "kits",
+      "title": "Official design kits, fonts and icons",
+      "intro": "Figma kits and symbol sets from Apple and Google."
+    },
+    {
+      "id": "inspiration",
+      "title": "Inspiration: real app screens and flows",
+      "intro": "Look at how shipped apps solve the same screen before designing it."
+    },
+    {
+      "id": "rn-kits",
+      "title": "React Native component kits",
+      "intro": "Pick one kit. React Native Reusables is closest to how this registry works (copy-paste on Tailwind tokens)."
+    },
+    {
+      "id": "rn-styling",
+      "title": "React Native styling and theming",
+      "intro": "How tokens reach native components; NativeWind lets a React Native app share Tailwind tokens with the web."
+    },
+    {
+      "id": "rn-foundations",
+      "title": "React Native foundations",
+      "intro": "The libraries nearly every serious React Native app uses: animation, gestures, navigation, lists, sheets, safe areas, keyboard."
+    },
+    {
+      "id": "expo",
+      "title": "Expo, starters and agent tooling",
+      "intro": "Start with Expo. The agent tools let a coding agent drive a simulator and see the screen."
+    },
+    {
+      "id": "flutter",
+      "title": "Flutter",
+      "intro": "Flutter ships Material 3 and Cupertino widgets; these add design systems and effects."
+    },
+    {
+      "id": "swiftui",
+      "title": "SwiftUI",
+      "intro": "Native iOS UI: effects, popups, shaders and missing views."
+    },
+    {
+      "id": "uikit",
+      "title": "UIKit",
+      "intro": "Older but battle-tested iOS libraries; still useful references for transitions and gestures."
+    },
+    {
+      "id": "compose",
+      "title": "Android and Jetpack Compose",
+      "intro": "Material 3 for Android, official samples and Compose effects."
+    },
+    {
+      "id": "mobile-web",
+      "title": "Mobile web and PWA",
+      "intro": "When the phone app is a website: native-feeling components, wrappers and offline support."
+    },
+    {
+      "id": "mockups",
+      "title": "Device frames and store screenshots",
+      "intro": "Show the app on a phone on your landing page and in store listings."
+    },
+    {
+      "id": "skills",
+      "title": "Agent skills for mobile design",
+      "intro": "Skills that bring app-design knowledge into a coding agent. Read before installing."
+    },
+    {
+      "id": "lists",
+      "title": "Lists and open-source apps",
+      "intro": "Bigger lists, and real apps whose code you can read."
+    }
+  ],
+  "patterns": [
+    {
+      "id": "tab-bar",
+      "group": "navigation",
+      "name": "Tab bar / bottom navigation",
+      "what": "3 to 5 top-level destinations at the bottom, in thumb reach.",
+      "ios": "Tab bar with SF Symbols and labels; tapping the active tab scrolls to top. iOS 26 floats it as Liquid Glass.",
+      "android": "Navigation bar (Material 3) with icons and labels; navigation rail on tablets.",
+      "web": "Fixed bottom nav with safe-area padding (env(safe-area-inset-bottom)).",
+      "avoid": "More than 5 items; hiding labels",
+      "registry": "tabs",
+      "sources": [
+        {
+          "name": "react-navigation/react-navigation",
+          "url": "https://github.com/react-navigation/react-navigation",
+          "repo": "react-navigation/react-navigation"
+        },
+        {
+          "name": "konstaui/konsta",
+          "url": "https://github.com/konstaui/konsta",
+          "repo": "konstaui/konsta"
+        },
+        {
+          "name": "ionic-team/ionic-framework",
+          "url": "https://github.com/ionic-team/ionic-framework",
+          "repo": "ionic-team/ionic-framework"
+        }
+      ]
+    },
+    {
+      "id": "stack-navigation",
+      "group": "navigation",
+      "name": "Navigation stack and back gesture",
+      "what": "Drill into detail screens; go back with a swipe from the left edge.",
+      "ios": "Push with large titles that collapse; edge swipe back is expected everywhere.",
+      "android": "Predictive back gesture shows a preview of the previous screen.",
+      "web": "View transitions between list and detail; keep browser back working.",
+      "avoid": "Breaking the back gesture with custom transitions",
+      "registry": "route-transition",
+      "sources": [
+        {
+          "name": "software-mansion/react-native-screens",
+          "url": "https://github.com/software-mansion/react-native-screens",
+          "repo": "software-mansion/react-native-screens"
+        },
+        {
+          "name": "react-navigation/react-navigation",
+          "url": "https://github.com/react-navigation/react-navigation",
+          "repo": "react-navigation/react-navigation"
+        }
+      ]
+    },
+    {
+      "id": "large-title",
+      "group": "navigation",
+      "name": "Large title that collapses",
+      "what": "A big screen title that shrinks into the bar as you scroll.",
+      "ios": "Standard navigation bar behaviour on root screens.",
+      "android": "Large top app bar (Material 3) collapses to small.",
+      "web": "Sticky header that shrinks on scroll.",
+      "avoid": "Deep detail screens: use a small title",
+      "sources": [
+        {
+          "name": "software-mansion/react-native-screens",
+          "url": "https://github.com/software-mansion/react-native-screens",
+          "repo": "software-mansion/react-native-screens"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "group": "navigation",
+      "name": "Search",
+      "what": "Find content from the top of a list or a dedicated tab.",
+      "ios": "Search bar in the navigation bar, or a Search tab (iOS 26).",
+      "android": "Search bar or search view that expands to full screen.",
+      "web": "Sticky search input; full-screen overlay on focus.",
+      "avoid": "Hiding search behind a menu when it's the main task",
+      "registry": "command-palette",
+      "sources": [
+        {
+          "name": "Mobbin",
+          "url": "https://mobbin.com/"
+        }
+      ]
+    },
+    {
+      "id": "segmented",
+      "group": "navigation",
+      "name": "Segmented control",
+      "what": "Switch between 2 to 5 views of the same content.",
+      "ios": "UISegmentedControl / Picker(.segmented).",
+      "android": "Segmented buttons (Material 3).",
+      "web": "Segmented control with a sliding indicator.",
+      "avoid": "Navigation between unrelated sections (use tabs)",
+      "registry": "segmented-control",
+      "sources": [
+        {
+          "name": "callstack/react-native-paper",
+          "url": "https://github.com/callstack/react-native-paper",
+          "repo": "callstack/react-native-paper"
+        }
+      ]
+    },
+    {
+      "id": "bottom-sheet",
+      "group": "surfaces",
+      "name": "Bottom sheet with detents",
+      "what": "A sheet that slides up over content and rests at medium or large height; drag to resize or dismiss.",
+      "ios": "Sheet with .medium and .large detents and a grabber; Maps-style persistent sheets.",
+      "android": "Standard or modal bottom sheet with drag handle.",
+      "web": "Vaul drawer; respect the keyboard and safe area.",
+      "avoid": "Stacking sheets on sheets; critical confirmations",
+      "registry": "drawer",
+      "sources": [
+        {
+          "name": "gorhom/react-native-bottom-sheet",
+          "url": "https://github.com/gorhom/react-native-bottom-sheet",
+          "repo": "gorhom/react-native-bottom-sheet"
+        },
+        {
+          "name": "emilkowalski/vaul",
+          "url": "https://github.com/emilkowalski/vaul",
+          "repo": "emilkowalski/vaul"
+        },
+        {
+          "name": "scenee/FloatingPanel",
+          "url": "https://github.com/scenee/FloatingPanel",
+          "repo": "scenee/FloatingPanel"
+        },
+        {
+          "name": "slackhq/PanModal",
+          "url": "https://github.com/slackhq/PanModal",
+          "repo": "slackhq/PanModal"
+        },
+        {
+          "name": "jamesblasco/modal_bottom_sheet",
+          "url": "https://github.com/jamesblasco/modal_bottom_sheet",
+          "repo": "jamesblasco/modal_bottom_sheet"
+        }
+      ]
+    },
+    {
+      "id": "action-sheet",
+      "group": "surfaces",
+      "name": "Action sheet",
+      "what": "A list of actions sliding up from the bottom, with Cancel.",
+      "ios": "Action sheet / confirmationDialog; destructive actions in red.",
+      "android": "Modal bottom sheet with a list.",
+      "web": "Drawer with a short action list.",
+      "avoid": "More than ~6 actions",
+      "registry": "drawer",
+      "sources": [
+        {
+          "name": "gorhom/react-native-bottom-sheet",
+          "url": "https://github.com/gorhom/react-native-bottom-sheet",
+          "repo": "gorhom/react-native-bottom-sheet"
+        }
+      ]
+    },
+    {
+      "id": "context-menu",
+      "group": "surfaces",
+      "name": "Long-press context menu",
+      "what": "Press and hold an item to preview it and see actions.",
+      "ios": "Context menu with a live preview (haptic on open).",
+      "android": "Long-press shows a menu or selection mode.",
+      "web": "Long-press with a fallback ⋯ button; never long-press only.",
+      "avoid": "Hiding the only way to an action behind a long press",
+      "registry": "dropdown-menu",
+      "sources": [
+        {
+          "name": "software-mansion/react-native-gesture-handler",
+          "url": "https://github.com/software-mansion/react-native-gesture-handler",
+          "repo": "software-mansion/react-native-gesture-handler"
+        }
+      ]
+    },
+    {
+      "id": "toast",
+      "group": "surfaces",
+      "name": "Toast and snackbar",
+      "what": "A short message that confirms an action, optionally with Undo.",
+      "ios": "Rare in system apps; use a HUD or banner sparingly.",
+      "android": "Snackbar at the bottom with one action.",
+      "web": "Toast above the bottom nav and safe area.",
+      "avoid": "Errors that need action",
+      "registry": "toast-sonner",
+      "sources": [
+        {
+          "name": "calintamas/react-native-toast-message",
+          "url": "https://github.com/calintamas/react-native-toast-message",
+          "repo": "calintamas/react-native-toast-message"
+        },
+        {
+          "name": "SwiftKickMobile/SwiftMessages",
+          "url": "https://github.com/SwiftKickMobile/SwiftMessages",
+          "repo": "SwiftKickMobile/SwiftMessages"
+        },
+        {
+          "name": "exyte/PopupView",
+          "url": "https://github.com/exyte/PopupView",
+          "repo": "exyte/PopupView"
+        }
+      ]
+    },
+    {
+      "id": "fab",
+      "group": "surfaces",
+      "name": "Floating action button",
+      "what": "One round button for the screen's main action.",
+      "ios": "Not an iOS convention: use a bar button or a prominent button.",
+      "android": "FAB or extended FAB at bottom right.",
+      "web": "Only for Android-styled web apps.",
+      "avoid": "iOS apps; more than one FAB",
+      "sources": [
+        {
+          "name": "callstack/react-native-paper",
+          "url": "https://github.com/callstack/react-native-paper",
+          "repo": "callstack/react-native-paper"
+        }
+      ]
+    },
+    {
+      "id": "swipe-actions",
+      "group": "lists",
+      "name": "Swipe actions on rows",
+      "what": "Swipe a row to reveal actions; full swipe performs the first one.",
+      "ios": "Leading and trailing swipe actions (Mail).",
+      "android": "Swipe to dismiss or archive with Undo.",
+      "web": "Swipe rows with visible buttons as a fallback.",
+      "avoid": "Destructive full-swipe without Undo",
+      "sources": [
+        {
+          "name": "SwipeCellKit/SwipeCellKit",
+          "url": "https://github.com/SwipeCellKit/SwipeCellKit",
+          "repo": "SwipeCellKit/SwipeCellKit"
+        },
+        {
+          "name": "software-mansion/react-native-gesture-handler",
+          "url": "https://github.com/software-mansion/react-native-gesture-handler",
+          "repo": "software-mansion/react-native-gesture-handler"
+        }
+      ]
+    },
+    {
+      "id": "pull-to-refresh",
+      "group": "lists",
+      "name": "Pull to refresh",
+      "what": "Pull a list down to reload it.",
+      "ios": "Refresh control spinner at the top.",
+      "android": "Swipe-refresh circular indicator.",
+      "web": "overscroll-behavior plus a custom pull indicator, or a Refresh button.",
+      "avoid": "Lists that update live anyway",
+      "sources": [
+        {
+          "name": "scwang90/SmartRefreshLayout",
+          "url": "https://github.com/scwang90/SmartRefreshLayout",
+          "repo": "scwang90/SmartRefreshLayout"
+        }
+      ]
+    },
+    {
+      "id": "feed",
+      "group": "lists",
+      "name": "Infinite feed",
+      "what": "A long list that loads more as you scroll.",
+      "ios": "Prefetch ahead; keep scroll position on return.",
+      "android": "Paging with placeholders.",
+      "web": "Virtualised list with skeletons.",
+      "avoid": "Content people need to reach the end of (use pagination)",
+      "sources": [
+        {
+          "name": "Shopify/flash-list",
+          "url": "https://github.com/Shopify/flash-list",
+          "repo": "Shopify/flash-list"
+        },
+        {
+          "name": "LegendApp/legend-list",
+          "url": "https://github.com/LegendApp/legend-list",
+          "repo": "LegendApp/legend-list"
+        }
+      ]
+    },
+    {
+      "id": "skeleton",
+      "group": "lists",
+      "name": "Skeleton loading",
+      "what": "Grey shapes in the layout of the content while it loads.",
+      "ios": "Redacted placeholders (.redacted).",
+      "android": "Shimmer placeholders.",
+      "web": "Skeletons that match the real layout.",
+      "avoid": "Loads under ~300ms",
+      "registry": "skeleton-layouts",
+      "sources": [
+        {
+          "name": "Juanpe/SkeletonView",
+          "url": "https://github.com/Juanpe/SkeletonView",
+          "repo": "Juanpe/SkeletonView"
+        },
+        {
+          "name": "facebookarchive/shimmer-android",
+          "url": "https://github.com/facebookarchive/shimmer-android",
+          "repo": "facebookarchive/shimmer-android"
+        },
+        {
+          "name": "markiv/SwiftUI-Shimmer",
+          "url": "https://github.com/markiv/SwiftUI-Shimmer",
+          "repo": "markiv/SwiftUI-Shimmer"
+        },
+        {
+          "name": "nandorojo/moti",
+          "url": "https://github.com/nandorojo/moti",
+          "repo": "nandorojo/moti"
+        }
+      ]
+    },
+    {
+      "id": "empty-state",
+      "group": "lists",
+      "name": "Empty state",
+      "what": "What a screen shows before there's anything in it, with one next step.",
+      "ios": "Centred message, symbol and a primary button (ContentUnavailableView).",
+      "android": "Illustration, message and action.",
+      "web": "Same, sized for 390px.",
+      "avoid": "Blank screens",
+      "registry": "empty-state",
+      "sources": []
+    },
+    {
+      "id": "carousel",
+      "group": "lists",
+      "name": "Cards carousel",
+      "what": "Horizontally swipeable cards with paging.",
+      "ios": "Paged horizontal scroll with peeking next card.",
+      "android": "Carousel (Material 3) with hero items.",
+      "web": "Swiper or CSS scroll-snap.",
+      "avoid": "Hiding important content in later slides",
+      "sources": [
+        {
+          "name": "nolimits4web/swiper",
+          "url": "https://github.com/nolimits4web/swiper",
+          "repo": "nolimits4web/swiper"
+        },
+        {
+          "name": "callstack/react-native-pager-view",
+          "url": "https://github.com/callstack/react-native-pager-view",
+          "repo": "callstack/react-native-pager-view"
+        }
+      ]
+    },
+    {
+      "id": "keyboard",
+      "group": "input",
+      "name": "Keyboard-aware forms",
+      "what": "Inputs stay visible above the keyboard; the right keyboard type for each field.",
+      "ios": "Keyboard avoidance, input accessory bar, interactive dismiss.",
+      "android": "adjustResize / IME insets.",
+      "web": "inputmode, autocomplete and visualViewport for fixed footers.",
+      "avoid": "Fixed buttons hidden behind the keyboard",
+      "registry": "text-field",
+      "sources": [
+        {
+          "name": "kirillzyusko/react-native-keyboard-controller",
+          "url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
+          "repo": "kirillzyusko/react-native-keyboard-controller"
+        }
+      ]
+    },
+    {
+      "id": "pickers",
+      "group": "input",
+      "name": "Native pickers (date, time, wheel)",
+      "what": "Choosing dates, times and options with platform controls.",
+      "ios": "Wheel and compact date pickers.",
+      "android": "Material date and time pickers.",
+      "web": "Native input types (date, time) on phones; custom pickers on desktop.",
+      "avoid": "Custom pickers that ignore the platform on phones",
+      "registry": "date-picker",
+      "sources": [
+        {
+          "name": "callstack/react-native-paper",
+          "url": "https://github.com/callstack/react-native-paper",
+          "repo": "callstack/react-native-paper"
+        }
+      ]
+    },
+    {
+      "id": "otp",
+      "group": "input",
+      "name": "One-time code input",
+      "what": "Enter a verification code with autofill from SMS.",
+      "ios": "textContentType oneTimeCode autofills from Messages.",
+      "android": "SMS Retriever / autofill.",
+      "web": "autocomplete=one-time-code.",
+      "avoid": "Splitting into boxes that break paste",
+      "registry": "otp-input",
+      "sources": []
+    },
+    {
+      "id": "haptics",
+      "group": "feedback",
+      "name": "Haptic feedback",
+      "what": "A tap you feel for success, errors, toggles and snapping.",
+      "ios": "UIImpactFeedbackGenerator / sensoryFeedback; subtle and meaningful.",
+      "android": "Vibration effects; respect system settings.",
+      "web": "navigator.vibrate on Android; an iOS Safari workaround exists.",
+      "avoid": "Buzzing on every tap",
+      "sources": [
+        {
+          "name": "mkuczera/react-native-haptic-feedback",
+          "url": "https://github.com/mkuczera/react-native-haptic-feedback",
+          "repo": "mkuczera/react-native-haptic-feedback"
+        },
+        {
+          "name": "tijnjh/ios-haptics",
+          "url": "https://github.com/tijnjh/ios-haptics",
+          "repo": "tijnjh/ios-haptics"
+        }
+      ]
+    },
+    {
+      "id": "safe-areas",
+      "group": "system",
+      "name": "Safe areas, notch and Dynamic Island",
+      "what": "Keep content clear of the notch, Dynamic Island, rounded corners and home indicator.",
+      "ios": "Safe area insets; full-bleed backgrounds, inset content.",
+      "android": "Edge-to-edge with window insets (required on Android 15+).",
+      "web": "viewport-fit=cover and env(safe-area-inset-*).",
+      "avoid": "Buttons under the home indicator",
+      "sources": [
+        {
+          "name": "appandflow/react-native-safe-area-context",
+          "url": "https://github.com/appandflow/react-native-safe-area-context",
+          "repo": "appandflow/react-native-safe-area-context"
+        }
+      ]
+    },
+    {
+      "id": "dark-mode",
+      "group": "system",
+      "name": "Dark mode and dynamic colour",
+      "what": "Follow the system appearance; Android can take colours from the wallpaper.",
+      "ios": "Semantic colours that adapt automatically.",
+      "android": "Material You dynamic colour.",
+      "web": "prefers-color-scheme with a manual override.",
+      "avoid": "Pure black text on pure white in dark mode",
+      "registry": "theme",
+      "sources": [
+        {
+          "name": "Material Design 3",
+          "url": "https://m3.material.io/"
+        }
+      ]
+    },
+    {
+      "id": "dynamic-type",
+      "group": "system",
+      "name": "Dynamic Type and font scaling",
+      "what": "Text grows with the user's system text size.",
+      "ios": "Text styles (.body, .headline) scale automatically.",
+      "android": "sp units scale with font size.",
+      "web": "rem units and no fixed heights on text.",
+      "avoid": "Fixed-height text containers",
+      "sources": [
+        {
+          "name": "Apple Human Interface Guidelines",
+          "url": "https://developer.apple.com/design/human-interface-guidelines"
+        }
+      ]
+    },
+    {
+      "id": "splash",
+      "group": "system",
+      "name": "App icon and splash screen",
+      "what": "A crisp icon and a quick, plain launch screen.",
+      "ios": "Launch screen that looks like the first screen, no logo splash ads.",
+      "android": "SplashScreen API: icon on a solid colour.",
+      "web": "PWA manifest icons and theme colour.",
+      "avoid": "Long animated splashes",
+      "sources": [
+        {
+          "name": "zoontek/react-native-bootsplash",
+          "url": "https://github.com/zoontek/react-native-bootsplash",
+          "repo": "zoontek/react-native-bootsplash"
+        }
+      ]
+    },
+    {
+      "id": "widgets",
+      "group": "system",
+      "name": "Widgets and live activities",
+      "what": "Glanceable info outside the app: home-screen widgets, Live Activities, the Dynamic Island.",
+      "ios": "WidgetKit and ActivityKit.",
+      "android": "Glance widgets.",
+      "web": "Not available on the web.",
+      "avoid": "Widgets that just open the app",
+      "sources": [
+        {
+          "name": "expo/expo",
+          "url": "https://github.com/expo/expo",
+          "repo": "expo/expo"
+        }
+      ]
+    },
+    {
+      "id": "onboarding",
+      "group": "flows",
+      "name": "Onboarding",
+      "what": "A short first-run that gets people to value quickly.",
+      "ios": "1 to 3 screens or straight into the app with contextual tips.",
+      "android": "Same; skip button always visible.",
+      "web": "Same.",
+      "avoid": "Long tutorials before any value",
+      "registry": "stepper",
+      "sources": [
+        {
+          "name": "Mobbin",
+          "url": "https://mobbin.com/"
+        },
+        {
+          "name": "callstack/react-native-pager-view",
+          "url": "https://github.com/callstack/react-native-pager-view",
+          "repo": "callstack/react-native-pager-view"
+        }
+      ]
+    },
+    {
+      "id": "permissions",
+      "group": "flows",
+      "name": "Permission priming",
+      "what": "Explain why you need the camera, location or notifications before the system prompt.",
+      "ios": "One shot at the system prompt: prime first.",
+      "android": "Runtime permissions with rationale.",
+      "web": "Ask in context, after a user action.",
+      "avoid": "Asking for everything on launch",
+      "sources": [
+        {
+          "name": "Page Flows",
+          "url": "https://pageflows.com/"
+        }
+      ]
+    },
+    {
+      "id": "paywall",
+      "group": "flows",
+      "name": "Paywall",
+      "what": "A clear plan choice with the trial, price and what's included.",
+      "ios": "StoreKit views; restore purchases visible.",
+      "android": "Play Billing; clear trial terms.",
+      "web": "Pricing table with a monthly/annual toggle.",
+      "avoid": "Hiding the close button or the price",
+      "registry": "pricing-table",
+      "sources": [
+        {
+          "name": "Mobbin",
+          "url": "https://mobbin.com/"
+        }
+      ]
+    },
+    {
+      "id": "auth",
+      "group": "flows",
+      "name": "Sign in with Apple and Google",
+      "what": "One-tap sign-in with passkeys or platform accounts.",
+      "ios": "Sign in with Apple required if you offer other social logins; passkeys.",
+      "android": "Credential Manager and passkeys.",
+      "web": "WebAuthn passkeys; social buttons.",
+      "avoid": "Password-only sign-up on mobile",
+      "sources": [
+        {
+          "name": "Apple Human Interface Guidelines",
+          "url": "https://developer.apple.com/design/human-interface-guidelines"
+        }
+      ]
+    },
+    {
+      "id": "chat",
+      "group": "flows",
+      "name": "Chat screen",
+      "what": "Messages, typing, attachments and an input that rides the keyboard.",
+      "ios": "Bubbles, swipe to reply, haptics on send.",
+      "android": "Same with Material styling.",
+      "web": "Sticky composer above the keyboard.",
+      "avoid": "Fixed composer hidden by the keyboard",
+      "registry": "message-thread",
+      "sources": [
+        {
+          "name": "exyte/Chat",
+          "url": "https://github.com/exyte/Chat",
+          "repo": "exyte/Chat"
+        },
+        {
+          "name": "LegendApp/legend-list",
+          "url": "https://github.com/LegendApp/legend-list",
+          "repo": "LegendApp/legend-list"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "React Native Reusables",
+      "section": "rn-kits",
+      "repo": "founded-labs/react-native-reusables",
+      "url": "https://github.com/founded-labs/react-native-reusables",
+      "stars": 8745,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-17",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "shadcn/ui for React Native: copy-paste components on NativeWind and rn-primitives. The closest match to this registry's approach."
+    },
+    {
+      "name": "HeroUI Native",
+      "section": "rn-kits",
+      "repo": "heroui-inc/heroui-native",
+      "url": "https://github.com/heroui-inc/heroui-native",
+      "stars": 3728,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Modern, polished React Native components from the HeroUI (NextUI) team."
+    },
+    {
+      "name": "Tamagui",
+      "section": "rn-kits",
+      "repo": "tamagui/tamagui",
+      "url": "https://github.com/tamagui/tamagui",
+      "stars": 14323,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "react-native",
+        "web"
+      ],
+      "bestFor": "Universal UI kit and optimising compiler: one codebase for native and web with themes."
+    },
+    {
+      "name": "gluestack-ui",
+      "section": "rn-kits",
+      "repo": "gluestack/gluestack-ui",
+      "url": "https://github.com/gluestack/gluestack-ui",
+      "stars": 5367,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react-native",
+        "web"
+      ],
+      "bestFor": "Copy-paste universal components styled with NativeWind (successor to NativeBase)."
+    },
+    {
+      "name": "React Native Paper",
+      "section": "rn-kits",
+      "repo": "callstack/react-native-paper",
+      "url": "https://github.com/callstack/react-native-paper",
+      "stars": 14506,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Material Design 3 components for React Native; the safe Android-feeling choice."
+    },
+    {
+      "name": "React Native Elements",
+      "section": "rn-kits",
+      "repo": "react-native-elements/react-native-elements",
+      "url": "https://github.com/react-native-elements/react-native-elements",
+      "stars": 25873,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-21",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Long-standing cross-platform UI toolkit with a big component set."
+    },
+    {
+      "name": "UI Kitten",
+      "section": "rn-kits",
+      "repo": "akveo/react-native-ui-kitten",
+      "url": "https://github.com/akveo/react-native-ui-kitten",
+      "stars": 10669,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-06",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Eva Design System components with theming."
+    },
+    {
+      "name": "RN UI Lib (Wix)",
+      "section": "rn-kits",
+      "repo": "wix/react-native-ui-lib",
+      "url": "https://github.com/wix/react-native-ui-lib",
+      "stars": 7154,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-15",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Wix's large production component library with drag-and-drop lists and carousels."
+    },
+    {
+      "name": "Galio",
+      "section": "rn-kits",
+      "repo": "galio-org/galio",
+      "url": "https://github.com/galio-org/galio",
+      "stars": 3206,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-10-21",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Light, free React Native framework with simple components."
+    },
+    {
+      "name": "NativeBase",
+      "section": "rn-kits",
+      "repo": "GeekyAnts/NativeBase",
+      "url": "https://github.com/GeekyAnts/NativeBase",
+      "stars": 20363,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-01-31",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Legacy kit, now superseded by gluestack-ui; useful for reference only."
+    },
+    {
+      "name": "NativeWind",
+      "section": "rn-styling",
+      "repo": "nativewind/nativewind",
+      "url": "https://github.com/nativewind/nativewind",
+      "stars": 8130,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Tailwind CSS classes in React Native: share tokens with a web Tailwind project."
+    },
+    {
+      "name": "Unistyles",
+      "section": "rn-styling",
+      "repo": "jpudysz/react-native-unistyles",
+      "url": "https://github.com/jpudysz/react-native-unistyles",
+      "stars": 2977,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2026-11-25",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Fast StyleSheet replacement with themes, breakpoints and runtime values."
+    },
+    {
+      "name": "Restyle",
+      "section": "rn-styling",
+      "repo": "Shopify/restyle",
+      "url": "https://github.com/Shopify/restyle",
+      "stars": 3425,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-29",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Type-safe theming system from Shopify for React Native design systems."
+    },
+    {
+      "name": "Reanimated",
+      "section": "rn-foundations",
+      "repo": "software-mansion/react-native-reanimated",
+      "url": "https://github.com/software-mansion/react-native-reanimated",
+      "stars": 11109,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "The animation engine for React Native: 60-120fps animations on the UI thread, layout animations, shared element transitions."
+    },
+    {
+      "name": "Gesture Handler",
+      "section": "rn-foundations",
+      "repo": "software-mansion/react-native-gesture-handler",
+      "url": "https://github.com/software-mansion/react-native-gesture-handler",
+      "stars": 6808,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Native gestures (pan, pinch, swipe, long press) that feel like the platform."
+    },
+    {
+      "name": "react-native-screens",
+      "section": "rn-foundations",
+      "repo": "software-mansion/react-native-screens",
+      "url": "https://github.com/software-mansion/react-native-screens",
+      "stars": 3758,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Native navigation containers: real iOS stacks, large titles and form sheets."
+    },
+    {
+      "name": "react-native-svg",
+      "section": "rn-foundations",
+      "repo": "software-mansion/react-native-svg",
+      "url": "https://github.com/software-mansion/react-native-svg",
+      "stars": 8016,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-18",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "SVG rendering for icons, charts and illustrations."
+    },
+    {
+      "name": "React Native Skia",
+      "section": "rn-foundations",
+      "repo": "wcandillon/react-native-skia",
+      "url": "https://github.com/wcandillon/react-native-skia",
+      "stars": 8796,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "2D graphics with Skia: shaders, blur, custom charts and fancy effects."
+    },
+    {
+      "name": "FlashList",
+      "section": "rn-foundations",
+      "repo": "Shopify/flash-list",
+      "url": "https://github.com/Shopify/flash-list",
+      "stars": 7255,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-01",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Fast recycling list for long feeds; drop-in for FlatList."
+    },
+    {
+      "name": "Legend List",
+      "section": "rn-foundations",
+      "repo": "LegendApp/legend-list",
+      "url": "https://github.com/LegendApp/legend-list",
+      "stars": 3443,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "High-performance list with dynamic item sizes, for chat and feeds."
+    },
+    {
+      "name": "Bottom Sheet (gorhom)",
+      "section": "rn-foundations",
+      "repo": "gorhom/react-native-bottom-sheet",
+      "url": "https://github.com/gorhom/react-native-bottom-sheet",
+      "stars": 9112,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-09",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "The standard interactive bottom sheet with snap points, scrollables and keyboard handling."
+    },
+    {
+      "name": "React Navigation",
+      "section": "rn-foundations",
+      "repo": "react-navigation/react-navigation",
+      "url": "https://github.com/react-navigation/react-navigation",
+      "stars": 24529,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Stacks, tabs and drawers; Expo Router is built on it."
+    },
+    {
+      "name": "Moti",
+      "section": "rn-foundations",
+      "repo": "nandorojo/moti",
+      "url": "https://github.com/nandorojo/moti",
+      "stars": 4546,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-03-11",
+      "archived": false,
+      "platforms": [
+        "react-native",
+        "web"
+      ],
+      "bestFor": "Framer-Motion-style declarative animations on Reanimated, plus skeletons."
+    },
+    {
+      "name": "Lottie for React Native",
+      "section": "rn-foundations",
+      "repo": "lottie-react-native/lottie-react-native",
+      "url": "https://github.com/lottie-react-native/lottie-react-native",
+      "stars": 17226,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Play After Effects animations natively."
+    },
+    {
+      "name": "Haptic Feedback",
+      "section": "rn-foundations",
+      "repo": "mkuczera/react-native-haptic-feedback",
+      "url": "https://github.com/mkuczera/react-native-haptic-feedback",
+      "stars": 981,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-10",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Core Haptics patterns and Android vibration with one API."
+    },
+    {
+      "name": "Safe Area Context",
+      "section": "rn-foundations",
+      "repo": "appandflow/react-native-safe-area-context",
+      "url": "https://github.com/appandflow/react-native-safe-area-context",
+      "stars": 2770,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-04",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Insets for notches, the Dynamic Island and home indicators."
+    },
+    {
+      "name": "Keyboard Controller",
+      "section": "rn-foundations",
+      "repo": "kirillzyusko/react-native-keyboard-controller",
+      "url": "https://github.com/kirillzyusko/react-native-keyboard-controller",
+      "stars": 3767,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Keyboard-aware layouts and interactive keyboard dismissal that match iOS."
+    },
+    {
+      "name": "Pager View",
+      "section": "rn-foundations",
+      "repo": "callstack/react-native-pager-view",
+      "url": "https://github.com/callstack/react-native-pager-view",
+      "stars": 3369,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-25",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Native swipeable pages for onboarding and tabs."
+    },
+    {
+      "name": "Toast Message",
+      "section": "rn-foundations",
+      "repo": "calintamas/react-native-toast-message",
+      "url": "https://github.com/calintamas/react-native-toast-message",
+      "stars": 2151,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-18",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Simple animated toasts."
+    },
+    {
+      "name": "BootSplash",
+      "section": "rn-foundations",
+      "repo": "zoontek/react-native-bootsplash",
+      "url": "https://github.com/zoontek/react-native-bootsplash",
+      "stars": 4305,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Native splash screens generated from one logo."
+    },
+    {
+      "name": "Vector Icons",
+      "section": "rn-foundations",
+      "repo": "oblador/react-native-vector-icons",
+      "url": "https://github.com/oblador/react-native-vector-icons",
+      "stars": 17934,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-19",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Icon fonts (Material, Ionicons, Feather and more) for React Native."
+    },
+    {
+      "name": "Expo",
+      "section": "expo",
+      "repo": "expo/expo",
+      "url": "https://github.com/expo/expo",
+      "stars": 53873,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "The default way to build React Native apps: Expo Router, native modules, EAS builds and Expo UI (SwiftUI and Compose views)."
+    },
+    {
+      "name": "Ignite",
+      "section": "expo",
+      "repo": "infinitered/ignite",
+      "url": "https://github.com/infinitered/ignite",
+      "stars": 19957,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-11",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Infinite Red's battle-tested React Native boilerplate and generators."
+    },
+    {
+      "name": "Obytes starter",
+      "section": "expo",
+      "repo": "obytes/react-native-template-obytes",
+      "url": "https://github.com/obytes/react-native-template-obytes",
+      "stars": 4385,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-08",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Expo + TypeScript + NativeWind starter with good defaults."
+    },
+    {
+      "name": "create-t3-turbo",
+      "section": "expo",
+      "repo": "t3-oss/create-t3-turbo",
+      "url": "https://github.com/t3-oss/create-t3-turbo",
+      "stars": 6110,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "react-native",
+        "web"
+      ],
+      "bestFor": "Monorepo with a Next.js web app and an Expo app sharing code."
+    },
+    {
+      "name": "Expo examples",
+      "section": "expo",
+      "repo": "expo/examples",
+      "url": "https://github.com/expo/examples",
+      "stars": 3763,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-16",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Official examples for Expo APIs and integrations."
+    },
+    {
+      "name": "agent-device",
+      "section": "expo",
+      "repo": "callstack/agent-device",
+      "url": "https://github.com/callstack/agent-device",
+      "stars": 5556,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-30",
+      "archived": false,
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "bestFor": "Lets AI coding agents drive simulators and devices (CLI, MCP): tap, read the screen, take screenshots."
+    },
+    {
+      "name": "Argent",
+      "section": "expo",
+      "repo": "software-mansion/argent",
+      "url": "https://github.com/software-mansion/argent",
+      "stars": 3269,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "bestFor": "MCP server for agents to control, debug and profile iOS simulators and Android emulators."
+    },
+    {
+      "name": "Flutter (Material 3 and Cupertino widgets)",
+      "section": "flutter",
+      "repo": "flutter/flutter",
+      "url": "https://github.com/flutter/flutter",
+      "stars": 181472,
+      "license": "BSD-3-Clause",
+      "mayCopy": "yes",
+      "pushed": "2026-11-30",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Google's UI toolkit; ships Material 3 and iOS-style Cupertino widgets."
+    },
+    {
+      "name": "Forui",
+      "section": "flutter",
+      "repo": "duobaseio/forui",
+      "url": "https://github.com/duobaseio/forui",
+      "stars": 2459,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-30",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Minimalistic, shadcn-inspired Flutter widgets."
+    },
+    {
+      "name": "shadcn_ui for Flutter",
+      "section": "flutter",
+      "repo": "nank1ro/flutter-shadcn-ui",
+      "url": "https://github.com/nank1ro/flutter-shadcn-ui",
+      "stars": 2854,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "shadcn/ui ported to Flutter."
+    },
+    {
+      "name": "GetWidget",
+      "section": "flutter",
+      "repo": "ionicfirebaseapp/getwidget",
+      "url": "https://github.com/ionicfirebaseapp/getwidget",
+      "stars": 4838,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-24",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "1,000+ ready widgets for quick Flutter builds."
+    },
+    {
+      "name": "fluent_ui",
+      "section": "flutter",
+      "repo": "bdlukaa/fluent_ui",
+      "url": "https://github.com/bdlukaa/fluent_ui",
+      "stars": 3480,
+      "license": "BSD-3-Clause",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Microsoft Fluent design in Flutter."
+    },
+    {
+      "name": "flutter_animate",
+      "section": "flutter",
+      "repo": "gskinner/flutter_animate",
+      "url": "https://github.com/gskinner/flutter_animate",
+      "stars": 1119,
+      "license": "BSD-3-Clause",
+      "mayCopy": "yes",
+      "pushed": "2024-11-25",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Chainable animations and effects for Flutter."
+    },
+    {
+      "name": "modal_bottom_sheet",
+      "section": "flutter",
+      "repo": "jamesblasco/modal_bottom_sheet",
+      "url": "https://github.com/jamesblasco/modal_bottom_sheet",
+      "stars": 1973,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-11",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "iOS-style modal sheets and Material bottom sheets."
+    },
+    {
+      "name": "fl_chart",
+      "section": "flutter",
+      "repo": "imaNNeo/fl_chart",
+      "url": "https://github.com/imaNNeo/fl_chart",
+      "stars": 7595,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Beautiful charts for Flutter."
+    },
+    {
+      "name": "Lottie for Flutter",
+      "section": "flutter",
+      "repo": "xvrh/lottie-flutter",
+      "url": "https://github.com/xvrh/lottie-flutter",
+      "stars": 1301,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-17",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Render After Effects animations in pure Dart."
+    },
+    {
+      "name": "Best Flutter UI Templates",
+      "section": "flutter",
+      "repo": "mitesh77/Best-Flutter-UI-Templates",
+      "url": "https://github.com/mitesh77/Best-Flutter-UI-Templates",
+      "stars": 22871,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2025-12-16",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Free complete screens (hotel booking, fitness, design course) to study."
+    },
+    {
+      "name": "SwiftUIX",
+      "section": "swiftui",
+      "repo": "SwiftUIX/SwiftUIX",
+      "url": "https://github.com/SwiftUIX/SwiftUIX",
+      "stars": 8206,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-18",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Fills SwiftUI's gaps with dozens of missing views and modifiers."
+    },
+    {
+      "name": "Pow",
+      "section": "swiftui",
+      "repo": "EmergeTools/Pow",
+      "url": "https://github.com/EmergeTools/Pow",
+      "stars": 4434,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-04-13",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Delightful SwiftUI effects and transitions (shine, shake, spray, glow), now free and open source."
+    },
+    {
+      "name": "Inferno",
+      "section": "swiftui",
+      "repo": "twostraws/Inferno",
+      "url": "https://github.com/twostraws/Inferno",
+      "stars": 2943,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-05-17",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Metal shaders for SwiftUI: dissolves, ripples, gradients, light effects."
+    },
+    {
+      "name": "PopupView",
+      "section": "swiftui",
+      "repo": "exyte/PopupView",
+      "url": "https://github.com/exyte/PopupView",
+      "stars": 4065,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-06",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Toasts, popups and floating sheets in SwiftUI."
+    },
+    {
+      "name": "SwiftUI Introspect",
+      "section": "swiftui",
+      "repo": "siteline/swiftui-introspect",
+      "url": "https://github.com/siteline/swiftui-introspect",
+      "stars": 6579,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-22",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Reach the underlying UIKit views from SwiftUI when you need to customise them."
+    },
+    {
+      "name": "Open SwiftUI Animations",
+      "section": "swiftui",
+      "repo": "amosgyamfi/open-swiftui-animations",
+      "url": "https://github.com/amosgyamfi/open-swiftui-animations",
+      "stars": 5695,
+      "license": "Unlicense",
+      "mayCopy": "yes",
+      "pushed": "2026-08-14",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "A library of SwiftUI animation examples without a library."
+    },
+    {
+      "name": "SwiftMessages",
+      "section": "swiftui",
+      "repo": "SwiftKickMobile/SwiftMessages",
+      "url": "https://github.com/SwiftKickMobile/SwiftMessages",
+      "stars": 7545,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-01-26",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Flexible message bars and banners for UIKit and SwiftUI."
+    },
+    {
+      "name": "ShipSwift",
+      "section": "swiftui",
+      "repo": "signerlabs/ShipSwift",
+      "url": "https://github.com/signerlabs/ShipSwift",
+      "stars": 3284,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-12",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "SwiftUI components and agent skills: animations, Metal shaders, charts."
+    },
+    {
+      "name": "Exyte Chat",
+      "section": "swiftui",
+      "repo": "exyte/Chat",
+      "url": "https://github.com/exyte/Chat",
+      "stars": 1914,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "A complete chat UI in SwiftUI."
+    },
+    {
+      "name": "SwiftUI Shimmer",
+      "section": "swiftui",
+      "repo": "markiv/SwiftUI-Shimmer",
+      "url": "https://github.com/markiv/SwiftUI-Shimmer",
+      "stars": 1701,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-08-14",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Shimmer loading effect modifier."
+    },
+    {
+      "name": "ConfettiSwiftUI",
+      "section": "swiftui",
+      "repo": "simibac/ConfettiSwiftUI",
+      "url": "https://github.com/simibac/ConfettiSwiftUI",
+      "stars": 2476,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-01-05",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Confetti bursts for SwiftUI."
+    },
+    {
+      "name": "Lottie iOS",
+      "section": "swiftui",
+      "repo": "airbnb/lottie-ios",
+      "url": "https://github.com/airbnb/lottie-ios",
+      "stars": 26956,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Airbnb's Lottie player for UIKit and SwiftUI."
+    },
+    {
+      "name": "Hero",
+      "section": "uikit",
+      "repo": "HeroTransitions/Hero",
+      "url": "https://github.com/HeroTransitions/Hero",
+      "stars": 22498,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-01-23",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Elegant view-controller transitions with matched elements."
+    },
+    {
+      "name": "SnapKit",
+      "section": "uikit",
+      "repo": "SnapKit/SnapKit",
+      "url": "https://github.com/SnapKit/SnapKit",
+      "stars": 20347,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-13",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Auto Layout DSL for UIKit."
+    },
+    {
+      "name": "PanModal",
+      "section": "uikit",
+      "repo": "slackhq/PanModal",
+      "url": "https://github.com/slackhq/PanModal",
+      "stars": 3762,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-11-03",
+      "archived": true,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Slack's draggable modal sheets."
+    },
+    {
+      "name": "FloatingPanel",
+      "section": "uikit",
+      "repo": "scenee/FloatingPanel",
+      "url": "https://github.com/scenee/FloatingPanel",
+      "stars": 5830,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-07",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Apple Maps-style floating bottom panel."
+    },
+    {
+      "name": "SwipeCellKit",
+      "section": "uikit",
+      "repo": "SwipeCellKit/SwipeCellKit",
+      "url": "https://github.com/SwipeCellKit/SwipeCellKit",
+      "stars": 6270,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2024-05-19",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Mail.app-style swipe actions on cells."
+    },
+    {
+      "name": "SkeletonView",
+      "section": "uikit",
+      "repo": "Juanpe/SkeletonView",
+      "url": "https://github.com/Juanpe/SkeletonView",
+      "stars": 12902,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-23",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Skeleton loading for any UIView."
+    },
+    {
+      "name": "IBAnimatable",
+      "section": "uikit",
+      "repo": "IBAnimatable/IBAnimatable",
+      "url": "https://github.com/IBAnimatable/IBAnimatable",
+      "stars": 8642,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2023-02-21",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Design and prototype animations and transitions in Interface Builder."
+    },
+    {
+      "name": "ViewAnimator",
+      "section": "uikit",
+      "repo": "marcosgriselli/ViewAnimator",
+      "url": "https://github.com/marcosgriselli/ViewAnimator",
+      "stars": 7301,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2024-03-31",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "One-line entrance animations for views and cells."
+    },
+    {
+      "name": "StarWars.iOS",
+      "section": "uikit",
+      "repo": "Yalantis/StarWars.iOS",
+      "url": "https://github.com/Yalantis/StarWars.iOS",
+      "stars": 3755,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2022-10-11",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Crumble a screen into particles as a transition (a fun reference)."
+    },
+    {
+      "name": "Cards",
+      "section": "uikit",
+      "repo": "PaoloCuscela/Cards",
+      "url": "https://github.com/PaoloCuscela/Cards",
+      "stars": 4192,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2023-04-19",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "App Store-style expanding cards."
+    },
+    {
+      "name": "Texture",
+      "section": "uikit",
+      "repo": "TextureGroup/Texture",
+      "url": "https://github.com/TextureGroup/Texture",
+      "stars": 8179,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Smooth asynchronous rendering for complex feeds."
+    },
+    {
+      "name": "Material Components for Android",
+      "section": "compose",
+      "repo": "material-components/material-components-android",
+      "url": "https://github.com/material-components/material-components-android",
+      "stars": 17491,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-25",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Google's official Material 3 views library."
+    },
+    {
+      "name": "Compose samples",
+      "section": "compose",
+      "repo": "android/compose-samples",
+      "url": "https://github.com/android/compose-samples",
+      "stars": 23594,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-25",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Official Jetpack Compose sample apps (Jetchat, Jetsnack, Reply)."
+    },
+    {
+      "name": "Now in Android",
+      "section": "compose",
+      "repo": "android/nowinandroid",
+      "url": "https://github.com/android/nowinandroid",
+      "stars": 22149,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Google's reference Compose app: architecture, Material 3 and adaptive layouts."
+    },
+    {
+      "name": "Accompanist",
+      "section": "compose",
+      "repo": "google/accompanist",
+      "url": "https://github.com/google/accompanist",
+      "stars": 7853,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2025-08-18",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Compose extension libraries (permissions, placeholder, adaptive)."
+    },
+    {
+      "name": "Compose Cookbook",
+      "section": "compose",
+      "repo": "Gurupreet/ComposeCookBook",
+      "url": "https://github.com/Gurupreet/ComposeCookBook",
+      "stars": 6894,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Every Compose UI element and demo screens in one app."
+    },
+    {
+      "name": "Haze",
+      "section": "compose",
+      "repo": "chrisbanes/haze",
+      "url": "https://github.com/chrisbanes/haze",
+      "stars": 2705,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "bestFor": "Glassmorphism blur for Compose and Compose Multiplatform."
+    },
+    {
+      "name": "Android Liquid Glass",
+      "section": "compose",
+      "repo": "Kyant0/AndroidLiquidGlass",
+      "url": "https://github.com/Kyant0/AndroidLiquidGlass",
+      "stars": 4882,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-12",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Liquid Glass effect for Compose Multiplatform."
+    },
+    {
+      "name": "Balloon",
+      "section": "compose",
+      "repo": "skydoves/Balloon",
+      "url": "https://github.com/skydoves/Balloon",
+      "stars": 4017,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Tooltips with arrows and animations for Views and Compose."
+    },
+    {
+      "name": "Lottie Android",
+      "section": "compose",
+      "repo": "airbnb/lottie-android",
+      "url": "https://github.com/airbnb/lottie-android",
+      "stars": 35785,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-02-15",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Lottie for Android Views and Compose."
+    },
+    {
+      "name": "Shimmer for Android",
+      "section": "compose",
+      "repo": "facebookarchive/shimmer-android",
+      "url": "https://github.com/facebookarchive/shimmer-android",
+      "stars": 5337,
+      "license": "custom",
+      "mayCopy": "verify",
+      "pushed": "2023-03-23",
+      "archived": true,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Facebook's shimmer loading effect."
+    },
+    {
+      "name": "Ticker",
+      "section": "compose",
+      "repo": "robinhood/ticker",
+      "url": "https://github.com/robinhood/ticker",
+      "stars": 4376,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2023-11-23",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Robinhood's scrolling-number text view."
+    },
+    {
+      "name": "Konfetti",
+      "section": "compose",
+      "repo": "DanielMartinus/Konfetti",
+      "url": "https://github.com/DanielMartinus/Konfetti",
+      "stars": 3393,
+      "license": "ISC",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Confetti particle system for Android and Compose."
+    },
+    {
+      "name": "Compose Multiplatform",
+      "section": "compose",
+      "repo": "JetBrains/compose-multiplatform",
+      "url": "https://github.com/JetBrains/compose-multiplatform",
+      "stars": 19507,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "android",
+        "ios",
+        "web"
+      ],
+      "bestFor": "Share Compose UI across Android, iOS, desktop and web."
+    },
+    {
+      "name": "Ionic",
+      "section": "mobile-web",
+      "repo": "ionic-team/ionic-framework",
+      "url": "https://github.com/ionic-team/ionic-framework",
+      "stars": 52776,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "web",
+        "ios",
+        "android"
+      ],
+      "bestFor": "Mobile UI components that adapt to iOS and Material styles, for React, Vue and Angular."
+    },
+    {
+      "name": "Capacitor",
+      "section": "mobile-web",
+      "repo": "ionic-team/capacitor",
+      "url": "https://github.com/ionic-team/capacitor",
+      "stars": 17164,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "web",
+        "ios",
+        "android"
+      ],
+      "bestFor": "Wrap a web app as a native iOS and Android app with native APIs."
+    },
+    {
+      "name": "Framework7",
+      "section": "mobile-web",
+      "repo": "framework7io/framework7",
+      "url": "https://github.com/framework7io/framework7",
+      "stars": 18786,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Full-featured framework for iOS- and Android-looking web apps."
+    },
+    {
+      "name": "Konsta UI",
+      "section": "mobile-web",
+      "repo": "konstaui/konsta",
+      "url": "https://github.com/konstaui/konsta",
+      "stars": 4299,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Pixel-perfect iOS and Material components built with Tailwind CSS."
+    },
+    {
+      "name": "Onsen UI",
+      "section": "mobile-web",
+      "repo": "OnsenUI/OnsenUI",
+      "url": "https://github.com/OnsenUI/OnsenUI",
+      "stars": 8849,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2026-06-17",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Mobile web components with automatic iOS and Android styling."
+    },
+    {
+      "name": "Vaul",
+      "section": "mobile-web",
+      "repo": "emilkowalski/vaul",
+      "url": "https://github.com/emilkowalski/vaul",
+      "stars": 8810,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2025-10-03",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Drawer and bottom sheet for React that feels native on phones (used by this registry's drawer)."
+    },
+    {
+      "name": "mdui",
+      "section": "mobile-web",
+      "repo": "zdhxiong/mdui",
+      "url": "https://github.com/zdhxiong/mdui",
+      "stars": 4546,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2026-07-21",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Material Design 3 (Material You) as Web Components."
+    },
+    {
+      "name": "Varlet",
+      "section": "mobile-web",
+      "repo": "varletjs/varlet",
+      "url": "https://github.com/varletjs/varlet",
+      "stars": 5344,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-22",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Vue 3 Material components for mobile and desktop."
+    },
+    {
+      "name": "Vant",
+      "section": "mobile-web",
+      "repo": "youzan/vant",
+      "url": "https://github.com/youzan/vant",
+      "stars": 24426,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Lightweight mobile UI library for Vue, from Youzan."
+    },
+    {
+      "name": "Ant Design Mobile",
+      "section": "mobile-web",
+      "repo": "ant-design/ant-design-mobile",
+      "url": "https://github.com/ant-design/ant-design-mobile",
+      "stars": 12105,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Ant's mobile components for React."
+    },
+    {
+      "name": "Swiper",
+      "section": "mobile-web",
+      "repo": "nolimits4web/swiper",
+      "url": "https://github.com/nolimits4web/swiper",
+      "stars": 41907,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-27",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "The touch slider for carousels, onboarding and galleries."
+    },
+    {
+      "name": "Workbox",
+      "section": "mobile-web",
+      "repo": "GoogleChrome/workbox",
+      "url": "https://github.com/GoogleChrome/workbox",
+      "stars": 13067,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-15",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Service workers for offline, installable PWAs."
+    },
+    {
+      "name": "Devices.css",
+      "section": "mockups",
+      "repo": "marvelapp/devices.css",
+      "url": "https://github.com/marvelapp/devices.css",
+      "stars": 3955,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2023-01-10",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Pure CSS phone frames for showing app screens on a landing page."
+    },
+    {
+      "name": "App Store screenshots",
+      "section": "mockups",
+      "repo": "ParthJadhav/app-store-screenshots",
+      "url": "https://github.com/ParthJadhav/app-store-screenshots",
+      "stars": 8069,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-07",
+      "archived": false,
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "bestFor": "End-to-end App Store screenshot creation with AI."
+    },
+    {
+      "name": "UI UX Pro Max skill",
+      "section": "skills",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "stars": 155957,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "An agent skill with design intelligence for app and web UI: styles, palettes, font pairings, UX rules."
+    },
+    {
+      "name": "Appllama skills",
+      "section": "skills",
+      "repo": "Appllama/appllama-skills",
+      "url": "https://github.com/Appllama/appllama-skills",
+      "stars": 5719,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-21",
+      "archived": false,
+      "platforms": [
+        "ios",
+        "android"
+      ],
+      "bestFor": "Agent skills that turn patterns from top-grossing apps into builds."
+    },
+    {
+      "name": "Awesome React Native",
+      "section": "lists",
+      "repo": "jondot/awesome-react-native",
+      "url": "https://github.com/jondot/awesome-react-native",
+      "stars": 35719,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2026-08-26",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "The big curated React Native list."
+    },
+    {
+      "name": "Awesome Flutter",
+      "section": "lists",
+      "repo": "Solido/awesome-flutter",
+      "url": "https://github.com/Solido/awesome-flutter",
+      "stars": 62070,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2026-09-03",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Curated Flutter libraries, tools and articles."
+    },
+    {
+      "name": "Awesome iOS",
+      "section": "lists",
+      "repo": "vsouza/awesome-ios",
+      "url": "https://github.com/vsouza/awesome-ios",
+      "stars": 54152,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-27",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Curated iOS libraries and tools."
+    },
+    {
+      "name": "Awesome iOS UI",
+      "section": "lists",
+      "repo": "cjwirth/awesome-ios-ui",
+      "url": "https://github.com/cjwirth/awesome-ios-ui",
+      "stars": 11232,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2018-03-08",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "iOS UI and animation libraries."
+    },
+    {
+      "name": "Awesome Android UI",
+      "section": "lists",
+      "repo": "wasabeef/awesome-android-ui",
+      "url": "https://github.com/wasabeef/awesome-android-ui",
+      "stars": 58732,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-05",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Android UI and UX libraries with GIFs."
+    },
+    {
+      "name": "Open-source iOS apps",
+      "section": "lists",
+      "repo": "dkhamsing/open-source-ios-apps",
+      "url": "https://github.com/dkhamsing/open-source-ios-apps",
+      "stars": 53544,
+      "license": "CC0-1.0",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Real iOS apps to read the code of."
+    },
+    {
+      "name": "Open-source Flutter apps",
+      "section": "lists",
+      "repo": "fluttergems/awesome-open-source-flutter-apps",
+      "url": "https://github.com/fluttergems/awesome-open-source-flutter-apps",
+      "stars": 3201,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-10",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Real Flutter apps to study."
+    },
+    {
+      "name": "Open-source React Native apps",
+      "section": "lists",
+      "repo": "ReactNativeNews/React-Native-Apps",
+      "url": "https://github.com/ReactNativeNews/React-Native-Apps",
+      "stars": 10403,
+      "license": "none",
+      "mayCopy": "verify",
+      "pushed": "2026-11-17",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Real React Native apps."
+    },
+    {
+      "name": "Pressto",
+      "section": "rn-foundations",
+      "repo": "enzomanuelmangano/pressto",
+      "url": "https://github.com/enzomanuelmangano/pressto",
+      "stars": 851,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-04",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Better tap interactions: press-in scale and spring feedback for any pressable."
+    },
+    {
+      "name": "NumberFlow for React Native",
+      "section": "rn-foundations",
+      "repo": "Rednegniw/number-flow-react-native",
+      "url": "https://github.com/Rednegniw/number-flow-react-native",
+      "stars": 428,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-20",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Digit-by-digit rolling numbers for prices and counters."
+    },
+    {
+      "name": "Zoom Toolkit",
+      "section": "rn-foundations",
+      "repo": "Glazzes/react-native-zoom-toolkit",
+      "url": "https://github.com/Glazzes/react-native-zoom-toolkit",
+      "stars": 404,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-30",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Pinch, pan and double-tap zoom for images and anything else."
+    },
+    {
+      "name": "Auto Skeleton",
+      "section": "rn-foundations",
+      "repo": "pioner92/react-native-auto-skeleton",
+      "url": "https://github.com/pioner92/react-native-auto-skeleton",
+      "stars": 373,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-08",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Generates skeleton loaders from your existing layout automatically."
+    },
+    {
+      "name": "react-native-blur",
+      "section": "rn-foundations",
+      "repo": "sbaiahmed1/react-native-blur",
+      "url": "https://github.com/sbaiahmed1/react-native-blur",
+      "stars": 356,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-29",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Native blur views for frosted bars and sheets."
+    },
+    {
+      "name": "Blur Overlay (Liquid Glass)",
+      "section": "rn-foundations",
+      "repo": "lvlrSajjad/react-native-blur-overlay",
+      "url": "https://github.com/lvlrSajjad/react-native-blur-overlay",
+      "stars": 101,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-12",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "iOS 26 Liquid Glass and live blur in React Native."
+    },
+    {
+      "name": "Marquee",
+      "section": "rn-foundations",
+      "repo": "animate-react-native/marquee",
+      "url": "https://github.com/animate-react-native/marquee",
+      "stars": 355,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-11",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Smooth looping marquee on Reanimated."
+    },
+    {
+      "name": "Stagger",
+      "section": "rn-foundations",
+      "repo": "animate-react-native/stagger",
+      "url": "https://github.com/animate-react-native/stagger",
+      "stars": 206,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-11",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Staggered entrance animations for lists."
+    },
+    {
+      "name": "Accordion",
+      "section": "rn-foundations",
+      "repo": "animate-react-native/accordion",
+      "url": "https://github.com/animate-react-native/accordion",
+      "stars": 118,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-11",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Accordion with Reanimated layout animations."
+    },
+    {
+      "name": "Timer Picker",
+      "section": "rn-foundations",
+      "repo": "troberts-28/react-native-timer-picker",
+      "url": "https://github.com/troberts-28/react-native-timer-picker",
+      "stars": 229,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-17",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "iOS-style duration wheel picker for Expo and React Native."
+    },
+    {
+      "name": "Gesture Image Viewer",
+      "section": "rn-foundations",
+      "repo": "saseungmin/react-native-gesture-image-viewer",
+      "url": "https://github.com/saseungmin/react-native-gesture-image-viewer",
+      "stars": 91,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-27",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Swipeable, zoomable full-screen image gallery."
+    },
+    {
+      "name": "Trays",
+      "section": "rn-foundations",
+      "repo": "sivantha96/react-native-trays",
+      "url": "https://github.com/sivantha96/react-native-trays",
+      "stars": 44,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-28",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Family-wallet-style stacked trays that morph between sizes."
+    },
+    {
+      "name": "Expo Thinking Orbs",
+      "section": "rn-foundations",
+      "repo": "mahdidavoodi7/expo-thinking-orbs",
+      "url": "https://github.com/mahdidavoodi7/expo-thinking-orbs",
+      "stars": 42,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-16",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "AI thinking indicators and a voice-agent orb for Expo."
+    },
+    {
+      "name": "ExpoKit",
+      "section": "rn-kits",
+      "repo": "ExpoKit/ExpoKit",
+      "url": "https://github.com/ExpoKit/ExpoKit",
+      "stars": 155,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Copy-paste components, screens and charts for Expo."
+    },
+    {
+      "name": "Liquid Glass Widgets",
+      "section": "flutter",
+      "repo": "sdegenaar/liquid_glass_widgets",
+      "url": "https://github.com/sdegenaar/liquid_glass_widgets",
+      "stars": 898,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-30",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Apple's Liquid Glass design language as a Flutter widget kit."
+    },
+    {
+      "name": "Flutter SpinKit",
+      "section": "flutter",
+      "repo": "jogboms/flutter_spinkit",
+      "url": "https://github.com/jogboms/flutter_spinkit",
+      "stars": 3148,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-06-22",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "A collection of animated loading indicators."
+    },
+    {
+      "name": "Direct Select",
+      "section": "flutter",
+      "repo": "LanarsInc/direct-select-flutter",
+      "url": "https://github.com/LanarsInc/direct-select-flutter",
+      "stars": 831,
+      "license": "BSD-2-Clause",
+      "mayCopy": "yes",
+      "pushed": "2026-10-27",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "An ethereal full-screen selection widget (Dribbble-famous interaction)."
+    },
+    {
+      "name": "Adaptive Theme",
+      "section": "flutter",
+      "repo": "BirjuVachhani/adaptive_theme",
+      "url": "https://github.com/BirjuVachhani/adaptive_theme",
+      "stars": 684,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-08-14",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Light and dark theme switching with persistence."
+    },
+    {
+      "name": "Dismissible Page",
+      "section": "flutter",
+      "repo": "Tkko/Flutter_dismissible_page",
+      "url": "https://github.com/Tkko/Flutter_dismissible_page",
+      "stars": 173,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-26",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Drag a page away in any direction, like iOS photo viewers."
+    },
+    {
+      "name": "Survey Kit",
+      "section": "flutter",
+      "repo": "QuickBirdEng/survey_kit",
+      "url": "https://github.com/QuickBirdEng/survey_kit",
+      "stars": 131,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-15",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Beautiful surveys and questionnaires (ResearchKit-style)."
+    },
+    {
+      "name": "Flutter Templates",
+      "section": "flutter",
+      "repo": "bimsina/fluttertemplates.dev",
+      "url": "https://github.com/bimsina/fluttertemplates.dev",
+      "stars": 138,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-14",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Production-ready Flutter widgets and screen templates."
+    },
+    {
+      "name": "Flutter Advanced",
+      "section": "flutter",
+      "repo": "cscoderr/flutter_advanced",
+      "url": "https://github.com/cscoderr/flutter_advanced",
+      "stars": 482,
+      "license": "Apache-2.0",
+      "mayCopy": "yes",
+      "pushed": "2026-05-28",
+      "archived": false,
+      "platforms": [
+        "flutter"
+      ],
+      "bestFor": "Custom designs, animations and UI experiments to learn from."
+    },
+    {
+      "name": "AnimatedTabBar",
+      "section": "swiftui",
+      "repo": "exyte/AnimatedTabBar",
+      "url": "https://github.com/exyte/AnimatedTabBar",
+      "stars": 562,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-06",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Tab bars with preset animations in pure SwiftUI."
+    },
+    {
+      "name": "MediaPicker",
+      "section": "swiftui",
+      "repo": "exyte/MediaPicker",
+      "url": "https://github.com/exyte/MediaPicker",
+      "stars": 493,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-06",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Customisable photo and video picker."
+    },
+    {
+      "name": "SwiftUI Onboarding",
+      "section": "swiftui",
+      "repo": "Sedlacek-Solutions/SwiftUI-Onboarding",
+      "url": "https://github.com/Sedlacek-Solutions/SwiftUI-Onboarding",
+      "stars": 365,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-07-10",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Apple-style welcome and what's-new screens."
+    },
+    {
+      "name": "ComponentsKit",
+      "section": "swiftui",
+      "repo": "componentskit/ComponentsKit",
+      "url": "https://github.com/componentskit/ComponentsKit",
+      "stars": 194,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-25",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "UIKit and SwiftUI components to build iOS apps faster."
+    },
+    {
+      "name": "Swipy",
+      "section": "swiftui",
+      "repo": "rohanrhu/Swipy",
+      "url": "https://github.com/rohanrhu/Swipy",
+      "stars": 45,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-05-05",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Swipe actions on any SwiftUI view, not just List rows."
+    },
+    {
+      "name": "ErabiKit",
+      "section": "swiftui",
+      "repo": "rryam/ErabiKit",
+      "url": "https://github.com/rryam/ErabiKit",
+      "stars": 149,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-08-31",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "A ready settings screen in SwiftUI."
+    },
+    {
+      "name": "Agent Thinking Text Animations",
+      "section": "swiftui",
+      "repo": "amosgyamfi/SwiftUI-Agent-Thinking-Text-Animations",
+      "url": "https://github.com/amosgyamfi/SwiftUI-Agent-Thinking-Text-Animations",
+      "stars": 234,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-09-26",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Copy-paste SwiftUI text animations for AI 'thinking' states."
+    },
+    {
+      "name": "SwiftUI Microinteractions skill",
+      "section": "skills",
+      "repo": "iAmVishal16/swiftui-microinteractions",
+      "url": "https://github.com/iAmVishal16/swiftui-microinteractions",
+      "stars": 141,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-22",
+      "archived": false,
+      "platforms": [
+        "ios"
+      ],
+      "bestFor": "Teaches your coding agent SwiftUI microinteractions."
+    },
+    {
+      "name": "Liquid Glass for Android Views",
+      "section": "compose",
+      "repo": "QWEA0/Liquid-Glass-Android",
+      "url": "https://github.com/QWEA0/Liquid-Glass-Android",
+      "stars": 362,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-12",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "Real SDF refraction and dispersion for the Android View system."
+    },
+    {
+      "name": "AndroidLiquidGlassView",
+      "section": "compose",
+      "repo": "QmDeve/AndroidLiquidGlassView",
+      "url": "https://github.com/QmDeve/AndroidLiquidGlassView",
+      "stars": 352,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-10-25",
+      "archived": false,
+      "platforms": [
+        "android"
+      ],
+      "bestFor": "An Android imitation of iOS 26 Liquid Glass."
+    },
+    {
+      "name": "Pure Web Bottom Sheet",
+      "section": "mobile-web",
+      "repo": "viliket/pure-web-bottom-sheet",
+      "url": "https://github.com/viliket/pure-web-bottom-sheet",
+      "stars": 233,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-24",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Lightweight, accessible bottom-sheet web component on native scroll snapping."
+    },
+    {
+      "name": "Plainsheet",
+      "section": "mobile-web",
+      "repo": "plainsheet/plainsheet",
+      "url": "https://github.com/plainsheet/plainsheet",
+      "stars": 70,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-03-15",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Minimal, configurable bottom sheet for any web project."
+    },
+    {
+      "name": "Liquid Glass Studio",
+      "section": "mobile-web",
+      "repo": "iyinchao/liquid-glass-studio",
+      "url": "https://github.com/iyinchao/liquid-glass-studio",
+      "stars": 865,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-22",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Apple's Liquid Glass recreated for the web with WebGL."
+    },
+    {
+      "name": "Liquid Glass controls",
+      "section": "mobile-web",
+      "repo": "bilalgursen/liquid-glass",
+      "url": "https://github.com/bilalgursen/liquid-glass",
+      "stars": 383,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-28",
+      "archived": false,
+      "platforms": [
+        "web"
+      ],
+      "bestFor": "Refractive glass buttons, switches and sliders for React."
+    },
+    {
+      "name": "rnui.dev",
+      "section": "lists",
+      "repo": "mrpmohiburrahman/rnui.dev",
+      "url": "https://github.com/mrpmohiburrahman/rnui.dev",
+      "stars": 366,
+      "license": "MIT",
+      "mayCopy": "yes",
+      "pushed": "2026-11-23",
+      "archived": false,
+      "platforms": [
+        "react-native"
+      ],
+      "bestFor": "Curated catalogue of React Native components, animations and inspiration."
+    },
+    {
+      "name": "Apple Human Interface Guidelines",
+      "section": "guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "The rules for iOS and iPadOS: navigation, tab bars, sheets, typography (Dynamic Type), SF Symbols, Liquid Glass materials."
+    },
+    {
+      "name": "Material Design 3",
+      "section": "guidelines",
+      "url": "https://m3.material.io/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Android's system: components, dynamic colour, motion, adaptive layouts for phones, foldables and tablets."
+    },
+    {
+      "name": "Fluent 2 (iOS and Android)",
+      "section": "guidelines",
+      "url": "https://fluent2.microsoft.design/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Microsoft's cross-platform design system with native mobile components."
+    },
+    {
+      "name": "Samsung One UI",
+      "section": "guidelines",
+      "url": "https://design.samsung.com/global/contents/one-ui/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Samsung's take on Android: reachability-first layouts with the view area up top."
+    },
+    {
+      "name": "Apple Design Resources",
+      "section": "kits",
+      "url": "https://developer.apple.com/design/resources/",
+      "license": "site terms",
+      "mayCopy": "assets",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Official iOS, iPadOS and watchOS UI kits for Figma and Sketch, SF fonts and SF Symbols."
+    },
+    {
+      "name": "Material 3 Design Kit (Figma)",
+      "section": "kits",
+      "url": "https://www.figma.com/community/file/1035203688168086460",
+      "license": "site terms",
+      "mayCopy": "assets",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Google's official Material 3 Figma kit."
+    },
+    {
+      "name": "SF Symbols",
+      "section": "kits",
+      "url": "https://developer.apple.com/sf-symbols/",
+      "license": "site terms",
+      "mayCopy": "assets",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "6,000+ Apple symbols; licensed for Apple-platform apps only, not for web or Android."
+    },
+    {
+      "name": "Material Symbols",
+      "section": "kits",
+      "url": "https://fonts.google.com/icons",
+      "license": "site terms",
+      "mayCopy": "assets",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Google's open icon set (Apache-2.0) for Android, web and iOS."
+    },
+    {
+      "name": "Mobbin",
+      "section": "inspiration",
+      "url": "https://mobbin.com/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "The largest library of real app screens and flows, searchable by pattern (paywall, onboarding, settings)."
+    },
+    {
+      "name": "Screenlane",
+      "section": "inspiration",
+      "url": "https://screenlane.com/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Mobile and web UI screens by pattern."
+    },
+    {
+      "name": "Page Flows",
+      "section": "inspiration",
+      "url": "https://pageflows.com/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Recorded user flows (sign-up, checkout) from real apps."
+    },
+    {
+      "name": "Refero",
+      "section": "inspiration",
+      "url": "https://refero.design/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Searchable references of real app and web UI."
+    },
+    {
+      "name": "Spotted in Prod",
+      "section": "inspiration",
+      "url": "https://spottedinprod.com/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Small, clever details from shipped iOS apps."
+    },
+    {
+      "name": "60fps.design",
+      "section": "inspiration",
+      "url": "https://60fps.design/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Mobile app animations and interactions recorded at full frame rate."
+    },
+    {
+      "name": "Apple Design Awards",
+      "section": "inspiration",
+      "url": "https://developer.apple.com/design/awards/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Apple's yearly picks for the best-designed apps."
+    },
+    {
+      "name": "Mockuphone",
+      "section": "mockups",
+      "url": "https://mockuphone.com/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Free device mockups for screenshots."
+    },
+    {
+      "name": "Shots",
+      "section": "mockups",
+      "url": "https://shots.so/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "Beautiful device mockups and social images from screenshots."
+    },
+    {
+      "name": "W3C mobile accessibility",
+      "section": "guidelines",
+      "url": "https://www.w3.org/WAI/standards-guidelines/mobile/",
+      "license": "site terms",
+      "mayCopy": "link",
+      "platforms": [
+        "all"
+      ],
+      "bestFor": "How WCAG applies to phones: touch targets, orientation, gestures."
+    }
+  ]
+}

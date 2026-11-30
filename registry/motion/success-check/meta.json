@@ -1,0 +1,39 @@
+{
+  "id": "success-check",
+  "name": "Animated Checkmark",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "An SVG success tick (or error cross) that draws itself with pathLength after a ring sweep, in the success or destructive token, from 20px inline to a 64px confirmation.",
+  "tags": ["checkmark", "success", "tick", "draw", "svg", "pathLength", "confirmation", "error", "cross"],
+  "useWhen": [
+    "The moment a meaningful task completes: payment received, account verified, upload done (feedback)",
+    "Completing a checklist step, where the small draw rewards the click",
+    "Confirmation screens and dialogs that replace a form after submit"
+  ],
+  "avoidWhen": [
+    "Status columns in tables: use a static icon or badge; dozens of drawing ticks is noise",
+    "Autosave confirmations: a quiet 'Saved' label is enough (see presence-transition)",
+    "Errors that need recovery steps: the cross can accompany them, never replace them"
+  ],
+  "states": ["success", "error", "replay", "inline small", "reduced motion (fade in, no draw)"],
+  "a11y": [
+    "role=img with an aria-label by default; pass label=\"\" to hide it when nearby text already says the outcome",
+    "Colour is reinforced by shape (tick vs cross)",
+    "Reduced motion: no drawing, the finished mark fades in"
+  ],
+  "notes": [
+    "Total time ~0.75s: ring 0.52s, tick starts at 0.38s so they overlap; longer feels like waiting",
+    "The 12% tinted disc keeps it calm; a solid green disc with white tick is louder (fine for a full-screen success)",
+    "Round caps and joins are what make it look drawn rather than stamped",
+    "Do not add confetti or a bounce; the draw is the celebration"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

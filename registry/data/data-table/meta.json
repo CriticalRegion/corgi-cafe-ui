@@ -1,0 +1,47 @@
+{
+  "id": "data-table",
+  "name": "Data Table",
+  "category": "data",
+  "kind": "block",
+  "summary": "A TanStack Table v9 data table with sortable headers, row selection and bulk actions, search, a column visibility menu, a density switch, pagination, and loading, empty and no-results states.",
+  "tags": ["table", "data table", "tanstack", "sorting", "pagination", "row selection", "column visibility", "density", "datagrid", "shadcn"],
+  "useWhen": [
+    "Any list of records people scan, sort and act on: invoices, users, orders, deployments",
+    "Bulk actions on selected rows (export, void, archive)",
+    "Admin and back-office screens where density and column choice matter"
+  ],
+  "avoidWhen": [
+    "Fewer than five rows with no sorting: use a description-list or a plain list",
+    "Hundreds of thousands of rows: add TanStack virtualization on top; this one paginates client-side",
+    "Card-like content with images: use a grid of cards",
+    "Editable spreadsheets: use a dedicated grid library"
+  ],
+  "states": ["default", "hover row", "selected row", "sorted asc/desc", "loading (skeleton rows)", "empty (custom slot)", "no search results", "compact density", "hidden columns"],
+  "a11y": [
+    "Native table with caption, th scope=col, and aria-sort on sortable headers; header cells are real buttons",
+    "Select-all checkbox is indeterminate when partly selected; every row checkbox has a label",
+    "Selection count and page range are in aria-live regions",
+    "Column menu is a Radix dropdown with checkbox items (arrow keys, type-ahead, Escape)",
+    "Skeleton pulse stops under prefers-reduced-motion; table has aria-busy while loading"
+  ],
+  "notes": [
+    "Built on TanStack Table v9 (features are opted in with tableFeatures); copy the features object with the component",
+    "Right-align numbers and money with meta.align and tabular-nums; left-align everything else",
+    "Header band is muted/60 with a hairline: no zebra stripes, hover and selected tints do the work",
+    "Do not add a column for every field: default hidden columns via the Columns menu keep it calm",
+    "Give status columns a fixed-width badge so they line up"
+  ],
+  "tone": "quiet",
+  "themes": ["ledger", "neutral", "civic"],
+  "dependencies": ["@tanstack/react-table", "lucide-react", "radix-ui"],
+  "requires": ["button", "status-badge"],
+  "source": {
+    "kind": "adapted",
+    "name": "TanStack Table + shadcn/ui Data Table",
+    "url": "https://github.com/TanStack/table",
+    "license": "MIT",
+    "author": "Tanner Linsley",
+    "files": ["examples/react/kitchen-sink-shadcn-radix/src/components/data-table/data-table-pagination.tsx", "examples/react/lib-shadcn-radix/src/main.tsx"]
+  },
+  "status": "stable"
+}

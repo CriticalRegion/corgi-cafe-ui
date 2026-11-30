@@ -1,0 +1,41 @@
+{
+  "id": "animated-accordion",
+  "name": "Animated Accordion",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A Radix accordion whose panels animate height to auto (and back) on the motion tokens, with chevron or plus indicators and full keyboard support.",
+  "tags": ["accordion", "height auto", "collapse", "expand", "disclosure", "faq", "radix"],
+  "useWhen": [
+    "FAQ, settings groups or filters where opening a section should push the rest down smoothly instead of jumping (continuity)",
+    "Long forms split into optional sections",
+    "Single or multiple open panels, controlled or uncontrolled"
+  ],
+  "avoidWhen": [
+    "Content the user needs to compare side by side: use tabs or show it all",
+    "One show-more toggle: a Radix Collapsible with the same keyframes is lighter",
+    "Panels with very tall content (several screens): the height animation gets long; skip animation or jump-scroll to the header"
+  ],
+  "states": ["closed", "opening", "open", "closing", "disabled", "single", "multiple", "reduced motion (instant)"],
+  "a11y": [
+    "Radix Accordion: headers are h3 with buttons; aria-expanded and aria-controls are set; panels are labelled regions",
+    "Arrow Up/Down, Home and End move focus between triggers",
+    "Disabled items are skipped and not openable",
+    "Reduced motion: no height animation (CSS media query, motion-reduce and the gallery toggle)"
+  ],
+  "notes": [
+    "Open uses duration-slow on ease-emphasized, close uses duration-base on ease-exit: closing faster feels responsive",
+    "Opacity rides along with height so text never slides in over the border",
+    "The animation lives in accordion.css (keyframes on --radix-accordion-content-height); copy it with index.tsx",
+    "Quiet by design; the only loud move would be bouncing the height, so do not add a spring"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "civic", "ledger"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": [],
+  "source": {
+    "kind": "inspired",
+    "name": "motion-primitives",
+    "url": "https://github.com/ibelick/motion-primitives/blob/main/components/core/accordion.tsx"
+  },
+  "status": "stable"
+}

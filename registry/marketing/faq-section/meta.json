@@ -1,0 +1,43 @@
+{
+  "id": "faq-section",
+  "name": "FAQ section",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "Two-column FAQ with a sticky heading and support card beside a Radix accordion that animates height and goes instant under reduced motion.",
+  "tags": ["faq", "accordion", "questions", "support", "landing", "pricing page"],
+  "useWhen": [
+    "Under pricing, to answer the objections that stop a purchase",
+    "Product pages for shipping, returns and care questions",
+    "Any 3-10 short question-and-answer pairs"
+  ],
+  "avoidWhen": [
+    "Long documentation: link to docs or a help centre",
+    "Settings or forms that disclose fields: use a collapsible or accordion component in the app",
+    "One or two questions: write them as plain text"
+  ],
+  "states": ["single open (collapsible)", "multiple open", "default open item", "with or without contact card", "stacked under md"],
+  "a11y": [
+    "Radix Accordion: buttons inside headings, aria-expanded and aria-controls, Up/Down/Home/End move between questions",
+    "Visible focus outline on each trigger",
+    "Height and icon animations are disabled with motion-reduce"
+  ],
+  "notes": [
+    "Answers carry specifics (90 days, 40%, median reply 4 minutes); vague answers are worse than none",
+    "The contact card turns a dead end into a conversation: keep it",
+    "Plus rotating to an x is the only motion; do not add chevrons and bouncing",
+    "Order questions by what blocks the sale, not alphabetically"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "neutral", "civic"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Tailark",
+    "url": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "author": "Irung",
+    "files": ["registry/bases/base/mist/blocks/faqs/one.tsx"]
+  },
+  "status": "stable"
+}

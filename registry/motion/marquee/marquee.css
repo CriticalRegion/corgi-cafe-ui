@@ -1,0 +1,35 @@
+@keyframes hd-marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+@keyframes hd-marquee-y {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
+.hd-marquee-track {
+  animation: hd-marquee-x var(--duration) linear infinite;
+}
+.hd-marquee[data-vertical] .hd-marquee-track {
+  animation-name: hd-marquee-y;
+}
+.hd-marquee[data-reverse] .hd-marquee-track {
+  animation-direction: reverse;
+}
+.hd-marquee[data-pause-on-hover]:hover .hd-marquee-track,
+.hd-marquee:focus-within .hd-marquee-track,
+.hd-marquee[data-paused] .hd-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hd-marquee-track {
+    animation: none;
+  }
+}

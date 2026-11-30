@@ -1,0 +1,41 @@
+{
+  "id": "page-header",
+  "name": "Page Header",
+  "category": "layout",
+  "kind": "component",
+  "summary": "A page title block with breadcrumb, status meta, description, actions and a tabs slot that sticks and condenses itself when the page scrolls.",
+  "tags": ["page header", "title", "sticky header", "toolbar", "actions", "breadcrumb", "layout"],
+  "useWhen": [
+    "The top of any app page: list, detail or settings",
+    "Pages that need primary actions and tabs to stay reachable while scrolling a long list",
+    "A consistent title, breadcrumb and action pattern across a product"
+  ],
+  "avoidWhen": [
+    "Marketing hero sections: use a hero block",
+    "The global app top bar (logo, search, avatar): use app-shell or top-nav",
+    "Pages shorter than the viewport: leave sticky off"
+  ],
+  "states": ["static", "sticky (not stuck)", "stuck and condensed", "with or without breadcrumb, meta, description, actions, tabs", "wrapping on narrow screens"],
+  "a11y": [
+    "Title is a real h1 (or h2 with the as prop): one h1 per page",
+    "Pass a nav aria-label=Breadcrumb for the breadcrumb and aria-current on the last item",
+    "When the tabs slot holds a tab list, give it an accessible label",
+    "Stuck state is driven by an IntersectionObserver, with no scroll listener and no layout thrash",
+    "Condensing is a 200ms transition that is disabled under prefers-reduced-motion"
+  ],
+  "notes": [
+    "Condensing hides the breadcrumb and description on purpose: a sticky header should be about 56px, not a banner",
+    "Put one primary action last in actions; everything else is outline or ghost",
+    "Set stickyOffset to the height of any fixed global bar above it",
+    "Keep titles specific (Invoices, INV-2041 · Northwind Logistics), not Dashboard or Overview"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "civic"],
+  "dependencies": [],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

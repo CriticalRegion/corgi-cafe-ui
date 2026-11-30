@@ -1,0 +1,41 @@
+{
+  "id": "notification-inbox",
+  "name": "Notification inbox",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "A bell with an unread count that opens a compact inbox popover: all or unread, per-item and mark-all-read, an empty state and polite announcements for new arrivals.",
+  "tags": ["notifications", "inbox", "popover", "bell", "unread", "activity", "header"],
+  "useWhen": [
+    "An app header needs a home for async events: payments, approvals, mentions, failed jobs",
+    "Toasts would be missed or too many; the inbox keeps a durable record",
+    "Users need to triage quickly: mark one read, mark all read, jump to the item"
+  ],
+  "avoidWhen": [
+    "A single transient confirmation: use toast-sonner",
+    "A full activity feed with filters and search: give it its own page and link to it from the footer",
+    "Status that must stay visible (outage, offline): use banner or connection-status"
+  ],
+  "states": ["closed with badge", "open", "all", "unread filter", "empty", "all caught up", "item read", "new arrival"],
+  "a11y": [
+    "Trigger is a button whose aria-label includes the unread count; the visual badge is aria-hidden",
+    "Radix Popover: Escape closes, focus returns to the bell, Tab stays inside while open",
+    "Opens only on user action; a new arrival updates the badge and a role=status region, and never opens the popover or moves focus",
+    "Unread items have a visible dot and a visually hidden 'Unread:' prefix",
+    "Filter buttons use aria-pressed; every action is a native button"
+  ],
+  "notes": [
+    "Keep titles to one line of fact (Payment failed) and use the body for the reason",
+    "The accent dot and a heavier title mark unread; colour alone is not the only cue",
+    "Badge caps at 9+; do not animate it, constant motion in the header trains people to ignore it",
+    "Leave unread handling to your data layer: this component is controlled and holds no server state"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

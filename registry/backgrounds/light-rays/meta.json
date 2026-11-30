@@ -1,0 +1,40 @@
+{
+  "id": "light-rays",
+  "name": "Light Rays",
+  "category": "backgrounds",
+  "kind": "animation",
+  "summary": "Soft, swaying beams of light fanning down from the top of a hero, tinted with the primary token so they work on light and dark themes.",
+  "tags": ["light rays", "beams", "god rays", "spotlight", "hero background", "launch", "glow"],
+  "useWhen": [
+    "A launch or announcement hero that should feel like a reveal",
+    "One featured card such as an annual report or keynote promo"
+  ],
+  "avoidWhen": [
+    "Product UI, dashboards and settings",
+    "A page that already has another animated background",
+    "Dense hero layouts: the rays need empty space above the headline"
+  ],
+  "states": ["swaying", "reduced motion (still rays)"],
+  "a11y": [
+    "aria-hidden and pointer-events-none",
+    "Reduced motion renders the rays still at a fixed strength; no sway, no fade loop"
+  ],
+  "notes": [
+    "Uses normal blending, not screen, so it is visible on light themes; drop intensity to about 0.3 on busy light layouts",
+    "Strongest in dark mode on a near-black background; this is a hero-only piece",
+    "Performance: 5-9 blurred divs animated with transform and opacity via Motion. Compositor-friendly, but large blurs cost GPU fill on 4K screens; lower count or blur on mobile"
+  ],
+  "tone": "expressive",
+  "themes": ["signal", "neutral", "studio"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Magic UI",
+    "url": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "author": "Magic UI",
+    "files": ["apps/www/registry/magicui/light-rays.tsx"]
+  },
+  "status": "stable"
+}

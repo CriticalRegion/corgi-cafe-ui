@@ -1,0 +1,45 @@
+{
+  "id": "file-dropzone",
+  "name": "File Dropzone",
+  "category": "forms",
+  "kind": "component",
+  "summary": "A drag-and-drop zone with a keyboard-reachable browse button, plain-language rejections and a file list showing upload progress, errors, retry and cancel.",
+  "tags": ["file upload", "dropzone", "drag and drop", "upload progress", "attachments", "react-dropzone"],
+  "useWhen": [
+    "Uploading receipts, documents or images where the user wants to see progress and fix failures per file",
+    "Imports with type and size limits that must be explained when violated",
+    "Attachments with a maximum count"
+  ],
+  "avoidWhen": [
+    "A single avatar or logo with cropping: build an image picker",
+    "Tiny forms with one optional file: a native file input is enough",
+    "Uploads that need chunking or resumable logic UI: keep this for presentation and wire your own uploader"
+  ],
+  "states": ["idle", "drag over", "drag reject", "files uploading with progress", "done", "error with retry", "limit reached", "rejected files listed", "disabled"],
+  "a11y": [
+    "The zone is a labelled group; the Browse button is the keyboard and screen reader path (Tab, Enter or Space)",
+    "A real hidden file input is described by the hint and honours accept and multiple",
+    "Rejection messages and external errors render in a polite live region",
+    "Each progress bar is role=progressbar with a name and value; errors are role=alert",
+    "Remove, cancel and retry buttons are named with the file; 40px targets on touch"
+  ],
+  "notes": [
+    "The component renders state only: your onFilesAdded starts the upload and you update progress and status",
+    "Drag-over switches to a solid border and primary tint, and the icon lifts; reject turns destructive",
+    "Rows keep size, name and status on one line so a 6-file list stays calm",
+    "Quiet; do not add confetti on completion, the green Uploaded line is enough"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["react-dropzone", "lucide-react"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "react-dropzone and coss ui (Origin UI) file inputs",
+    "url": "https://github.com/react-dropzone/react-dropzone",
+    "license": "MIT",
+    "author": "Param Aggarwal",
+    "files": ["README.md (useDropzone usage)"]
+  },
+  "status": "stable"
+}

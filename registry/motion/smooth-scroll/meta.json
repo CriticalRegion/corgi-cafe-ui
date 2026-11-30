@@ -1,0 +1,33 @@
+{
+  "id": "smooth-scroll",
+  "name": "Smooth Scroll",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A Lenis provider that eases wheel and trackpad scrolling on long scroll-story pages, keeps native scroll, anchors and keyboard scrolling, and switches itself off for reduced motion and touch.",
+  "tags": ["smooth scroll", "lenis", "scroll", "landing", "scroll story", "inertia", "anchors"],
+  "useWhen": [
+    "A long landing or story page with scroll-linked animation (sticky-story, parallax) that judders with stepped wheel scrolling (continuity)",
+    "Pages that use GSAP ScrollTrigger or Motion scroll values and need a steady scroll position"
+  ],
+  "avoidWhen": [
+    "Apps, dashboards, docs and forms: people want instant scrolling there",
+    "Pages with nested scrolling areas you have not tested",
+    "Touch-first products: it is off on coarse pointers anyway"
+  ],
+  "states": ["on (fine pointer)", "off (touch, reduced motion)", "container mode", "scrollTo via useSmoothScroll"],
+  "a11y": [
+    "Off under prefers-reduced-motion",
+    "Native scrolling stays: keyboard, scrollbar, find-in-page and anchor links keep working"
+  ],
+  "notes": [
+    "Keep lerp around 0.1-0.15; lower feels floaty and laggy",
+    "Wrap the page once, near the root; one instance per scroller",
+    "Use useSmoothScroll().scrollTo for in-page jumps so they ease too"
+  ],
+  "tone": "expressive",
+  "themes": ["atelier", "studio", "neutral"],
+  "dependencies": ["lenis", "motion"],
+  "requires": ["button"],
+  "source": { "kind": "adapted", "name": "Lenis", "url": "https://github.com/darkroomengineering/lenis", "license": "MIT", "author": "darkroom.engineering" },
+  "status": "stable"
+}

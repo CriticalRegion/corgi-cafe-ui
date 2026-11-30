@@ -1,0 +1,44 @@
+{
+  "id": "hero-product-shot",
+  "name": "Hero with product shot",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "Left-aligned hero that leads with one specific claim and shows the real product in a window frame that bleeds off the right edge.",
+  "tags": ["hero", "landing", "screenshot", "product shot", "browser frame", "announcement", "above the fold"],
+  "useWhen": [
+    "A SaaS or tool landing page where the product UI is the best argument",
+    "You have a real screenshot, or can render a small live JSX mock of the key screen",
+    "Launch pages that need an announcement pill and a proof line above the fold"
+  ],
+  "avoidWhen": [
+    "The product is not visual yet: use hero-demo-input or a text-only hero",
+    "Consumer or editorial pages led by photography: use a full-bleed image hero",
+    "Inside the app: this is landing-page chrome only"
+  ],
+  "states": ["with or without announcement", "with or without proof line", "screenshot or live JSX visual", "stacked under 1024px"],
+  "a11y": [
+    "Single h1; the announcement is a real link",
+    "ScreenshotFrame is a <figure> with aria-label for JSX mocks; pass alt on an <img>",
+    "Window chrome dots and URL bar are aria-hidden",
+    "Arrow nudge respects reduced motion"
+  ],
+  "notes": [
+    "The claim is specific (three days, not ten); write numbers and outcomes, never 'Supercharge your workflow'",
+    "Copy column is 5/12 and the frame 7/12 then runs past the container: that bleed is what keeps it from looking templated",
+    "Do not add a gradient backdrop or glow behind the frame; shadow-overlay is enough",
+    "Gets loud if the mock is busy: show one screen, 5-7 rows, one coloured status"
+  ],
+  "tone": "expressive",
+  "themes": ["atelier", "ledger", "neutral"],
+  "dependencies": ["lucide-react"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Tailark",
+    "url": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "author": "Irung",
+    "files": ["registry/bases/base/mist/blocks/hero-section/five.tsx"]
+  },
+  "status": "stable"
+}

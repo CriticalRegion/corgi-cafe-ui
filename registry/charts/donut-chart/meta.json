@@ -1,0 +1,44 @@
+{
+  "id": "donut-chart",
+  "name": "Donut Chart with Legend",
+  "category": "charts",
+  "kind": "component",
+  "summary": "A donut with the total in the centre and a legend table of name, share and value that highlights the matching slice on hover or focus.",
+  "tags": ["donut", "pie", "share", "breakdown", "legend", "composition", "recharts", "tremor"],
+  "useWhen": [
+    "Showing how one total splits into three to six parts (spend by service, tickets by status)",
+    "A dashboard card where the exact values also need to be readable, not only the shapes",
+    "Two-slice outcomes such as pass versus fail, with semantic colours"
+  ],
+  "avoidWhen": [
+    "More than six categories or tiny slices: use bar-list or bar-chart",
+    "Comparing values precisely across groups: use bar-chart",
+    "Showing progress toward a target: use progress-meter"
+  ],
+  "states": ["default", "slice or row highlighted (hover and focus)", "loading", "empty"],
+  "a11y": [
+    "The legend is the primary reading: every slice appears as text with value and share",
+    "Legend rows are focusable and highlight their slice on focus, not only on hover",
+    "Auto sr-only summary names the total and the largest share, plus a View data table",
+    "Slice highlight transition is opacity only; Recharts animation is disabled under reduced motion"
+  ],
+  "notes": [
+    "A 68% inner radius keeps the ring thin and leaves room for the number",
+    "Slices are separated by a card-coloured stroke, not white, so dark mode stays clean",
+    "Colours repeat after five: if you have more categories, group the tail into 'Other'",
+    "Order slices from largest to smallest and start the biggest at 12 o'clock"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["motion", "recharts"],
+  "requires": ["chart-container"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui charts + Tremor Raw DonutChart",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/charts/chart-pie-donut-text.tsx"]
+  },
+  "status": "stable"
+}

@@ -1,0 +1,41 @@
+/* hover-card motion: a short fade and scale that travels 6px away from the anchor. Reduced motion
+   removes the travel and scale and keeps the fade. */
+[data-slot="hover-card-content"] {
+  --hover-card-x: 0px;
+  --hover-card-y: 0px;
+  --hover-card-scale: 0.96;
+}
+[data-slot="hover-card-content"][data-side="top"] { --hover-card-y: 6px; }
+[data-slot="hover-card-content"][data-side="bottom"] { --hover-card-y: -6px; }
+[data-slot="hover-card-content"][data-side="left"] { --hover-card-x: 6px; }
+[data-slot="hover-card-content"][data-side="right"] { --hover-card-x: -6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="hover-card-content"] { --hover-card-x: 0px !important; --hover-card-y: 0px !important; --hover-card-scale: 1 !important; }
+}
+:root[data-reduced-motion] :is([data-slot="hover-card-content"]) {
+  --hover-card-x: 0px !important;
+  --hover-card-y: 0px !important;
+  --hover-card-scale: 1 !important;
+}
+
+@keyframes hover-card-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--hover-card-x), var(--hover-card-y)) scale(var(--hover-card-scale));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+@keyframes hover-card-out {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(var(--hover-card-scale));
+  }
+}

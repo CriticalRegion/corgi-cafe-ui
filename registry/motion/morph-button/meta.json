@@ -1,0 +1,40 @@
+{
+  "id": "morph-button",
+  "name": "Morph Button",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A button that morphs through idle, loading, success and error: width springs to each label, the label slides vertically and colour follows the outcome, with a useMorphStatus hook to drive it.",
+  "tags": ["button", "loading", "success", "error", "state", "morph", "async", "submit", "copy"],
+  "useWhen": [
+    "An async action whose result the user waits for at the button they pressed: send, sync, save, copy (feedback in place)",
+    "Short outcomes that need no further reading ('Sent', 'Copied')"
+  ],
+  "avoidWhen": [
+    "Failures that need explanation or recovery steps: show an inline alert or field error and keep the button idle",
+    "Form submits that navigate away on success: a plain loading button is enough",
+    "Toolbars where width changes would shift neighbours: give it a fixed width or use an icon swap"
+  ],
+  "states": ["idle", "loading (aria-busy, clicks ignored)", "success", "error", "disabled", "reduced motion (crossfade, no resize)"],
+  "a11y": [
+    "aria-busy while loading; clicks are ignored rather than disabling, so focus is not lost",
+    "aria-live=polite on the button so the outcome label is announced",
+    "Icons are aria-hidden; the label always carries the meaning (colour is never the only signal)",
+    "Reduced motion: no width spring or slide, the label crossfades"
+  ],
+  "notes": [
+    "Success and error labels should be specific ('Sent to Priya', 'Xero is unreachable'), never just a tick",
+    "spring.snappy on width: a bouncy width looks like a toy",
+    "Reset to idle after ~2s; leaving it green forever hides whether it can be pressed again",
+    "Gets loud with blur + colour + width all at once on a large button; use size sm for inline actions"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "studio"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "inspired",
+    "name": "Magic UI",
+    "url": "https://github.com/magicuidesign/magicui/blob/main/apps/www/registry/magicui/animated-subscribe-button.tsx"
+  },
+  "status": "stable"
+}

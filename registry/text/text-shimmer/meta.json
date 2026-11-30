@@ -1,0 +1,42 @@
+{
+  "id": "text-shimmer",
+  "name": "Text Shimmer",
+  "category": "text",
+  "kind": "animation",
+  "summary": "A light band sweeping across muted text to show that work is in progress, coloured entirely by tokens and announced as a polite status.",
+  "tags": ["shimmer", "loading text", "thinking", "ai", "status", "skeleton text", "shine"],
+  "useWhen": [
+    "An AI 'Thinking…' or 'Searching 12 sources…' label",
+    "The current step in a multi-step agent or import progress list",
+    "A loading label where a spinner alone feels too mechanical"
+  ],
+  "avoidWhen": [
+    "Content that has loaded: settle to plain text",
+    "Several shimmering labels at once: only the active one should move",
+    "Placeholder blocks for content shape: use a skeleton"
+  ],
+  "states": ["loading (sweeping)", "reduced motion (static muted text)"],
+  "a11y": [
+    "role=status with aria-live=polite by default, so the label is announced once; set status={false} for decorative use",
+    "Reduced motion: no sweep, plain muted text",
+    "Contrast: base is muted-foreground, which passes on background in every theme"
+  ],
+  "notes": [
+    "Base is muted-foreground and the band is foreground: it reads in both modes with no extra colours",
+    "Never put it on a gradient or coloured text; the effect is the contrast between two greys",
+    "1.5-2s per sweep for small labels, 3s for display sizes"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "studio", "ledger"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "motion-primitives",
+    "url": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "author": "ibelick",
+    "files": ["components/core/text-shimmer.tsx"]
+  },
+  "status": "stable"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "variant-picker",
+  "name": "Variant picker",
+  "category": "commerce",
+  "kind": "component",
+  "summary": "Size, colour and other option pickers where earlier options constrain later ones: unavailable values strike through, impossible choices clear, and low stock is flagged.",
+  "tags": [
+    "variants",
+    "size picker",
+    "colour swatches",
+    "options",
+    "pdp",
+    "out of stock",
+    "ecommerce"
+  ],
+  "useWhen": [
+    "Product detail pages with one to three options (colour, size, material)",
+    "Any choice where some combinations are unavailable",
+    "Feeding the selected variant to an add-to-bag button and price"
+  ],
+  "avoidWhen": [
+    "More than ~10 values for an option: use a select",
+    "Choices that are not product variants (shipping speed, plan): use a radio card group",
+    "Filters on a collection page: use checkboxes, since several values can apply"
+  ],
+  "states": [
+    "selected",
+    "unavailable (struck through, disabled)",
+    "nothing selected",
+    "swatch or text values",
+    "low stock note",
+    "controlled or uncontrolled",
+    "option aside slot (size guide)"
+  ],
+  "a11y": [
+    "Each option is a Radix RadioGroup labelled by its name: one tab stop, arrow keys move between values",
+    "Sold-out values are disabled and named '<value>, sold out'",
+    "Swatches carry the colour name as the accessible label",
+    "Selected value is printed beside the option name; low stock uses role=status"
+  ],
+  "notes": [
+    "Availability logic is the valuable part: keep isAvailable/findVariant even if you restyle",
+    "Options are hierarchical (colour before size), so switching colour is never blocked by the current size",
+    "Selected text values invert (foreground fill) rather than using the brand colour",
+    "Never hide sold-out values; striking them through tells shoppers the size exists",
+    "Swatch colours are catalogue data (fixed hex), not theme tokens, so a colour named Oat looks like oat in every theme"
+  ],
+  "tone": "quiet",
+  "themes": [
+    "atelier",
+    "neutral",
+    "studio"
+  ],
+  "dependencies": [
+    "radix-ui"
+  ],
+  "requires": [
+    "button"
+  ],
+  "source": {
+    "kind": "adapted",
+    "name": "Next.js Commerce",
+    "url": "https://github.com/vercel/commerce",
+    "license": "MIT",
+    "author": "Vercel, Inc.",
+    "files": [
+      "components/product/variant-selector.tsx"
+    ]
+  },
+  "status": "stable"
+}

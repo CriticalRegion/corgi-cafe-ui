@@ -1,0 +1,43 @@
+{
+  "id": "stagger-group",
+  "name": "Stagger Group",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "Wraps a list or grid so its children enter in a short, capped cascade, with four restrained presets and a replay key.",
+  "tags": ["stagger", "list", "grid", "entrance", "cascade", "animated group", "variants"],
+  "useWhen": [
+    "A list or grid arrives as a batch after a fetch, so the eye can follow it filling in (continuity)",
+    "Empty-to-filled moments where the new items are the point of the screen",
+    "Re-running after a filter or refetch via replayKey, so the user sees that the results changed"
+  ],
+  "avoidWhen": [
+    "Data that updates every few seconds (live tables, chat): items should just appear, or use filter-grid's FLIP layout",
+    "Long feeds with infinite scroll: stagger only the first page, never each page",
+    "Single elements: use presence-transition or in-view-reveal"
+  ],
+  "states": ["hidden", "visible", "replay", "empty (render your empty state instead of the group)", "reduced motion"],
+  "a11y": [
+    "Reduced motion: plain 150ms fade, no stagger and no travel",
+    "Renders semantic ul/li when as='ul' and itemAs='li'",
+    "Content is in the DOM from the first frame, so screen readers read it immediately"
+  ],
+  "notes": [
+    "Keep stagger at 30-60ms; the maxStagger cap (0.4s total) is the one thing not to remove",
+    "slide uses an 8px rise; bigger travel starts to look like a landing page",
+    "blur-slide is the most expressive preset; reserve it for marketing grids",
+    "Gets loud when every list on a page staggers: pick the one list the user is waiting for"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "studio"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "motion-primitives",
+    "url": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "author": "ibelick",
+    "files": ["components/core/animated-group.tsx"]
+  },
+  "status": "stable"
+}

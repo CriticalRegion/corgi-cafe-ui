@@ -1,0 +1,43 @@
+{
+  "id": "tool-call",
+  "name": "Tool Call Card",
+  "category": "ai",
+  "kind": "component",
+  "summary": "A collapsible card for one agent tool call with token-coloured Preparing, Running, Done, Failed and Cancelled states, a one-line input summary, duration, and JSON input and output panes.",
+  "tags": ["tool call", "function call", "agent", "mcp", "tool use", "status", "json", "llm"],
+  "useWhen": [
+    "Showing each tool or function call an agent makes inside the transcript",
+    "Debuggable agents where people need to see arguments and raw results",
+    "Failed calls that need the error and a retry next to them"
+  ],
+  "avoidWhen": [
+    "The call needs a human decision before it runs: use tool-approval",
+    "Many small steps where the overall progress matters more than payloads: use agent-plan",
+    "End users who never need raw JSON: summarise the result in prose instead"
+  ],
+  "states": ["pending (preparing)", "running", "done (with duration)", "error (opens by default)", "cancelled", "collapsed", "expanded", "no payload (not expandable)"],
+  "a11y": [
+    "Header is the Radix Collapsible trigger (button, aria-expanded); disabled when there is nothing to expand",
+    "Body is inert and aria-hidden while closed",
+    "Completion and failure are announced through a polite status",
+    "Status is text plus icon, never colour alone; spinners stop under reduced motion"
+  ],
+  "notes": [
+    "Status colours are the soft semantic tokens (info, success, destructive), small and pill-shaped; the card itself stays neutral",
+    "The header carries a monospace summary of the first argument so a collapsed list still says what happened",
+    "Keep payload panes capped (max-h-64) so one large result doesn't swallow the thread"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "neutral", "signal"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/tool.tsx"]
+  },
+  "status": "stable"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "sheet",
+  "name": "Sheet",
+  "category": "overlays",
+  "kind": "component",
+  "summary": "An edge-anchored panel for side tasks and record details, with a sticky header and footer around a scrolling body and a slide that gives way to a fade under reduced motion.",
+  "tags": ["sheet", "side panel", "slide-over", "drawer", "mobile menu", "radix", "shadcn"],
+  "useWhen": [
+    "A record's detail or edit form that should keep the list visible behind it",
+    "Filters, settings or a mobile navigation menu",
+    "Any task that is bigger than a popover but should not feel like a full dialog"
+  ],
+  "avoidWhen": [
+    "A short confirmation: use alert-dialog",
+    "Swipe-to-dismiss on phones: use drawer (vaul) for a draggable bottom sheet",
+    "Persistent side content that should not block the page: use a resizable pane or an in-page column"
+  ],
+  "states": ["closed", "open", "side: right, left, top, bottom", "scrolling body", "close button hover and focus-visible"],
+  "a11y": [
+    "role=dialog, modal: focus is trapped, the page behind is inert and scroll-locked",
+    "Focus moves into the sheet on open and returns to the trigger on close; Escape and scrim click close it",
+    "Title and description are wired by Radix; keep a SheetTitle in every sheet (sr-only if needed)",
+    "Reduced motion removes the slide and keeps a short fade"
+  ],
+  "notes": [
+    "Right for detail, left for navigation, bottom only for short touch actions",
+    "Put the primary action in SheetFooter so it never scrolls away",
+    "Keep width modest (max-w-md); wide sheets should be pages",
+    "sheet.css holds the keyframes; copy it with index.tsx"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic", "studio"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/sheet.tsx"]
+  },
+  "status": "stable"
+}

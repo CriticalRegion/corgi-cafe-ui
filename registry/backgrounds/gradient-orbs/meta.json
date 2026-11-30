@@ -1,0 +1,64 @@
+{
+  "id": "gradient-orbs",
+  "name": "Gradient Orbs",
+  "category": "backgrounds",
+  "kind": "animation",
+  "summary": "Soft blurred orbs in theme tokens (primary, chart-2, chart-3) drifting slowly behind a hero, forming a subtle mesh gradient that every theme recolours.",
+  "tags": [
+    "mesh gradient",
+    "blurred orbs",
+    "blob",
+    "aurora",
+    "glow",
+    "hero background",
+    "gradient"
+  ],
+  "useWhen": [
+    "A landing-page hero that needs warmth without an image",
+    "A single featured pricing or signup card (one colour, still)",
+    "Behind a short announcement section"
+  ],
+  "avoidWhen": [
+    "App chrome, dashboards or anything users work in",
+    "Pages that already use another animated background",
+    "When the theme's chart colours clash with the brand: pass colors explicitly"
+  ],
+  "states": [
+    "drifting",
+    "still (animate=false)",
+    "reduced motion (still)"
+  ],
+  "a11y": [
+    "aria-hidden and pointer-events-none",
+    "Reduced motion holds the orbs still",
+    "Low intensity keeps text contrast close to the plain background"
+  ],
+  "notes": [
+    "Defaults avoid the generic purple-to-pink: they follow the theme's primary and chart tokens",
+    "Keep intensity at 0.25-0.4; higher turns the hero into a lava lamp",
+    "Pair with noise-texture at about 0.06 opacity to kill colour banding",
+    "Performance: three or four large blurred layers moved with transforms; compositor-only after first paint, but blur on big layers costs GPU memory. One per page"
+  ],
+  "tone": "expressive",
+  "themes": [
+    "atelier",
+    "studio",
+    "neutral"
+  ],
+  "dependencies": [
+    "motion"
+  ],
+  "requires": [
+    "button",
+    "noise-texture"
+  ],
+  "source": {
+    "kind": "inspired",
+    "name": "Animata",
+    "url": "https://github.com/codse/animata",
+    "files": [
+      "animata/background/blurry-blob.tsx"
+    ]
+  },
+  "status": "stable"
+}

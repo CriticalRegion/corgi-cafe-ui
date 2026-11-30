@@ -1,0 +1,42 @@
+{
+  "id": "text-loop",
+  "name": "Text Loop",
+  "category": "text",
+  "kind": "animation",
+  "summary": "Rotates a word or chip in place inside a sentence, reserving the widest item's width so the line never reflows, and pausing on hover or focus.",
+  "tags": ["rotating words", "word rotate", "text loop", "headline", "cycle", "flip words", "hero"],
+  "useWhen": [
+    "A hero headline with one swappable noun (Payments for marketplaces / SaaS / clinics)",
+    "A small inline hint that cycles through a few sources or examples",
+    "Cycling short chips or badges in a fixed slot"
+  ],
+  "avoidWhen": [
+    "Information people must not miss: it is only on screen a third of the time",
+    "Typing feel wanted: use typewriter",
+    "More than five items or items longer than about three words"
+  ],
+  "states": ["rotating", "paused (hover, focus or trigger=false)", "reduced motion (first item, no loop)"],
+  "a11y": [
+    "Screen readers hear one stable sentence with every option (sr-only), not a chattering live region",
+    "Pauses while hovered or focused",
+    "Reduced motion holds the first item and stops the loop"
+  ],
+  "notes": [
+    "The reserved width is what keeps centred headlines calm; keep reserveWidth on unless the word ends a left-aligned line",
+    "Colour the rotating word with text-primary, never a gradient",
+    "2-3s per item; faster turns it into a slot machine"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "atelier", "studio"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "motion-primitives",
+    "url": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "author": "ibelick",
+    "files": ["components/core/text-loop.tsx"]
+  },
+  "status": "stable"
+}

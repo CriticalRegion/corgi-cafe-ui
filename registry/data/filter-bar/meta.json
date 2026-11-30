@@ -1,0 +1,40 @@
+{
+  "id": "filter-bar",
+  "name": "Filter Bar",
+  "category": "data",
+  "kind": "component",
+  "summary": "A controlled filter bar with an Add filter menu, removable Field: value chips, Clear all and a live result count.",
+  "tags": ["filter", "chips", "filter bar", "facets", "query", "faceted search", "tags"],
+  "useWhen": [
+    "Narrowing a table or list by a few categorical fields: status, owner, region",
+    "Showing which filters are active, so a short list is never a mystery",
+    "Pair it with data-table or bar-list on dashboards"
+  ],
+  "avoidWhen": [
+    "Free-text search only: use a search input",
+    "Ranges and dates: add a date range or slider control; this bar is for pick-one-from-a-list fields",
+    "Many multi-select facets with counts: build a faceted sidebar"
+  ],
+  "states": ["no filters", "filters active", "filtered to zero results", "disabled", "menu open", "chip focus"],
+  "a11y": [
+    "Add filter is a Radix dropdown menu: arrow keys, type-ahead, right arrow opens a field's options, Escape closes",
+    "Selected option is a checkbox item with a check mark and menu semantics",
+    "Each chip's remove button says what it removes: 'Remove filter Status: Overdue'",
+    "Result count is a status region so changes are announced politely"
+  ],
+  "notes": [
+    "Chips are bordered cards with a muted field name and a bold value: they read as sentence fragments",
+    "The Add filter button is dashed to read as an affordance, not an active filter",
+    "One value per field keeps the model simple; extend ActiveFilter to string[] for multi-select",
+    "State is yours: keep filters in the URL query string so views can be shared"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": [],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "marker-highlight",
+  "name": "Marker Highlight",
+  "category": "text",
+  "kind": "animation",
+  "summary": "A highlighter-pen sweep behind an inline phrase, drawn left to right in the theme's highlight colour when it scrolls into view, wrapping cleanly across lines.",
+  "tags": ["highlight", "marker", "underline", "emphasis", "annotate", "mark", "hero", "pen"],
+  "useWhen": [
+    "Emphasising the one number or phrase in a hero or testimonial that carries the argument",
+    "Highlighting key terms in a document on demand (trigger=manual)",
+    "A thick underline accent for a metric in a case-study sentence"
+  ],
+  "avoidWhen": [
+    "Search-result match highlighting in large lists: use a plain <mark> with bg-highlight",
+    "More than two highlights per paragraph; emphasis stops meaning anything",
+    "Hand-drawn circle or box annotations: this only draws straight strokes"
+  ],
+  "states": ["waiting for view", "drawing", "drawn", "erased (manual, active=false)", "reduced motion (drawn instantly)"],
+  "a11y": [
+    "Renders a semantic <mark>, so assistive tech can report highlighted text",
+    "Text colour is inherited; the default --highlight token is tuned for contrast with foreground in light and dark",
+    "Reduced motion shows the final highlight with no sweep"
+  ],
+  "notes": [
+    "box-decoration-break: clone gives every wrapped line its own rounded stroke; keep it",
+    "Uses --highlight, a soft yellow in light and a deep ochre in dark, never the primary colour",
+    "Stagger with delay when there are two; three or more reads as a colouring book"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "neutral", "civic"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design",
+    "url": "https://github.com/magicuidesign/magicui"
+  },
+  "status": "stable"
+}

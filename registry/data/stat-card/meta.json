@@ -1,0 +1,41 @@
+{
+  "id": "stat-card",
+  "name": "Stat Card",
+  "category": "data",
+  "kind": "component",
+  "summary": "A KPI card with a large tabular value, a delta chip that reads as words as well as colour, the comparison period, and a slot for a sparkline.",
+  "tags": ["stat", "kpi", "metric", "card", "delta", "comparison", "dashboard", "tremor"],
+  "useWhen": [
+    "Headline numbers at the top of a dashboard: revenue, latency, active users",
+    "A metric that needs context: change versus a period, a target, a trend",
+    "Cost and latency style metrics, where a rise is bad (invert)"
+  ],
+  "avoidWhen": [
+    "Showing the whole series: use area-chart",
+    "A raw list of numbers: use description-list or data-table",
+    "More than six cards in a row: pick the three that matter"
+  ],
+  "states": ["default", "delta up good", "delta up bad (invert)", "flat", "with trend slot", "with footnote", "loading"],
+  "a11y": [
+    "Delta chip includes sr-only 'Up', 'Down' or 'Unchanged' so direction is not only an arrow and a colour",
+    "Loading is role=status with an accessible name; the card has aria-busy",
+    "Skeleton pulse stops under prefers-reduced-motion",
+    "Label is plain text, value is real text (not an image or canvas) so it can be selected and read"
+  ],
+  "notes": [
+    "The number is the hero: display font, tabular figures, no decoration",
+    "Always state what the delta compares against; a bare '+10.9%' is not information",
+    "Good and bad are decided by invert, never by sign alone",
+    "Put the sparkline in the trend slot at about 96x40; bigger starts competing with the number"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal"],
+  "dependencies": ["lucide-react"],
+  "requires": ["sparkline"],
+  "source": {
+    "kind": "inspired",
+    "name": "Tremor Blocks KPI Cards",
+    "url": "https://blocks.tremor.so/blocks/kpi-cards"
+  },
+  "status": "stable"
+}

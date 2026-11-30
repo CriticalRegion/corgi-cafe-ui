@@ -1,0 +1,46 @@
+{
+  "id": "dropdown-menu",
+  "name": "Dropdown Menu",
+  "category": "overlays",
+  "kind": "component",
+  "summary": "A full action menu with arrow-key navigation, typeahead, submenus, shortcuts, checkbox and radio items and a destructive variant.",
+  "tags": ["dropdown", "menu", "actions", "context", "overlay", "radix", "shadcn"],
+  "useWhen": [
+    "A list of actions on a row, toolbar or avatar: download, duplicate, sign out",
+    "View options with checkbox or radio items that should stay open while toggling",
+    "A menu with grouped sections, keyboard shortcuts or a submenu"
+  ],
+  "avoidWhen": [
+    "Choosing a form value: use a select or combobox",
+    "Mixed content such as inputs or buttons inside: use popover",
+    "A single primary action: show a button; menus hide actions",
+    "Fuzzy search across many commands: use command-palette"
+  ],
+  "states": ["closed", "open", "item focused", "item disabled", "destructive item", "checked and radio items", "submenu open"],
+  "a11y": [
+    "role=menu with menuitem, menuitemcheckbox and menuitemradio roles",
+    "Arrow keys move, Home and End jump, typeahead matches labels, Right and Left open and close submenus",
+    "Enter or Space activates; Escape closes and returns focus to the trigger",
+    "Icon-only triggers need an aria-label; disabled items are skipped by Radix but still announced",
+    "Reduced motion removes the travel and scale and keeps a short fade"
+  ],
+  "notes": [
+    "Order by frequency, put the destructive item last behind a separator",
+    "Shortcuts are hints only: wire the real key handlers in your app",
+    "Icons should be consistent: all items have one or none",
+    "dropdown-menu.css holds the keyframes; copy it with index.tsx"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "atelier"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/dropdown-menu.tsx"]
+  },
+  "status": "stable"
+}

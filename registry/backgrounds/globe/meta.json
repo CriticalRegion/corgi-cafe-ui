@@ -1,0 +1,41 @@
+{
+  "id": "globe",
+  "name": "Globe",
+  "category": "backgrounds",
+  "kind": "animation",
+  "summary": "A WebGL dotted globe (cobe) that spins slowly, takes markers and arcs in the primary token, follows light and dark themes, and can be dragged or rotated with arrow keys.",
+  "tags": ["globe", "cobe", "webgl", "world map", "global", "markers", "arcs", "3d", "hero"],
+  "useWhen": [
+    "A 'we work everywhere' section: payout corridors, data regions, offices",
+    "A large, half-cropped globe rising behind a hero headline"
+  ],
+  "avoidWhen": [
+    "Precise geography or data people must read: use a real map",
+    "Small sizes under about 240px, where the dots turn to mush",
+    "Pages that already run another WebGL or canvas effect"
+  ],
+  "states": ["spinning", "dragging", "paused (off-screen or tab hidden)", "reduced motion (still, drag and arrows still work)", "theme change (recoloured)", "no WebGL (blank, cobe fails soft)"],
+  "a11y": [
+    "Decorative by default (aria-hidden); pass label to make it role=img with a description, focusable, and rotatable with Left/Right arrows",
+    "Pointer capture makes drag work for mouse, pen and touch; touch-pan-y keeps vertical page scroll",
+    "Reduced motion stops the idle spin"
+  ],
+  "notes": [
+    "Colours come from tokens at runtime (muted-foreground land, primary markers, background glow), so every theme recolours it",
+    "Pass stable markers and arcs arrays; a new array each render rebuilds the globe",
+    "Performance: one WebGL context, instanced draw of about 16,000 map dots per frame at display refresh. Low GPU cost on laptops, noticeable on low-end phones; lower mapSamples to 8,000 there. The loop stops when off-screen. Adds cobe (about 5KB gzip)"
+  ],
+  "tone": "expressive",
+  "themes": ["neutral", "ledger", "signal"],
+  "dependencies": ["cobe", "motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Magic UI",
+    "url": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "author": "Magic UI",
+    "files": ["apps/www/registry/magicui/globe.tsx"]
+  },
+  "status": "stable"
+}

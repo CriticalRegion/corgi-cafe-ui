@@ -1,0 +1,43 @@
+{
+  "id": "product-gallery",
+  "name": "Product gallery",
+  "category": "commerce",
+  "kind": "component",
+  "summary": "Product detail image gallery with a cross-fading stage, previous/next pill, counter, keyboard navigation and thumbnails beside or below.",
+  "tags": ["gallery", "product images", "carousel", "thumbnails", "pdp", "ecommerce"],
+  "useWhen": [
+    "The left half of a product detail page",
+    "3-8 photos of one product: angles, close-ups, in context",
+    "Syncing the image with a selected colour variant (controlled index)"
+  ],
+  "avoidWhen": [
+    "Hero or marketing carousels with copy: use a marketing slider",
+    "Dozens of images or user uploads: use a lightbox grid",
+    "Catalogue grids: use product-card"
+  ],
+  "states": ["multiple images", "single image (no controls)", "empty", "side or below thumbnails", "controlled or uncontrolled index", "reduced motion (instant swap)"],
+  "a11y": [
+    "Stage is a focusable region (aria-roledescription carousel) with Left/Right/Home/End",
+    "Prev/next buttons have labels; the counter is aria-live polite",
+    "Thumbnails are buttons labelled 'Image 2 of 4: alt' with aria-current on the active one",
+    "Main image keeps the real alt text; thumbnails are decorative inside labelled buttons"
+  ],
+  "notes": [
+    "No autoplay, no slide travel: a short cross-fade keeps attention on the product",
+    "Shoot or crop all images to the same aspect so the stage never jumps",
+    "Next.js Commerce stores the index in ?image=; do that via index/onIndexChange if you want shareable URLs"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "neutral", "studio"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Next.js Commerce",
+    "url": "https://github.com/vercel/commerce",
+    "license": "MIT",
+    "author": "Vercel, Inc.",
+    "files": ["components/product/gallery.tsx"]
+  },
+  "status": "stable"
+}

@@ -1,0 +1,1944 @@
+{
+  "$comment": "Source of truth for docs/INTERACTION_SOURCES.md. Edit features by hand, then run npm run interaction-sources. Repo numbers come from --refresh.",
+  "checked": "2026-11-30",
+  "legend": {
+    "yes": "Permissive licence (MIT, Apache-2.0, ISC, BSD, Unlicense, CC0): may be copied into the registry or a project with attribution.",
+    "verify": "No licence file or custom terms: read the repo before copying; install as a package only if its package.json licence allows.",
+    "no": "GPL family: don't copy into a closed project.",
+    "link": "A site or reference: learn from it, follow its own terms."
+  },
+  "categories": {
+    "cursor": {
+      "title": "Cursor effects and followers",
+      "intro": "What the pointer looks like and what follows it. Desktop only (pointer: fine); never hide the real cursor where people need precision."
+    },
+    "hover": {
+      "title": "Hover and pointer reactions",
+      "intro": "Things that react when the pointer is near or over them."
+    },
+    "click": {
+      "title": "Click and success moments",
+      "intro": "Small rewards for an action. Rare, and only for actions that matter."
+    },
+    "scroll": {
+      "title": "Scroll",
+      "intro": "Motion driven by scrolling."
+    },
+    "page": {
+      "title": "Page and view transitions",
+      "intro": "Continuity between pages and states."
+    },
+    "text": {
+      "title": "Text effects",
+      "intro": "Type that moves, decodes, glitches or draws."
+    },
+    "sound": {
+      "title": "Sound and haptics",
+      "intro": "Interface sounds and vibration. Always off by default or user-toggleable, and quiet."
+    },
+    "egg": {
+      "title": "Easter eggs and secrets",
+      "intro": "Hidden delights for people who poke around."
+    },
+    "pets": {
+      "title": "Pets, characters and companions",
+      "intro": "Something alive on the page."
+    },
+    "ambient": {
+      "title": "Ambient and seasonal",
+      "intro": "Background life: snow, fireworks, particles, weather."
+    },
+    "toys": {
+      "title": "Toys and physics",
+      "intro": "Things to fling, drag, draw on or play with."
+    },
+    "theme": {
+      "title": "Theme switching",
+      "intro": "Light and dark toggles that are a moment in themselves."
+    },
+    "presence": {
+      "title": "Presence and multiplayer",
+      "intro": "Other people on the page with you."
+    }
+  },
+  "sites": {
+    "https://magicui.design/": {
+      "name": "Magic UI",
+      "about": "MIT component library with Pointer, Smooth Cursor, Cool Mode (click particles), Confetti and Particles."
+    },
+    "https://ui.aceternity.com/": {
+      "name": "Aceternity UI",
+      "about": "Spotlight, glowing cards and cursor effects. Custom licence: rebuild, don't copy."
+    },
+    "https://gsap.com/docs/v3/Plugins/ScrollTrigger/": {
+      "name": "GSAP ScrollTrigger",
+      "about": "The standard for pinned and horizontal scroll sections; free, including commercially."
+    },
+    "https://developer.mozilla.org/en-US/docs/Web/API/console/log_static": {
+      "name": "MDN console.log",
+      "about": "Style console messages with %c for DevTools easter eggs."
+    },
+    "https://codepen.io/": {
+      "name": "CodePen",
+      "about": "The biggest pile of niche effects; public Pens are MIT-licensed by default."
+    },
+    "https://uiverse.io/": {
+      "name": "Uiverse",
+      "about": "Thousands of community buttons, toggles, loaders and checkboxes in HTML and CSS, MIT."
+    },
+    "https://tympanus.net/codrops/": {
+      "name": "Codrops",
+      "about": "Tutorials and demos for nearly every effect here (image trails, distortions, cursors, transitions)."
+    },
+    "https://www.reactbits.dev/": {
+      "name": "React Bits",
+      "about": "Cursor effects (Splash, Blob, Ghost, Target), click spark, image trail, text effects. MIT + Commons Clause: free to use, not to resell."
+    },
+    "https://animata.design/": {
+      "name": "Animata",
+      "about": "Hand-crafted interaction animations (cursors, cards, text) for React and Tailwind."
+    },
+    "https://freefrontend.com/": {
+      "name": "Free Frontend",
+      "about": "Curated CodePen collections by effect: cursors, buttons, hovers, glitch, text."
+    },
+    "https://animista.net/": {
+      "name": "Animista",
+      "about": "CSS animation playground with shake, wobble, jello and entrances; generated CSS is free to use."
+    },
+    "https://microinteractions.dev/": {
+      "name": "microinteractions.dev",
+      "about": "Microinteractions in slow motion, with timing and Tailwind code."
+    }
+  },
+  "features": [
+    {
+      "id": "custom-cursor",
+      "category": "cursor",
+      "name": "Custom cursor (dot and ring)",
+      "what": "Replaces the arrow with a dot and a lagging ring that grows over links and shows labels like 'View' or 'Drag'.",
+      "useWhen": "Portfolio and agency sites where the cursor is part of the brand",
+      "avoidWhen": "Apps, forms and anything people click quickly",
+      "reducedMotion": "Show the native cursor",
+      "sources": [
+        {
+          "name": "mouse-follower",
+          "repo": "Cuberto/mouse-follower",
+          "url": "https://github.com/Cuberto/mouse-follower",
+          "stars": 823,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-08-31",
+          "archived": false
+        },
+        {
+          "name": "react-creative-cursor",
+          "repo": "ehsan-shv/react-creative-cursor",
+          "url": "https://github.com/ehsan-shv/react-creative-cursor",
+          "stars": 78,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2022-07-04",
+          "archived": false
+        },
+        {
+          "name": "custom-cursor-react",
+          "repo": "ajmnz/custom-cursor-react",
+          "url": "https://github.com/ajmnz/custom-cursor-react",
+          "stars": 61,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2021-08-25",
+          "archived": false
+        },
+        {
+          "name": "CursorX-Interactive-Cursor-Effects",
+          "repo": "Felix-au/CursorX-Interactive-Cursor-Effects",
+          "url": "https://github.com/Felix-au/CursorX-Interactive-Cursor-Effects",
+          "stars": 121,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-08-05",
+          "archived": false
+        },
+        {
+          "name": "React Bits",
+          "url": "https://www.reactbits.dev/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "cursor-trail",
+      "category": "cursor",
+      "name": "Cursor trail",
+      "what": "A ribbon, dots or sparkles follow the pointer and fade.",
+      "useWhen": "Playful personal sites, games, retro themes",
+      "avoidWhen": "Productivity UI; long trails that obscure content",
+      "reducedMotion": "No trail",
+      "sources": [
+        {
+          "name": "cursor-effects",
+          "repo": "tholman/cursor-effects",
+          "url": "https://github.com/tholman/cursor-effects",
+          "stars": 4103,
+          "license": "none",
+          "mayCopy": "verify",
+          "pushed": "2026-02-26",
+          "archived": false
+        },
+        {
+          "name": "ba-click-fx",
+          "repo": "CialloKing/ba-click-fx",
+          "url": "https://github.com/CialloKing/ba-click-fx",
+          "stars": 215,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-29",
+          "archived": false
+        },
+        {
+          "name": "CursorX-Interactive-Cursor-Effects",
+          "repo": "Felix-au/CursorX-Interactive-Cursor-Effects",
+          "url": "https://github.com/Felix-au/CursorX-Interactive-Cursor-Effects",
+          "stars": 121,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-08-05",
+          "archived": false
+        },
+        {
+          "name": "ui-fx-kit",
+          "repo": "pptt3300/ui-fx-kit",
+          "url": "https://github.com/pptt3300/ui-fx-kit",
+          "stars": 49,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-03-23",
+          "archived": false
+        },
+        {
+          "name": "Free Frontend",
+          "url": "https://freefrontend.com/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "retro-cursor-effects",
+      "category": "cursor",
+      "name": "90s cursor effects (fairy dust, emoji, bubbles, snowflakes)",
+      "what": "Old-school GeoCities effects rebuilt with modern JS: fairy dust, emoji rain from the pointer, rainbow, clock, text that follows.",
+      "useWhen": "Nostalgic, joke and personal sites; a hidden mode",
+      "avoidWhen": "Anything that needs to be taken seriously",
+      "reducedMotion": "Off",
+      "sources": [
+        {
+          "name": "cursor-effects",
+          "repo": "tholman/cursor-effects",
+          "url": "https://github.com/tholman/cursor-effects",
+          "stars": 4103,
+          "license": "none",
+          "mayCopy": "verify",
+          "pushed": "2026-02-26",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "fluid-cursor",
+      "category": "cursor",
+      "name": "Fluid simulation under the cursor",
+      "what": "The pointer stirs a WebGL fluid of ink-like colour.",
+      "useWhen": "One creative-studio or music hero",
+      "avoidWhen": "Behind text; low-end phones",
+      "reducedMotion": "Static gradient",
+      "sources": [
+        {
+          "name": "WebGL-Fluid-Simulation",
+          "repo": "PavelDoGreat/WebGL-Fluid-Simulation",
+          "url": "https://github.com/PavelDoGreat/WebGL-Fluid-Simulation",
+          "stars": 16971,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2024-11-12",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "image-trail",
+      "category": "cursor",
+      "name": "Image trail",
+      "what": "Moving the mouse leaves a stream of images that pop in and fade (fashion and photography sites).",
+      "useWhen": "Photographers, galleries, fashion launches",
+      "avoidWhen": "Slow connections: preload a few small images",
+      "reducedMotion": "Show a static grid",
+      "sources": [
+        {
+          "name": "ImageTrailEffects",
+          "repo": "codrops/ImageTrailEffects",
+          "url": "https://github.com/codrops/ImageTrailEffects",
+          "stars": 230,
+          "license": "none",
+          "mayCopy": "verify",
+          "pushed": "2019-08-07",
+          "archived": false
+        },
+        {
+          "name": "Codrops",
+          "url": "https://tympanus.net/codrops/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "cursor-spotlight",
+      "category": "cursor",
+      "name": "Spotlight that follows the cursor",
+      "what": "A soft radial light follows the pointer, revealing a grid, a border glow or hidden content.",
+      "useWhen": "Dark landing pages and card grids",
+      "avoidWhen": "Light themes where the glow fails contrast",
+      "reducedMotion": "Static glow",
+      "sources": [
+        {
+          "name": "Magic UI",
+          "url": "https://magicui.design/",
+          "license": "site terms",
+          "mayCopy": "link"
+        },
+        {
+          "name": "Aceternity UI",
+          "url": "https://ui.aceternity.com/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "face-follows-cursor",
+      "category": "cursor",
+      "name": "Face or eyes that follow the pointer",
+      "what": "A photo or drawn face turns to look at the cursor (Creepyface), or googly eyes track it.",
+      "useWhen": "About pages, 404 pages, team photos",
+      "avoidWhen": "More than one per page",
+      "reducedMotion": "Face looks straight ahead",
+      "sources": [
+        {
+          "name": "creepyface",
+          "repo": "4lejandrito/creepyface",
+          "url": "https://github.com/4lejandrito/creepyface",
+          "stars": 490,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-02-03",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "magnetic",
+      "category": "hover",
+      "name": "Magnetic buttons",
+      "what": "Buttons lean toward the pointer and snap back when it leaves.",
+      "useWhen": "A primary call to action on a landing page",
+      "avoidWhen": "Dense UI; every button on the page",
+      "reducedMotion": "Still",
+      "registry": "magnetic",
+      "sources": [
+        {
+          "name": "Kinesis.js",
+          "repo": "amineyarman/Kinesis.js",
+          "url": "https://github.com/amineyarman/Kinesis.js",
+          "stars": 241,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-10-06",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "tilt",
+      "category": "hover",
+      "name": "3D tilt and glare",
+      "what": "Cards tilt toward the pointer with a moving glare, like a holographic trading card.",
+      "useWhen": "Product, pricing or collectible cards",
+      "avoidWhen": "Cards with long text; touch devices (use gyro or nothing)",
+      "reducedMotion": "Flat",
+      "registry": "tilt-card",
+      "sources": [
+        {
+          "name": "vanilla-tilt.js",
+          "repo": "micku7zu/vanilla-tilt.js",
+          "url": "https://github.com/micku7zu/vanilla-tilt.js",
+          "stars": 4009,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2024-03-01",
+          "archived": false
+        },
+        {
+          "name": "react-parallax-tilt",
+          "repo": "mkosir/react-parallax-tilt",
+          "url": "https://github.com/mkosir/react-parallax-tilt",
+          "stars": 1085,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-29",
+          "archived": false
+        },
+        {
+          "name": "hover-tilt",
+          "repo": "simeydotme/hover-tilt",
+          "url": "https://github.com/simeydotme/hover-tilt",
+          "stars": 172,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-06-15",
+          "archived": false
+        },
+        {
+          "name": "atropos",
+          "repo": "nolimits4web/atropos",
+          "url": "https://github.com/nolimits4web/atropos",
+          "stars": 3616,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-10-06",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "hover-distortion",
+      "category": "hover",
+      "name": "WebGL hover distortion",
+      "what": "Images ripple, liquify or dissolve into the next image on hover using displacement maps.",
+      "useWhen": "Portfolio grids and fashion lookbooks",
+      "avoidWhen": "Product photos people need to inspect",
+      "reducedMotion": "Plain cross-fade",
+      "sources": [
+        {
+          "name": "hover-effect",
+          "repo": "robin-dela/hover-effect",
+          "url": "https://github.com/robin-dela/hover-effect",
+          "stars": 1882,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2023-06-27",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "ripple",
+      "category": "hover",
+      "name": "Material ripple",
+      "what": "A circle spreads from where you pressed.",
+      "useWhen": "Touch-first apps and buttons that need press feedback",
+      "avoidWhen": "Desktop-only marketing",
+      "reducedMotion": "Instant highlight",
+      "sources": [
+        {
+          "name": "ripplet.js",
+          "repo": "luncheon/ripplet.js",
+          "url": "https://github.com/luncheon/ripplet.js",
+          "stars": 88,
+          "license": "WTFPL",
+          "mayCopy": "verify",
+          "pushed": "2021-05-17",
+          "archived": false
+        },
+        {
+          "name": "v-wave",
+          "repo": "justintaddei/v-wave",
+          "url": "https://github.com/justintaddei/v-wave",
+          "stars": 413,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-06",
+          "archived": false
+        },
+        {
+          "name": "Ripple-without-JS",
+          "repo": "Kvaibhav01/Ripple-without-JS",
+          "url": "https://github.com/Kvaibhav01/Ripple-without-JS",
+          "stars": 55,
+          "license": "Unlicense",
+          "mayCopy": "yes",
+          "pushed": "2020-05-25",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "kinetic-hover",
+      "category": "hover",
+      "name": "Parallax, drag and magnet on any element (CSS)",
+      "what": "Declarative tilt, parallax, magnetic and drag effects with data attributes.",
+      "useWhen": "Quick interactive hero art",
+      "avoidWhen": "Many effects at once",
+      "reducedMotion": "Still",
+      "sources": [
+        {
+          "name": "Kinesis.js",
+          "repo": "amineyarman/Kinesis.js",
+          "url": "https://github.com/amineyarman/Kinesis.js",
+          "stars": 241,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-10-06",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "click-spark",
+      "category": "click",
+      "name": "Click sparks",
+      "what": "Little lines burst from every click, like a spark.",
+      "useWhen": "Playful sites, games, a single delightful button",
+      "avoidWhen": "Every click in an app",
+      "reducedMotion": "No sparks",
+      "sources": [
+        {
+          "name": "click-spark",
+          "repo": "hexagoncircle/click-spark",
+          "url": "https://github.com/hexagoncircle/click-spark",
+          "stars": 122,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2024-07-28",
+          "archived": false
+        },
+        {
+          "name": "ba-click-fx",
+          "repo": "CialloKing/ba-click-fx",
+          "url": "https://github.com/CialloKing/ba-click-fx",
+          "stars": 215,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-29",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "confetti",
+      "category": "click",
+      "name": "Confetti and emoji bursts",
+      "what": "Confetti, emoji or sparkles burst from the element you clicked.",
+      "useWhen": "Rare milestones: first order, launch, streak",
+      "avoidWhen": "Routine success (saved, sent)",
+      "reducedMotion": "No particles; keep the success text",
+      "registry": "celebration-burst",
+      "sources": [
+        {
+          "name": "canvas-confetti",
+          "repo": "catdad/canvas-confetti",
+          "url": "https://github.com/catdad/canvas-confetti",
+          "stars": 12876,
+          "license": "ISC",
+          "mayCopy": "yes",
+          "pushed": "2025-10-25",
+          "archived": false
+        },
+        {
+          "name": "js-confetti",
+          "repo": "loonywizard/js-confetti",
+          "url": "https://github.com/loonywizard/js-confetti",
+          "stars": 1296,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2025-09-02",
+          "archived": false
+        },
+        {
+          "name": "party-js",
+          "repo": "yiliansource/party-js",
+          "url": "https://github.com/yiliansource/party-js",
+          "stars": 1024,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-23",
+          "archived": false
+        },
+        {
+          "name": "emoji-blast",
+          "repo": "JoshuaKGoldberg/emoji-blast",
+          "url": "https://github.com/JoshuaKGoldberg/emoji-blast",
+          "stars": 337,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-29",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "rewards",
+      "category": "click",
+      "name": "Reward animations (balloons, emoji, confetti on a like)",
+      "what": "A like or upvote releases balloons, emoji or confetti from the button.",
+      "useWhen": "Social and community actions",
+      "avoidWhen": "Destructive or serious actions",
+      "reducedMotion": "Count change only",
+      "sources": [
+        {
+          "name": "react-rewards",
+          "repo": "thedevelobear/react-rewards",
+          "url": "https://github.com/thedevelobear/react-rewards",
+          "stars": 1686,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-03",
+          "archived": false
+        },
+        {
+          "name": "vue-rewards",
+          "repo": "HamadaFMahdi/vue-rewards",
+          "url": "https://github.com/HamadaFMahdi/vue-rewards",
+          "stars": 113,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2025-10-25",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "fireworks",
+      "category": "click",
+      "name": "Fireworks",
+      "what": "Canvas fireworks launched on load, click or a milestone.",
+      "useWhen": "New Year, launches, game wins",
+      "avoidWhen": "Behind content people read",
+      "reducedMotion": "Off",
+      "sources": [
+        {
+          "name": "fireworks-js",
+          "repo": "crashmax-dev/fireworks-js",
+          "url": "https://github.com/crashmax-dev/fireworks-js",
+          "stars": 1385,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2024-07-16",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "success-morph",
+      "category": "click",
+      "name": "Button that morphs to loading and success",
+      "what": "The button becomes a spinner, then a tick, without moving the layout.",
+      "useWhen": "Forms and payments",
+      "avoidWhen": "Buttons that navigate away immediately",
+      "reducedMotion": "Text change",
+      "registry": "morph-button",
+      "sources": []
+    },
+    {
+      "id": "smooth-scroll",
+      "category": "scroll",
+      "name": "Smooth scrolling",
+      "what": "Eased wheel scrolling for scroll-story pages.",
+      "useWhen": "Long scroll-driven landing pages",
+      "avoidWhen": "Apps, docs and touch devices",
+      "reducedMotion": "Native scrolling",
+      "registry": "smooth-scroll",
+      "sources": [
+        {
+          "name": "lenis",
+          "repo": "darkroomengineering/lenis",
+          "url": "https://github.com/darkroomengineering/lenis",
+          "stars": 17548,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-27",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "scroll-reveal",
+      "category": "scroll",
+      "name": "Reveal on scroll",
+      "what": "Sections fade and rise in as you reach them.",
+      "useWhen": "Story and marketing pages",
+      "avoidWhen": "App screens",
+      "reducedMotion": "Content visible",
+      "registry": "scroll-driven-reveal",
+      "sources": []
+    },
+    {
+      "id": "scroll-progress",
+      "category": "scroll",
+      "name": "Reading progress bar",
+      "what": "A thin bar shows how far through the page you are.",
+      "useWhen": "Long articles and docs",
+      "avoidWhen": "Short pages",
+      "reducedMotion": "Still updates, no easing",
+      "registry": "scroll-progress",
+      "sources": []
+    },
+    {
+      "id": "sticky-story",
+      "category": "scroll",
+      "name": "Scrollytelling",
+      "what": "Text steps scroll past a sticky visual that changes per step.",
+      "useWhen": "Explaining a product or process",
+      "avoidWhen": "Inside apps",
+      "reducedMotion": "Instant swaps",
+      "registry": "sticky-story",
+      "sources": []
+    },
+    {
+      "id": "horizontal-scroll",
+      "category": "scroll",
+      "name": "Horizontal scroll section",
+      "what": "Vertical scrolling moves a row of panels sideways.",
+      "useWhen": "Galleries, timelines, case studies",
+      "avoidWhen": "Primary navigation; it hides content from keyboard users unless done carefully",
+      "reducedMotion": "Plain vertical stack",
+      "sources": [
+        {
+          "name": "GSAP ScrollTrigger",
+          "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "view-transitions",
+      "category": "page",
+      "name": "View transitions between pages",
+      "what": "The browser morphs shared elements (a card into its detail page) using the View Transitions API.",
+      "useWhen": "Lists that open detail pages, galleries, multi-page sites",
+      "avoidWhen": "Every element at once; it gets chaotic",
+      "reducedMotion": "Instant change",
+      "registry": "route-transition",
+      "sources": [
+        {
+          "name": "next-view-transitions",
+          "repo": "shuding/next-view-transitions",
+          "url": "https://github.com/shuding/next-view-transitions",
+          "stars": 2379,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-03-06",
+          "archived": false
+        },
+        {
+          "name": "view-transitions-toolkit",
+          "repo": "GoogleChromeLabs/view-transitions-toolkit",
+          "url": "https://github.com/GoogleChromeLabs/view-transitions-toolkit",
+          "stars": 193,
+          "license": "Apache-2.0",
+          "mayCopy": "yes",
+          "pushed": "2026-06-10",
+          "archived": false
+        },
+        {
+          "name": "astro-vtbot",
+          "repo": "martrapp/astro-vtbot",
+          "url": "https://github.com/martrapp/astro-vtbot",
+          "stars": 366,
+          "license": "ISC",
+          "mayCopy": "yes",
+          "pushed": "2026-09-09",
+          "archived": false
+        },
+        {
+          "name": "sveltekit-view-transition",
+          "repo": "paoloricciuti/sveltekit-view-transition",
+          "url": "https://github.com/paoloricciuti/sveltekit-view-transition",
+          "stars": 189,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-02",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "page-transitions",
+      "category": "page",
+      "name": "Animated page transitions (wipes, curtains)",
+      "what": "A curtain, wipe or fade covers the page between navigations.",
+      "useWhen": "Agency and portfolio sites",
+      "avoidWhen": "Apps where speed matters more than flair",
+      "reducedMotion": "Instant navigation",
+      "sources": [
+        {
+          "name": "barba",
+          "repo": "barbajs/barba",
+          "url": "https://github.com/barbajs/barba",
+          "stars": 13015,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2024-12-02",
+          "archived": false
+        },
+        {
+          "name": "swup",
+          "repo": "swup/swup",
+          "url": "https://github.com/swup/swup",
+          "stars": 5258,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-03",
+          "archived": false
+        },
+        {
+          "name": "ssgoi",
+          "repo": "meursyphus/ssgoi",
+          "url": "https://github.com/meursyphus/ssgoi",
+          "stars": 1020,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-16",
+          "archived": false
+        },
+        {
+          "name": "interlude",
+          "repo": "codrops/interlude",
+          "url": "https://github.com/codrops/interlude",
+          "stars": 64,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-04",
+          "archived": false
+        },
+        {
+          "name": "next-transition-router",
+          "repo": "ismamz/next-transition-router",
+          "url": "https://github.com/ismamz/next-transition-router",
+          "stars": 370,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-10-07",
+          "archived": false
+        },
+        {
+          "name": "routeveil",
+          "repo": "milkevich/routeveil",
+          "url": "https://github.com/milkevich/routeveil",
+          "stars": 73,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-08-09",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "retro-page-transitions",
+      "category": "page",
+      "name": "Internet Explorer page transitions",
+      "what": "IE's 1990s page-transition filters, rebuilt with View Transitions.",
+      "useWhen": "Joke and nostalgic sites",
+      "avoidWhen": "Anything else",
+      "reducedMotion": "Instant",
+      "sources": [
+        {
+          "name": "ie-page-transitions",
+          "repo": "bramus/ie-page-transitions",
+          "url": "https://github.com/bramus/ie-page-transitions",
+          "stars": 39,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-10-07",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "text-scramble",
+      "category": "text",
+      "name": "Text scramble and decode",
+      "what": "Letters cycle through random characters before settling, like a decoder.",
+      "useWhen": "Tech and security headlines, hover labels",
+      "avoidWhen": "Body text",
+      "reducedMotion": "Show final text",
+      "registry": "text-scramble",
+      "sources": [
+        {
+          "name": "baffle",
+          "repo": "camwiegert/baffle",
+          "url": "https://github.com/camwiegert/baffle",
+          "stars": 1747,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2017-08-28",
+          "archived": true
+        }
+      ]
+    },
+    {
+      "id": "glitch",
+      "category": "text",
+      "name": "Glitch effect",
+      "what": "Text or images jitter with RGB splits and slices.",
+      "useWhen": "Cyberpunk, games, errors as a joke",
+      "avoidWhen": "Accessibility-sensitive audiences; it can trigger discomfort",
+      "reducedMotion": "Static",
+      "sources": [
+        {
+          "name": "powerglitch",
+          "repo": "7PH/powerglitch",
+          "url": "https://github.com/7PH/powerglitch",
+          "stars": 1498,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-01-20",
+          "archived": false
+        },
+        {
+          "name": "react-powerglitch",
+          "repo": "7PH/react-powerglitch",
+          "url": "https://github.com/7PH/react-powerglitch",
+          "stars": 164,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2025-01-16",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "split-text",
+      "category": "text",
+      "name": "Split text animation",
+      "what": "Headlines animate per word or letter.",
+      "useWhen": "One hero headline",
+      "avoidWhen": "Long copy",
+      "reducedMotion": "Whole line fades",
+      "registry": "text-effect",
+      "sources": [
+        {
+          "name": "Splitting",
+          "repo": "shshaw/Splitting",
+          "url": "https://github.com/shshaw/Splitting",
+          "stars": 1758,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2024-06-19",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "hand-drawn-annotation",
+      "category": "text",
+      "name": "Hand-drawn highlights and circles",
+      "what": "Rough, sketchy underlines, circles and boxes drawn around words.",
+      "useWhen": "Pointing at the one thing that matters on a landing page",
+      "avoidWhen": "More than two per screen",
+      "reducedMotion": "Drawn instantly",
+      "registry": "marker-highlight",
+      "sources": [
+        {
+          "name": "rough-notation",
+          "repo": "rough-stuff/rough-notation",
+          "url": "https://github.com/rough-stuff/rough-notation",
+          "stars": 9770,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2024-03-18",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "handwriting",
+      "category": "text",
+      "name": "Handwriting",
+      "what": "A word or signature writes itself.",
+      "useWhen": "Signatures and one brand word",
+      "avoidWhen": "More than a few words",
+      "reducedMotion": "Fades in",
+      "registry": "handwriting-text",
+      "sources": []
+    },
+    {
+      "id": "typewriter",
+      "category": "text",
+      "name": "Typewriter",
+      "what": "Text types out with a cursor.",
+      "useWhen": "Terminal-style heroes, chat demos",
+      "avoidWhen": "Content people must read quickly",
+      "reducedMotion": "Full text",
+      "registry": "typewriter",
+      "sources": []
+    },
+    {
+      "id": "ui-sounds",
+      "category": "sound",
+      "name": "Interface sounds",
+      "what": "Short clicks, pops and chimes on interactions, synthesised in the browser or from small files.",
+      "useWhen": "Games, toys, creative tools; behind a sound toggle",
+      "avoidWhen": "On by default in work tools",
+      "reducedMotion": "Unaffected (sound), but respect a mute toggle",
+      "sources": [
+        {
+          "name": "use-sound",
+          "repo": "joshwcomeau/use-sound",
+          "url": "https://github.com/joshwcomeau/use-sound",
+          "stars": 3163,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2025-06-10",
+          "archived": false
+        },
+        {
+          "name": "react-sounds",
+          "repo": "e3ntity/react-sounds",
+          "url": "https://github.com/e3ntity/react-sounds",
+          "stars": 278,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-24",
+          "archived": false
+        },
+        {
+          "name": "foley",
+          "repo": "eakbulut/foley",
+          "url": "https://github.com/eakbulut/foley",
+          "stars": 124,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-10-29",
+          "archived": false
+        },
+        {
+          "name": "procedural-sounds",
+          "repo": "m1ckc3s/procedural-sounds",
+          "url": "https://github.com/m1ckc3s/procedural-sounds",
+          "stars": 215,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-08-18",
+          "archived": false
+        },
+        {
+          "name": "bencho",
+          "repo": "cabralorenzo/bencho",
+          "url": "https://github.com/cabralorenzo/bencho",
+          "stars": 170,
+          "license": "custom",
+          "mayCopy": "verify",
+          "pushed": "2026-11-26",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "sfx-generator",
+      "category": "sound",
+      "name": "Tiny generated sound effects",
+      "what": "Retro game sounds from a few numbers (ZzFX is under 1 KB).",
+      "useWhen": "Games and playful sites that want sound without files",
+      "avoidWhen": "Anything formal",
+      "reducedMotion": "Unaffected",
+      "sources": [
+        {
+          "name": "ZzFX",
+          "repo": "KilledByAPixel/ZzFX",
+          "url": "https://github.com/KilledByAPixel/ZzFX",
+          "stars": 817,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-03",
+          "archived": false
+        },
+        {
+          "name": "jsfx",
+          "repo": "loov/jsfx",
+          "url": "https://github.com/loov/jsfx",
+          "stars": 587,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2017-05-13",
+          "archived": false
+        },
+        {
+          "name": "bfxr2",
+          "repo": "increpare/bfxr2",
+          "url": "https://github.com/increpare/bfxr2",
+          "stars": 361,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-18",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "audio-engine",
+      "category": "sound",
+      "name": "Audio playback engine",
+      "what": "Reliable cross-browser playback, sprites and spatial audio.",
+      "useWhen": "Sites with several sounds or music",
+      "avoidWhen": "One click sound (use-sound is enough)",
+      "reducedMotion": "Unaffected",
+      "sources": [
+        {
+          "name": "howler.js",
+          "repo": "goldfire/howler.js",
+          "url": "https://github.com/goldfire/howler.js",
+          "stars": 25473,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2025-11-23",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "haptics",
+      "category": "sound",
+      "name": "Haptic feedback on the web",
+      "what": "A short vibration on success or error (Android Vibration API; iOS Safari via a switch-input trick).",
+      "useWhen": "Mobile web apps and games",
+      "avoidWhen": "Desktop; frequent buzzing",
+      "reducedMotion": "Unaffected, but keep it optional",
+      "sources": [
+        {
+          "name": "ios-haptics",
+          "repo": "tijnjh/ios-haptics",
+          "url": "https://github.com/tijnjh/ios-haptics",
+          "stars": 146,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-10-25",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "konami",
+      "category": "egg",
+      "name": "Konami code",
+      "what": "Up up down down left right left right B A unlocks something.",
+      "useWhen": "Developer and game sites; hidden modes",
+      "avoidWhen": "Unlocking anything essential",
+      "reducedMotion": "Unaffected",
+      "sources": [
+        {
+          "name": "konami-js",
+          "repo": "georgemandis/konami-js",
+          "url": "https://github.com/georgemandis/konami-js",
+          "stars": 967,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2025-07-14",
+          "archived": false
+        },
+        {
+          "name": "react-konami-code",
+          "repo": "vmarchesin/react-konami-code",
+          "url": "https://github.com/vmarchesin/react-konami-code",
+          "stars": 65,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2022-05-21",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "easter-egg-keys",
+      "category": "egg",
+      "name": "Key-sequence easter eggs",
+      "what": "Any typed word or sequence triggers a surprise.",
+      "useWhen": "Hidden jokes for curious visitors",
+      "avoidWhen": "Stealing common shortcuts",
+      "reducedMotion": "Unaffected",
+      "sources": [
+        {
+          "name": "egg.js",
+          "repo": "mikeflynn/egg.js",
+          "url": "https://github.com/mikeflynn/egg.js",
+          "stars": 1561,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2022-02-26",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "offline-game",
+      "category": "egg",
+      "name": "A game on the 404 or offline page",
+      "what": "Chrome's T-Rex runner or a small game where an error would be.",
+      "useWhen": "404 and offline pages",
+      "avoidWhen": "Pages people need to get past fast",
+      "reducedMotion": "Game paused until started",
+      "sources": [
+        {
+          "name": "t-rex-runner",
+          "repo": "wayou/t-rex-runner",
+          "url": "https://github.com/wayou/t-rex-runner",
+          "stars": 2203,
+          "license": "BSD-3-Clause",
+          "mayCopy": "yes",
+          "pushed": "2024-07-28",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "console-message",
+      "category": "egg",
+      "name": "Console message and ASCII art",
+      "what": "A note, a job ad or ASCII art for people who open DevTools.",
+      "useWhen": "Developer audiences and hiring",
+      "avoidWhen": "-",
+      "reducedMotion": "-",
+      "sources": [
+        {
+          "name": "MDN console.log",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/console/log_static",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "oneko",
+      "category": "pets",
+      "name": "A cat that chases your cursor (oneko)",
+      "what": "The classic Neko cat runs after the pointer, sleeps when it stops and scratches when idle.",
+      "useWhen": "Personal sites, playful products, a hidden mode",
+      "avoidWhen": "Professional sites (unless it's hidden)",
+      "reducedMotion": "Cat sits still",
+      "sources": [
+        {
+          "name": "oneko.js",
+          "repo": "adryd325/oneko.js",
+          "url": "https://github.com/adryd325/oneko.js",
+          "stars": 1357,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-12",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "desktop-pet",
+      "category": "pets",
+      "name": "Desktop pets and companions",
+      "what": "An animated character lives on screen and reacts to what you do (a Bongo Cat that types with you).",
+      "useWhen": "Inspiration for an on-page mascot",
+      "avoidWhen": "These are desktop apps, not web components",
+      "reducedMotion": "-",
+      "sources": [
+        {
+          "name": "BongoCat",
+          "repo": "ayangweb/BongoCat",
+          "url": "https://github.com/ayangweb/BongoCat",
+          "stars": 24957,
+          "license": "Apache-2.0",
+          "mayCopy": "yes",
+          "pushed": "2026-10-28",
+          "archived": false
+        },
+        {
+          "name": "openpets",
+          "repo": "OpenPetsHQ/openpets",
+          "url": "https://github.com/OpenPetsHQ/openpets",
+          "stars": 1419,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-23",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "mascot",
+      "category": "pets",
+      "name": "Interactive mascot",
+      "what": "A character with states (idle, thinking, happy) driven by app state.",
+      "useWhen": "Onboarding, empty states, AI assistants",
+      "avoidWhen": "Getting in the way of the task",
+      "reducedMotion": "Static pose",
+      "registry": "rive-player",
+      "sources": [
+        {
+          "name": "aora-bot",
+          "repo": "sam70361/aora-bot",
+          "url": "https://github.com/sam70361/aora-bot",
+          "stars": 700,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-25",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "snow",
+      "category": "ambient",
+      "name": "Snowfall",
+      "what": "Gentle snow over the page.",
+      "useWhen": "Seasonal campaigns, a December toggle",
+      "avoidWhen": "All year",
+      "reducedMotion": "Off",
+      "sources": [
+        {
+          "name": "react-snowfall",
+          "repo": "cahilfoley/react-snowfall",
+          "url": "https://github.com/cahilfoley/react-snowfall",
+          "stars": 606,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2025-12-01",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "particles",
+      "category": "ambient",
+      "name": "Interactive particles",
+      "what": "Particles drift and react to the pointer (links, repulse, bubbles).",
+      "useWhen": "One hero background",
+      "avoidWhen": "Behind text; mobile battery",
+      "reducedMotion": "Static",
+      "registry": "particles",
+      "sources": [
+        {
+          "name": "tsparticles",
+          "repo": "tsparticles/tsparticles",
+          "url": "https://github.com/tsparticles/tsparticles",
+          "stars": 9139,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-30",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "ambient-glow",
+      "category": "ambient",
+      "name": "Animated grid, beams and orbs",
+      "what": "Flickering grids, border beams and floating gradient orbs.",
+      "useWhen": "Dark heroes and featured cards",
+      "avoidWhen": "Everywhere at once",
+      "reducedMotion": "Still frame",
+      "registry": "flickering-grid",
+      "sources": []
+    },
+    {
+      "id": "physics",
+      "category": "toys",
+      "name": "Physics playground",
+      "what": "Drop elements under gravity and let people fling them (logos, tags, letters).",
+      "useWhen": "A playful footer or 404 page",
+      "avoidWhen": "Content people need to read in place",
+      "reducedMotion": "Static layout",
+      "sources": [
+        {
+          "name": "matter-js",
+          "repo": "liabru/matter-js",
+          "url": "https://github.com/liabru/matter-js",
+          "stars": 18703,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-09-30",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "blob",
+      "category": "toys",
+      "name": "Morphing blobs",
+      "what": "Organic SVG blobs that morph between random shapes.",
+      "useWhen": "Soft backgrounds and avatars",
+      "avoidWhen": "Data UI",
+      "reducedMotion": "Still shape",
+      "sources": [
+        {
+          "name": "blobs",
+          "repo": "g-harel/blobs",
+          "url": "https://github.com/g-harel/blobs",
+          "stars": 157,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2023-10-01",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "draw-on-page",
+      "category": "toys",
+      "name": "Let visitors draw on the page",
+      "what": "The cursor leaves ink that fades; a sketchy canvas over the site.",
+      "useWhen": "Creative portfolios",
+      "avoidWhen": "Pages with forms",
+      "reducedMotion": "Off",
+      "sources": [
+        {
+          "name": "CodePen",
+          "url": "https://codepen.io/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "fidget",
+      "category": "toys",
+      "name": "Fidget controls",
+      "what": "Satisfying toggles, sliders and buttons that squish and spring.",
+      "useWhen": "Toy sections and settings pages",
+      "avoidWhen": "Serious workflows",
+      "reducedMotion": "Plain controls",
+      "sources": [
+        {
+          "name": "microkit",
+          "repo": "henriquegpb/microkit",
+          "url": "https://github.com/henriquegpb/microkit",
+          "stars": 121,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-14",
+          "archived": false
+        },
+        {
+          "name": "Uiverse",
+          "url": "https://uiverse.io/",
+          "license": "site terms",
+          "mayCopy": "link"
+        },
+        {
+          "name": "Animata",
+          "url": "https://animata.design/",
+          "license": "site terms",
+          "mayCopy": "link"
+        },
+        {
+          "name": "microinteractions.dev",
+          "url": "https://microinteractions.dev/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "theme-reveal",
+      "category": "theme",
+      "name": "Circular reveal when switching theme",
+      "what": "The new theme spreads in a circle from the toggle (View Transitions).",
+      "useWhen": "Any site with a theme toggle",
+      "avoidWhen": "-",
+      "reducedMotion": "Instant switch",
+      "sources": [
+        {
+          "name": "theme-toggle-effect",
+          "repo": "rudrodip/theme-toggle-effect",
+          "url": "https://github.com/rudrodip/theme-toggle-effect",
+          "stars": 816,
+          "license": "none",
+          "mayCopy": "verify",
+          "pushed": "2025-10-07",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "theme-toggle-icons",
+      "category": "theme",
+      "name": "Animated theme toggle icons",
+      "what": "The sun morphs into a moon (and back).",
+      "useWhen": "Theme toggles",
+      "avoidWhen": "-",
+      "reducedMotion": "Swap icons",
+      "sources": [
+        {
+          "name": "theme-toggles",
+          "repo": "AlfieJones/theme-toggles",
+          "url": "https://github.com/AlfieJones/theme-toggles",
+          "stars": 834,
+          "license": "none",
+          "mayCopy": "verify",
+          "pushed": "2026-09-23",
+          "archived": false
+        },
+        {
+          "name": "dark-mode-toggle",
+          "repo": "GoogleChromeLabs/dark-mode-toggle",
+          "url": "https://github.com/GoogleChromeLabs/dark-mode-toggle",
+          "stars": 1229,
+          "license": "Apache-2.0",
+          "mayCopy": "yes",
+          "pushed": "2026-11-12",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "multiplayer-cursors",
+      "category": "presence",
+      "name": "Live cursors",
+      "what": "Other visitors' cursors move smoothly across the page, with names.",
+      "useWhen": "Collaborative apps and launch pages",
+      "avoidWhen": "Single-user tools",
+      "reducedMotion": "Cursors jump instead of easing",
+      "sources": [
+        {
+          "name": "perfect-cursors",
+          "repo": "steveruizok/perfect-cursors",
+          "url": "https://github.com/steveruizok/perfect-cursors",
+          "stars": 710,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2022-01-08",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "cursor-chat",
+      "category": "presence",
+      "name": "Cursor chat",
+      "what": "Press / and type a message that floats beside your cursor, Figma style.",
+      "useWhen": "Launch pages and live events",
+      "avoidWhen": "Unmoderated public sites",
+      "reducedMotion": "Unaffected",
+      "sources": [
+        {
+          "name": "cursor-chat",
+          "repo": "jackyzha0/cursor-chat",
+          "url": "https://github.com/jackyzha0/cursor-chat",
+          "stars": 244,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2023-08-27",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "split-flap",
+      "category": "text",
+      "name": "Split-flap departure board",
+      "what": "Letters flip through the alphabet like an old airport board.",
+      "useWhen": "Departure times, launch countdowns, scoreboards",
+      "avoidWhen": "Long text",
+      "reducedMotion": "Show final characters",
+      "sources": [
+        {
+          "name": "flipoff",
+          "repo": "magnum6actual/flipoff",
+          "url": "https://github.com/magnum6actual/flipoff",
+          "stars": 3011,
+          "license": "none",
+          "mayCopy": "verify",
+          "pushed": "2026-03-26",
+          "archived": false
+        },
+        {
+          "name": "flip",
+          "repo": "pqina/flip",
+          "url": "https://github.com/pqina/flip",
+          "stars": 1026,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-07-13",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "flip-clock",
+      "category": "text",
+      "name": "Flip clock and flip counter",
+      "what": "Digits flip like a bedside clock.",
+      "useWhen": "Countdowns to a launch or deadline",
+      "avoidWhen": "Live data that changes every second for minutes",
+      "reducedMotion": "Numbers change without flipping",
+      "sources": [
+        {
+          "name": "FlipClock",
+          "repo": "objectivehtml/FlipClock",
+          "url": "https://github.com/objectivehtml/FlipClock",
+          "stars": 2774,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2025-09-09",
+          "archived": false
+        },
+        {
+          "name": "flip",
+          "repo": "pqina/flip",
+          "url": "https://github.com/pqina/flip",
+          "stars": 1026,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-07-13",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "odometer",
+      "category": "text",
+      "name": "Rolling number odometer",
+      "what": "Digits roll to a new value like a car odometer.",
+      "useWhen": "Counters and prices that change",
+      "avoidWhen": "Static numbers",
+      "reducedMotion": "Number changes instantly",
+      "registry": "number-flow",
+      "sources": [
+        {
+          "name": "odometer",
+          "repo": "HubSpot/odometer",
+          "url": "https://github.com/HubSpot/odometer",
+          "stars": 7284,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2018-06-30",
+          "archived": true
+        }
+      ]
+    },
+    {
+      "id": "matrix-rain",
+      "category": "ambient",
+      "name": "Matrix digital rain",
+      "what": "Columns of falling green characters.",
+      "useWhen": "Hacker-themed heroes, a hidden mode",
+      "avoidWhen": "Behind text",
+      "reducedMotion": "Static frame",
+      "sources": [
+        {
+          "name": "matrix-rain",
+          "repo": "nojvek/matrix-rain",
+          "url": "https://github.com/nojvek/matrix-rain",
+          "stars": 444,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2023-07-21",
+          "archived": false
+        },
+        {
+          "name": "CodePen",
+          "url": "https://codepen.io/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "scratch-card",
+      "category": "toys",
+      "name": "Scratch-to-reveal card",
+      "what": "Scratch a foil layer with the pointer or finger to reveal a prize or code.",
+      "useWhen": "Promotions, reveals, games",
+      "avoidWhen": "Anything people must read without effort",
+      "reducedMotion": "Show the revealed content",
+      "sources": [
+        {
+          "name": "ScratchCard",
+          "repo": "Masth0/ScratchCard",
+          "url": "https://github.com/Masth0/ScratchCard",
+          "stars": 173,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2024-02-21",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "page-flip",
+      "category": "toys",
+      "name": "Realistic page-flip book",
+      "what": "Pages curl and turn like a magazine.",
+      "useWhen": "Brochures, menus, portfolios, story books",
+      "avoidWhen": "Long documents people search",
+      "reducedMotion": "Plain pagination",
+      "sources": [
+        {
+          "name": "StPageFlip",
+          "repo": "Nodlik/StPageFlip",
+          "url": "https://github.com/Nodlik/StPageFlip",
+          "stars": 916,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2024-01-08",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "ascii-effect",
+      "category": "ambient",
+      "name": "ASCII and dithered rendering",
+      "what": "Images, video or 3D rendered as ASCII characters or ordered dithering.",
+      "useWhen": "Retro-tech and developer heroes",
+      "avoidWhen": "Product photos",
+      "reducedMotion": "Still image",
+      "sources": [
+        {
+          "name": "dithering-shader",
+          "repo": "niccolofanton/dithering-shader",
+          "url": "https://github.com/niccolofanton/dithering-shader",
+          "stars": 298,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-09-20",
+          "archived": false
+        },
+        {
+          "name": "ASCILINE",
+          "repo": "YusufB5/ASCILINE",
+          "url": "https://github.com/YusufB5/ASCILINE",
+          "stars": 2820,
+          "license": "custom",
+          "mayCopy": "verify",
+          "pushed": "2026-11-19",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "liquid-glass",
+      "category": "hover",
+      "name": "Liquid glass",
+      "what": "Apple-style refractive glass panels that bend what's behind them.",
+      "useWhen": "Navigation bars and hero cards on rich backgrounds",
+      "avoidWhen": "Text-heavy panels: check contrast",
+      "reducedMotion": "Flat translucent panel",
+      "sources": [
+        {
+          "name": "liquid-glass-react",
+          "repo": "rdev/liquid-glass-react",
+          "url": "https://github.com/rdev/liquid-glass-react",
+          "stars": 6830,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2025-06-13",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "gooey",
+      "category": "hover",
+      "name": "Gooey metaballs",
+      "what": "Shapes blob together like liquid when they touch (SVG filter).",
+      "useWhen": "Menus that expand, playful loaders",
+      "avoidWhen": "Precise UI",
+      "reducedMotion": "Shapes don't merge",
+      "sources": [
+        {
+          "name": "gooey-react",
+          "repo": "luukdv/gooey-react",
+          "url": "https://github.com/luukdv/gooey-react",
+          "stars": 676,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2023-02-03",
+          "archived": false
+        },
+        {
+          "name": "CreativeGooeyEffects",
+          "repo": "codrops/CreativeGooeyEffects",
+          "url": "https://github.com/codrops/CreativeGooeyEffects",
+          "stars": 328,
+          "license": "none",
+          "mayCopy": "verify",
+          "pushed": "2015-03-10",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "gyro-parallax",
+      "category": "hover",
+      "name": "Parallax with mouse or phone tilt",
+      "what": "Layers shift with the mouse on desktop and with the gyroscope on phones.",
+      "useWhen": "Illustrated heroes with depth",
+      "avoidWhen": "Busy pages; motion-sensitive users",
+      "reducedMotion": "Flat layers",
+      "sources": [
+        {
+          "name": "parallax",
+          "repo": "wagerfield/parallax",
+          "url": "https://github.com/wagerfield/parallax",
+          "stars": 16567,
+          "license": "custom",
+          "mayCopy": "verify",
+          "pushed": "2024-04-06",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "swipe-cards",
+      "category": "toys",
+      "name": "Swipeable cards",
+      "what": "Tinder-style cards you fling left or right.",
+      "useWhen": "Choosing between options, onboarding, quizzes",
+      "avoidWhen": "Reading lists",
+      "reducedMotion": "Buttons instead of gestures",
+      "sources": [
+        {
+          "name": "react-tinder-card",
+          "repo": "3DJakob/react-tinder-card",
+          "url": "https://github.com/3DJakob/react-tinder-card",
+          "stars": 407,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2024-06-21",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "holo-cards",
+      "category": "hover",
+      "name": "Holographic foil cards",
+      "what": "Rainbow foil and glare that shifts with the pointer, like rare trading cards.",
+      "useWhen": "Collectibles, badges, achievements",
+      "avoidWhen": "Ordinary content cards",
+      "reducedMotion": "Static foil",
+      "sources": [
+        {
+          "name": "pokemon-cards-css",
+          "repo": "simeydotme/pokemon-cards-css",
+          "url": "https://github.com/simeydotme/pokemon-cards-css",
+          "stars": 8536,
+          "license": "GPL-3.0",
+          "mayCopy": "no",
+          "pushed": "2025-12-15",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "audio-visualizer",
+      "category": "sound",
+      "name": "Audio visualiser",
+      "what": "Bars or waves dance to music or the microphone.",
+      "useWhen": "Music, podcasts, voice AI",
+      "avoidWhen": "Silent pages",
+      "reducedMotion": "Static waveform",
+      "sources": [
+        {
+          "name": "wave.js",
+          "repo": "foobar404/wave.js",
+          "url": "https://github.com/foobar404/wave.js",
+          "stars": 737,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2024-03-28",
+          "archived": false
+        }
+      ]
+    },
+    {
+      "id": "variable-proximity",
+      "category": "text",
+      "name": "Variable-font proximity",
+      "what": "Letters get bolder or wider as the cursor gets close (variable font axes).",
+      "useWhen": "One display headline",
+      "avoidWhen": "Body text",
+      "reducedMotion": "Default weight",
+      "sources": [
+        {
+          "name": "React Bits",
+          "url": "https://www.reactbits.dev/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "shake-error",
+      "category": "click",
+      "name": "Shake on error",
+      "what": "A field or dialog shakes when the input is wrong, like a macOS password box.",
+      "useWhen": "Wrong password or invalid code",
+      "avoidWhen": "Every validation message",
+      "reducedMotion": "Error text only",
+      "sources": [
+        {
+          "name": "Animista",
+          "url": "https://animista.net/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "pixel-reveal",
+      "category": "page",
+      "name": "Pixelate transition",
+      "what": "Content dissolves into pixels and reforms as the next state.",
+      "useWhen": "Image swaps, game-style transitions",
+      "avoidWhen": "Text changes",
+      "reducedMotion": "Cross-fade",
+      "sources": [
+        {
+          "name": "React Bits",
+          "url": "https://www.reactbits.dev/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "sticker-peel",
+      "category": "toys",
+      "name": "Peelable sticker",
+      "what": "A sticker curls up at the corner and can be peeled off.",
+      "useWhen": "Badges and playful brand moments",
+      "avoidWhen": "-",
+      "reducedMotion": "Static sticker",
+      "sources": [
+        {
+          "name": "React Bits",
+          "url": "https://www.reactbits.dev/",
+          "license": "site terms",
+          "mayCopy": "link"
+        }
+      ]
+    },
+    {
+      "id": "infinite-canvas",
+      "category": "toys",
+      "name": "Infinite canvas",
+      "what": "Pan and zoom around an endless board of content, like Figma or Miro.",
+      "useWhen": "Portfolios, mood boards, whiteboards",
+      "avoidWhen": "Simple content sites",
+      "reducedMotion": "Plain scroll",
+      "sources": [
+        {
+          "name": "excalidraw",
+          "repo": "excalidraw/excalidraw",
+          "url": "https://github.com/excalidraw/excalidraw",
+          "stars": 136530,
+          "license": "MIT",
+          "mayCopy": "yes",
+          "pushed": "2026-11-29",
+          "archived": false
+        }
+      ]
+    }
+  ]
+}

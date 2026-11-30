@@ -1,0 +1,42 @@
+{
+  "id": "hover-card",
+  "name": "Hover Card",
+  "category": "overlays",
+  "kind": "component",
+  "summary": "A rich preview that opens on hover or focus of a link, with a deliberate open delay so it never fires on a passing cursor.",
+  "tags": ["hover card", "preview", "profile card", "link preview", "overlay", "radix", "shadcn"],
+  "useWhen": [
+    "Previewing a person, record or link target without leaving the page",
+    "Supplementary detail that is also reachable by clicking the trigger link"
+  ],
+  "avoidWhen": [
+    "Essential information or actions: it is hover and focus only and invisible on touch; use popover",
+    "Plain labels: use tooltip",
+    "Anything interactive beyond a link or two"
+  ],
+  "states": ["closed", "open", "delayed open (300ms)", "delayed close (120ms) so the pointer can enter the card"],
+  "a11y": [
+    "Opens on pointer hover and on keyboard focus of the trigger; closes on blur",
+    "The trigger must be a real link or button that does something useful on its own",
+    "Content is not announced as a dialog and is skipped by touch: never put required info here",
+    "Reduced motion removes the travel and scale and keeps a short fade"
+  ],
+  "notes": [
+    "Show a glanceable summary: name, role, one number, one status",
+    "Keep it small (w-64 to w-80); a hover card is a peek, not a panel",
+    "hover-card.css holds the keyframes; copy it with index.tsx"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "atelier", "civic"],
+  "dependencies": ["radix-ui"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/hover-card.tsx"]
+  },
+  "status": "stable"
+}

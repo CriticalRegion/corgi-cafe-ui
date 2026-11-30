@@ -1,0 +1,45 @@
+{
+  "id": "combobox",
+  "name": "Combobox",
+  "category": "forms",
+  "kind": "component",
+  "summary": "A searchable select that is a real ARIA combobox, with clear button, option descriptions, a multiple mode with removable chips, and label, hint and error built in.",
+  "tags": ["combobox", "autocomplete", "searchable select", "typeahead", "multi select", "chips", "base ui"],
+  "useWhen": [
+    "Picking one value from a list too long to scan: countries, teammates, projects",
+    "Picking several values (reviewers, labels) from a known list, shown as chips",
+    "Options deserve a secondary line, such as a team or role"
+  ],
+  "avoidWhen": [
+    "Fewer than ~8 options: use select",
+    "Free-form entry that should create new values: use tag-input",
+    "A command palette that runs actions: use a command dialog"
+  ],
+  "states": ["default", "focus-within", "open", "filtering", "empty results", "selected", "chips", "disabled option", "disabled", "invalid", "required"],
+  "a11y": [
+    "role=combobox input with aria-expanded, aria-controls and aria-activedescendant (Base UI)",
+    "Label, hint and error are tied to the input by the Field; error sets aria-invalid",
+    "Up/Down move the highlight, Enter selects, Escape closes, Left Arrow from the start of the input reaches chips",
+    "Chips are labelled, announce how to remove, and have a named remove button",
+    "Clear and open buttons carry aria-labels; popup scale is removed under reduced motion"
+  ],
+  "notes": [
+    "autoHighlight selects the first match so Enter after typing just works",
+    "Keep option descriptions short; long ones truncate rather than wrap",
+    "For thousands of options or server search, feed `options` from your query and keep emptyText honest while loading",
+    "Quiet by design; chips use the secondary token, not a rainbow"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["@base-ui/react", "lucide-react"],
+  "requires": ["text-field"],
+  "source": {
+    "kind": "adapted",
+    "name": "coss ui (Origin UI) and Base UI",
+    "url": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "author": "coss.com and Origin UI",
+    "files": ["apps/ui/registry/default/ui/combobox.tsx"]
+  },
+  "status": "stable"
+}

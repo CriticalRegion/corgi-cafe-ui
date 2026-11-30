@@ -1,0 +1,40 @@
+{
+  "id": "route-transition",
+  "name": "Route Transition",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "Page-change transitions that keep the app shell still: an AnimatePresence wrapper keyed by route, and a useViewTransition hook for the native View Transitions API, both with focus moved to the new heading.",
+  "tags": ["page transition", "route transition", "AnimatePresence", "view transitions api", "startViewTransition", "navigation", "router"],
+  "useWhen": [
+    "Switching between sibling pages inside a persistent layout, so the user sees that the content area changed and the shell did not (continuity)",
+    "Tab-like sections or wizard steps rendered by a client router",
+    "View Transitions variant: when you also want shared elements (a thumbnail becoming a header) via view-transition-name"
+  ],
+  "avoidWhen": [
+    "Full document navigations in a multi-page app: use the CSS @view-transition { navigation: auto } rule instead",
+    "Slow data loads: show a skeleton immediately; a transition cannot hide latency and mode=wait adds ~150ms",
+    "Animating the whole page including nav: only the content region should move"
+  ],
+  "states": ["entering", "exiting", "idle", "unsupported browser (instant)", "reduced motion (fade or instant)"],
+  "a11y": [
+    "After enter, focus moves to the first h1/h2 (or [data-route-focus]) with tabindex=-1 so screen readers announce the new page",
+    "Navigation links keep aria-current=page",
+    "Reduced motion: AnimatePresence fades only; View Transitions are skipped entirely"
+  ],
+  "notes": [
+    "Exit 150ms on ease-exit, enter 220ms on ease-emphasized with an 8px rise: fast enough to never feel like waiting",
+    "Key RouteTransition by pathname, not by search params, or filters will animate the whole page",
+    "View transition CSS lives in route-transition.css; copy it with the component",
+    "Do not add slides between pages; horizontal travel implies a hierarchy that sibling routes do not have"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "civic", "ledger"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": {
+    "kind": "inspired",
+    "name": "Motion examples",
+    "url": "https://github.com/motiondivision/motion/blob/main/dev/react/src/examples/AnimatePresence-wait.tsx"
+  },
+  "status": "stable"
+}

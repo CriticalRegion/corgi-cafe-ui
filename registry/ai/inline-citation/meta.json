@@ -1,0 +1,43 @@
+{
+  "id": "inline-citation",
+  "name": "Inline Citation",
+  "category": "ai",
+  "kind": "component",
+  "summary": "A numbered marker after a claim that opens a hover card with the source's site, date, title and the exact supporting excerpt, marking the claim in the highlight colour while open.",
+  "tags": ["citation", "source", "footnote", "reference", "hover card", "rag", "grounding", "evidence", "perplexity"],
+  "useWhen": [
+    "RAG or search answers where each claim should point at its evidence",
+    "Research and review tools where people need to check a quote without leaving the answer",
+    "Several sources supporting one claim (the card pages through them)"
+  ],
+  "avoidWhen": [
+    "Listing everything the answer used: add sources-list under the message",
+    "Plain hyperlinks in prose: a normal link is enough",
+    "Touch-first UIs where hover does not exist: also render sources-list so evidence is reachable"
+  ],
+  "states": ["rest", "hover (claim tinted)", "open (claim marked, marker in primary)", "multiple sources (pager)", "single source"],
+  "a11y": [
+    "Marker is a real link to the first source with an aria-label naming it and how many more there are",
+    "Radix HoverCard opens on keyboard focus as well as hover; Escape closes",
+    "Hover card content is supplementary: the pager is pointer-only, so keep a sources-list for keyboard and touch users",
+    "No favicons are fetched: a monogram stands in, so no third-party requests"
+  ],
+  "notes": [
+    "The highlight token is the marker pen: the claim gets it while the card is open, and the excerpt sits behind a highlight-coloured rule",
+    "Excerpts are set in the display serif because they are quoted writing",
+    "Markers are tiny neutral pills; never colour them per source"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "civic"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/inline-citation.tsx"]
+  },
+  "status": "stable"
+}

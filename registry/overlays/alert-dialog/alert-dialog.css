@@ -1,0 +1,45 @@
+/* Alert dialog motion (same as dialog). Keyframes only; the classes live in index.tsx. Reduced motion removes the travel
+   and scale and keeps a short fade. */
+[data-slot="alert-dialog-content"] {
+  --alert-dialog-shift: 8px;
+  --alert-dialog-scale: 0.97;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="alert-dialog-content"] {
+    --alert-dialog-shift: 0px;
+    --alert-dialog-scale: 1;
+  }
+}
+:root[data-reduced-motion] [data-slot="alert-dialog-content"] {
+  --alert-dialog-shift: 0px;
+  --alert-dialog-scale: 1;
+}
+
+@keyframes alert-dialog-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes alert-dialog-overlay-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes alert-dialog-content-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + var(--alert-dialog-shift))) scale(var(--alert-dialog-scale));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@keyframes alert-dialog-content-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + var(--alert-dialog-shift))) scale(var(--alert-dialog-scale));
+  }
+}

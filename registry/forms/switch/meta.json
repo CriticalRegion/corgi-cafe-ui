@@ -1,0 +1,44 @@
+{
+  "id": "switch",
+  "name": "Switch",
+  "category": "forms",
+  "kind": "component",
+  "summary": "An on/off switch with a stretching thumb, a pending state for saved settings, and a label + description row where the text toggles it.",
+  "tags": ["switch", "toggle", "on off", "setting", "preference", "base ui"],
+  "useWhen": [
+    "A setting that takes effect immediately: notifications, two-factor, maintenance mode",
+    "A settings list where each row has a label and a one-line consequence",
+    "A save-on-toggle setting that needs a pending state while the request runs"
+  ],
+  "avoidWhen": [
+    "A choice that only applies after pressing Save: use a checkbox",
+    "More than two states: use segmented-control or radios",
+    "Toggling a view or filter in a toolbar: use a toggle button"
+  ],
+  "states": ["off", "on", "hover", "focus-visible", "pressed (thumb stretches)", "pending", "disabled", "invalid"],
+  "a11y": [
+    "role=switch with aria-checked from Base UI plus a hidden input for forms",
+    "Label and description are linked by the Field; clicking the label toggles it",
+    "Space toggles; pending sets aria-busy and read-only so repeat toggles are ignored but focus stays",
+    "Thumb transition is removed under reduced motion; state is never colour-only because the thumb moves"
+  ],
+  "notes": [
+    "The off track uses the input token so it keeps 3:1 contrast against any surface",
+    "Describe what happens when it is ON, in a sentence, under the label",
+    "Do not recolour per-switch; one primary track colour keeps settings pages calm",
+    "Quiet; the stretch on press is the only flourish"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "studio"],
+  "dependencies": ["@base-ui/react"],
+  "requires": ["text-field"],
+  "source": {
+    "kind": "adapted",
+    "name": "coss ui (Origin UI) on Base UI",
+    "url": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "author": "coss.com and Origin UI",
+    "files": ["apps/ui/registry/default/ui/switch.tsx"]
+  },
+  "status": "stable"
+}

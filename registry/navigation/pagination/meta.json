@@ -1,0 +1,45 @@
+{
+  "id": "pagination",
+  "name": "Pagination",
+  "category": "navigation",
+  "kind": "component",
+  "summary": "Page controls with a width-stable range algorithm, a ready button control for client state and link primitives for URL-driven paging.",
+  "tags": ["pagination", "pager", "table footer", "pages", "navigation", "shadcn"],
+  "useWhen": [
+    "Tables and lists where the user needs to jump to a known page or position",
+    "Server-rendered result sets with ?page= URLs (link primitives)",
+    "Client-side paging with a total count (PaginationControls)"
+  ],
+  "avoidWhen": [
+    "Feeds and logs: use infinite scroll or a Load more button",
+    "Fewer than about 10 items: show them all",
+    "Wizard steps: use stepper"
+  ],
+  "states": ["default", "current page", "first page (Previous disabled)", "last page (Next disabled)", "loading (all disabled)", "ellipsis gaps", "compact mobile readout"],
+  "a11y": [
+    "nav landmark labelled Pagination; the current page has aria-current=page",
+    "Every numbered button is labelled Page N; Previous and Next have explicit aria-labels",
+    "Ellipses are aria-hidden; disabled ends are real disabled buttons",
+    "Pair it with a role=status range summary so page changes are announced",
+    "Below sm the numbers collapse to Page X of Y; no animation involved"
+  ],
+  "notes": [
+    "getPageRange keeps the slot count constant, which stops the control from shifting under the cursor",
+    "Put the range summary (Showing 65-72 of 184) beside it: it is more useful than the buttons",
+    "The active page uses the primary border, not a filled button, so it never competes with page actions",
+    "For URL paging, use PaginationLink with your router Link via asChild-like composition"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal", "civic"],
+  "dependencies": ["lucide-react"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/pagination.tsx"]
+  },
+  "status": "stable"
+}

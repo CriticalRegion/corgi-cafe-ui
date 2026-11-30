@@ -1,0 +1,47 @@
+{
+  "id": "alert-callout",
+  "name": "Alert / callout",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "Inline callout in four severities (info, success, warning, danger) with title, description, recovery actions and the right live-region role for each.",
+  "tags": ["alert", "callout", "notice", "inline message", "warning", "error", "info", "success"],
+  "useWhen": [
+    "A persistent explanation that sits next to the content it is about (a failed payout above the payout list)",
+    "A warning the user can act on now, with a recovery button beside it",
+    "Form-level or section-level errors that must stay visible until fixed",
+    "Positive confirmation that should remain on the page (verified, connected)"
+  ],
+  "avoidWhen": [
+    "Transient confirmations that can vanish after a few seconds: use toast-sonner",
+    "Page-wide state such as offline or sample data: use banner",
+    "One field's validation message: use field-message",
+    "Anything that needs an explicit decision before continuing: use a dialog"
+  ],
+  "states": ["info", "success", "warning", "danger", "with action", "dismissible", "title only", "no icon"],
+  "a11y": [
+    "danger and warning render role=alert (assertive); info and success render role=status (polite)",
+    "Override with the role prop; role=none for static content that is already on the page at load, because live regions only announce changes",
+    "Icon is aria-hidden: the title carries the meaning, colour is never the only signal",
+    "Dismiss is a real button with aria-label; nothing steals focus when an alert appears",
+    "Description text uses foreground at 80% so contrast holds on every soft background"
+  ],
+  "notes": [
+    "A soft tinted surface plus a coloured icon, never coloured body text, keeps it readable in all six themes",
+    "Write the title as the fact and the description as the consequence and next step",
+    "Avoid stacking more than two alerts in one view; merge them or move one into notification-inbox",
+    "Danger plus a destructive Button is the loudest it gets; use an outline Button for most recoveries"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "civic"],
+  "dependencies": ["class-variance-authority", "lucide-react"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/alert.tsx"]
+  },
+  "status": "stable"
+}

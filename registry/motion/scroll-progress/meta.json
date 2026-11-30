@@ -1,0 +1,41 @@
+{
+  "id": "scroll-progress",
+  "name": "Scroll Progress",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A 2px reading-progress bar (or compact ring with percentage) bound to page or container scroll, lightly spring-smoothed and exposed as a progressbar.",
+  "tags": ["scroll progress", "reading progress", "useScroll", "progress bar", "article", "docs", "ring"],
+  "useWhen": [
+    "Long articles, changelogs, legal pages and docs where 'how much is left' helps the reader commit (orientation)",
+    "Scrollable panels (terms dialog, release notes) where the scrollbar is hidden or thin"
+  ],
+  "avoidWhen": [
+    "Short pages (under ~2 screens): the bar fills instantly and says nothing",
+    "App screens and feeds: progress through an infinite list is meaningless",
+    "Multi-step flows: use a stepper; scroll position is not task progress"
+  ],
+  "states": ["0%", "scrolling", "100%", "container or page", "reduced motion (tracks directly, no spring)"],
+  "a11y": [
+    "role=progressbar with aria-valuenow 0-100 and an aria-label",
+    "Reduced motion: no smoothing spring, but the bar still reflects position (it is information, not decoration)"
+  ],
+  "notes": [
+    "2px in the primary token under the header; thicker or gradient bars compete with content",
+    "The spring is 0.2s with no bounce; it should never overshoot 100%",
+    "Pin it under a sticky header, not at the raw top of the viewport behind browser UI",
+    "Ring variant is for tight headers; do not show both"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "civic", "neutral"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "motion-primitives",
+    "url": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "author": "ibelick",
+    "files": ["components/core/scroll-progress.tsx"]
+  },
+  "status": "stable"
+}

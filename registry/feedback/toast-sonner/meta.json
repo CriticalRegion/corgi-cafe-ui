@@ -1,0 +1,47 @@
+{
+  "id": "toast-sonner",
+  "name": "Toast (Sonner)",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "Sonner's toast stack re-set on our tokens: promise toasts, undo actions, persistent errors and a collapsing stack, all in a polite live region that never steals focus.",
+  "tags": ["toast", "sonner", "notification", "snackbar", "promise", "undo", "stack"],
+  "useWhen": [
+    "Confirming a completed action that needs no follow-up (Invoice sent, Link copied)",
+    "An async job that should move from loading to success or failure in one toast (toast.promise)",
+    "A reversible action where Undo should be reachable for a few seconds",
+    "A background failure that is not tied to a specific field or card (sync paused, export failed)"
+  ],
+  "avoidWhen": [
+    "Validation errors: show them inline next to the field (field-message)",
+    "Anything the user must read to proceed, or can only recover from this one place: use alert-callout or a dialog",
+    "State that stays true (offline, sample data): use banner or connection-status",
+    "Many toasts per second: batch them, or log to notification-inbox"
+  ],
+  "states": ["default", "success", "info", "warning", "error", "loading", "promise", "with action", "with close button", "stacked", "expanded"],
+  "a11y": [
+    "Sonner renders an aria-live=polite region, so toasts are announced and focus never moves",
+    "Alt+T focuses the toast region; Escape dismisses the focused toast",
+    "Toasts pause while hovered or the tab is hidden, giving time to read and reach the action",
+    "Spinner stops under reduced motion; colour is never the only signal (each type has its own icon)"
+  ],
+  "notes": [
+    "Mount one Toaster per app (or per demo frame): toasts are global, a second Toaster would duplicate every toast",
+    "Icons carry the type colour and the surface stays neutral (popover), which keeps stacks calm",
+    "Unlayered Sonner CSS beats Tailwind layers: the wrapper uses the `!` suffix on purpose, keep it",
+    "Give errors duration Infinity plus a close button, and give Undo toasts 6 to 10 seconds",
+    "Gets noisy past three visible toasts: lower visibleToasts or stop emitting"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "ledger"],
+  "dependencies": ["lucide-react", "sonner"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Sonner + shadcn/ui wrapper",
+    "url": "https://github.com/emilkowalski/sonner",
+    "license": "MIT",
+    "author": "Emil Kowalski",
+    "files": ["emilkowalski/sonner", "shadcn-ui/ui apps/v4/registry/new-york-v4/ui/sonner.tsx"]
+  },
+  "status": "stable"
+}

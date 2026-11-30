@@ -1,0 +1,41 @@
+{
+  "id": "hero-demo-input",
+  "name": "Hero with live demo input",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "Centred hero whose call to action is the product itself: paste a value, see a real result, with validation, running, result and error states.",
+  "tags": ["hero", "landing", "try it", "demo", "input", "playground", "ai", "generator"],
+  "useWhen": [
+    "The product turns an input into an output in seconds (URL to report, repo to changelog, prompt to draft)",
+    "Hackathon landing pages where judges should see it work without signing up",
+    "You can return a canned or rate-limited result for anonymous visitors"
+  ],
+  "avoidWhen": [
+    "The result needs an account, payment or minutes of processing: use hero-product-shot with a screenshot",
+    "Collecting emails: use waitlist-form",
+    "A search field inside the app: use a command palette or search input"
+  ],
+  "states": ["idle", "validation error", "running (skeleton)", "result", "run error", "example chips", "autoRun on mount"],
+  "a11y": [
+    "Labelled input (sr-only label), aria-invalid plus aria-describedby on error",
+    "Submit button sets aria-busy and keeps an accessible name on mobile",
+    "Result region is aria-live polite and aria-busy while running",
+    "Stale runs are ignored, so a slow first request cannot overwrite a newer result",
+    "Result reveal drops its travel under reduced motion"
+  ],
+  "notes": [
+    "The headline is the instruction ('Paste a repo. Get the release email.'): the input is the CTA, so there is no second button",
+    "Example chips matter: most visitors will not have a value ready",
+    "Make the result look like the real product output, with real-looking numbers, not a toast",
+    "Keep the footnote honest about limits and privacy; it does more for trust than a logo row"
+  ],
+  "tone": "expressive",
+  "themes": ["signal", "neutral", "atelier"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": [],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

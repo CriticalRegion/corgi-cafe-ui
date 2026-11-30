@@ -1,0 +1,43 @@
+{
+  "id": "in-view-reveal",
+  "name": "In-View Reveal",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "Reveals a section as it scrolls into view (once by default) with fade, rise, rise-blur or scale presets, scroll-container aware and fade-only under reduced motion.",
+  "tags": ["scroll reveal", "in view", "whileInView", "intersection observer", "landing", "section", "fade up"],
+  "useWhen": [
+    "Landing and story pages where each section is a beat the reader arrives at (attention, pacing)",
+    "Long-form marketing or docs pages with figures that benefit from a gentle arrival",
+    "Cascading a small row of stats with delay steps"
+  ],
+  "avoidWhen": [
+    "App screens and dashboards: content must be there when the user looks; hidden-until-scrolled data feels broken",
+    "Above-the-fold content: it should be visible on first paint (no reveal at all)",
+    "Every paragraph on a page: reveal sections, not lines"
+  ],
+  "states": ["hidden (below the fold)", "revealed", "re-hidden (once=false)", "reduced motion (fade only)"],
+  "a11y": [
+    "Content is in the DOM and readable by screen readers before it is revealed",
+    "Reduced motion: a 150ms opacity fade with no travel or blur",
+    "Keyboard users scrolling with Tab still trigger reveals (focus scroll-into-view)"
+  ],
+  "notes": [
+    "16px rise and 0.52s on ease-emphasized: calm, not floaty. Beyond 24px it reads as a template",
+    "once=true is the default for a reason: re-animating on scroll-up becomes noise",
+    "amount 0.3 means it starts when a third is visible, so the motion finishes while the reader looks",
+    "rise-blur is expressive; use it for hero follow-ups only"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "studio", "neutral"],
+  "dependencies": ["motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "motion-primitives",
+    "url": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "author": "ibelick",
+    "files": ["components/core/in-view.tsx"]
+  },
+  "status": "stable"
+}

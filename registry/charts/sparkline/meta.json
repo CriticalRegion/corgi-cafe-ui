@@ -1,0 +1,41 @@
+{
+  "id": "sparkline",
+  "name": "Sparkline",
+  "category": "charts",
+  "kind": "component",
+  "summary": "A tiny line, area or bar trend that scales to any box, colours itself by direction (and can invert it) and carries a text label for screen readers.",
+  "tags": ["sparkline", "trend", "mini chart", "inline chart", "kpi", "table cell", "d3-shape", "tremor"],
+  "useWhen": [
+    "A trend inside a table row, stat card or list item where a full chart would be noise",
+    "Showing direction and shape, not exact values",
+    "Dense dashboards: one sparkline per metric"
+  ],
+  "avoidWhen": [
+    "Readers need exact values or axes: use area-chart or bar-chart",
+    "Fewer than three data points: show the numbers instead",
+    "Comparing several series: use area-chart with a legend"
+  ],
+  "states": ["default", "auto tone (up, down, flat)", "inverted tone", "not enough data"],
+  "a11y": [
+    "role=img with a required label that states metric, period and direction",
+    "SVG is aria-hidden; the label is the text alternative",
+    "Direction is never colour only: pair it with a visible change figure next to it",
+    "No animation, so nothing to reduce"
+  ],
+  "notes": [
+    "Required label prop is deliberate: a sparkline without text is invisible to many users",
+    "Colour is meaning, so invert it for cost, latency and churn where down is good",
+    "The last-value dot has a card-coloured ring so it separates from the line on any surface",
+    "Keep it to one stroke weight (1.75) and no axes; if you want axes, use area-chart"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "signal"],
+  "dependencies": ["d3-shape"],
+  "requires": [],
+  "source": {
+    "kind": "inspired",
+    "name": "Tremor Blocks Spark Charts",
+    "url": "https://blocks.tremor.so/blocks/spark-charts"
+  },
+  "status": "stable"
+}

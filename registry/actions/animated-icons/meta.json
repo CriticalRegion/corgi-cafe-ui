@@ -1,0 +1,35 @@
+{
+  "id": "animated-icons",
+  "name": "Animated Icons",
+  "category": "actions",
+  "kind": "animation",
+  "summary": "Six Lucide icons (bell, arrow, refresh, heart, copy, send) that move once on hover, focus or press to show what their action does, with copy turning into a drawn tick.",
+  "tags": ["icons", "lucide", "hover", "micro-interaction", "button", "copy", "bell", "refresh", "feedback"],
+  "useWhen": [
+    "A few key actions where the icon's motion explains the result: remind, refresh, save, copy, send (feedback)",
+    "Toolbars and cards in consumer products that should feel responsive",
+    "Copy buttons that need a visible confirmation"
+  ],
+  "avoidWhen": [
+    "Every icon in a dense app: animate the two or three that matter, keep the rest still",
+    "Navigation icons and decorative icons that do nothing",
+    "Icon-only buttons without an aria-label"
+  ],
+  "states": ["rest", "hover", "focus", "pressed", "copied (tick)", "reduced motion (still)"],
+  "a11y": [
+    "Icons are aria-hidden; the button text or aria-label names the action",
+    "Plays on keyboard focus too, not only hover",
+    "Reduced motion: no movement; copy still swaps to the tick"
+  ],
+  "notes": [
+    "Each motion plays once per interaction and stays under ~0.6s; never loop an icon",
+    "Motion matches meaning: the bell rings, refresh turns half a turn, the arrow nudges the way it points",
+    "AnimatedIcon is usable inside your own Button: put whileHover=\"active\" on the parent motion element"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "studio", "neutral"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": { "kind": "inspired", "name": "lucide-animated", "url": "https://github.com/pqoqubbw/icons" },
+  "status": "stable"
+}

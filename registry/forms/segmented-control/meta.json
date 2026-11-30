@@ -1,0 +1,44 @@
+{
+  "id": "segmented-control",
+  "name": "Segmented Control",
+  "category": "forms",
+  "kind": "component",
+  "summary": "A radio-group segmented control whose selection pill springs between segments, with icons, sizes and a full-width mode.",
+  "tags": ["segmented control", "toggle group", "tabs", "view switcher", "radio", "range picker", "motion"],
+  "useWhen": [
+    "Switching between 2 to 5 short, mutually exclusive options that change a view: range, layout, billing period",
+    "A form value with few options where all choices should stay visible",
+    "Compact filters above a table or chart"
+  ],
+  "avoidWhen": [
+    "Navigating between pages or panels with their own content: use tabs",
+    "Independent on/off options: use checkboxes or switches",
+    "More than ~5 options or long labels: use select"
+  ],
+  "states": ["default", "hover", "focus-visible", "selected", "disabled item", "sizes sm/default/lg", "full width"],
+  "a11y": [
+    "Built on Base UI RadioGroup: role=radiogroup with role=radio items and a hidden native input",
+    "Arrow keys move and select, Tab enters and leaves the group as one stop",
+    "Needs an aria-label (or aria-labelledby) because there is no visible legend",
+    "Pill movement uses a spring and is replaced by an instant switch under reduced motion; selection is also shown by text colour"
+  ],
+  "notes": [
+    "The track is bg-muted with a border so it reads on card and page backgrounds",
+    "Keep labels to one or two words; icons are optional and should not replace text unless aria-label is set",
+    "The layoutId pill is scoped per instance so several controls on a page do not steal each other's pill",
+    "Quiet; do not colour the pill per option"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "studio"],
+  "dependencies": ["@base-ui/react", "motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "coss ui (Origin UI) on Base UI",
+    "url": "https://github.com/cosscom/ui",
+    "license": "MIT",
+    "author": "coss.com and Origin UI",
+    "files": ["apps/ui/registry/default/ui/segmented-control.tsx"]
+  },
+  "status": "stable"
+}

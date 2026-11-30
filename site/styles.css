@@ -1,0 +1,53 @@
+/* Gallery stylesheet: the shared tokens, every theme, every theme font, and the gallery's own bits. */
+@import "../styles/globals.css";
+
+@import "../themes/atelier.css";
+@import "../themes/civic.css";
+@import "../themes/corgi.css";
+@import "../themes/ledger.css";
+@import "../themes/neutral.css";
+@import "../themes/signal.css";
+@import "../themes/studio.css";
+
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/400-italic.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource-variable/atkinson-hyperlegible-next/index.css";
+@import "@fontsource-variable/fraunces/index.css";
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
+@import "@fontsource-variable/hanken-grotesk/index.css";
+@import "@fontsource-variable/instrument-sans/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+@import "@fontsource-variable/newsreader/index.css";
+
+@source "../registry";
+@source "../lib";
+@source "./";
+
+/* The gallery's "reduced motion" toggle: CSS animations stop inside the demo canvas.
+   Motion components respond through <MotionConfig reducedMotion="always">. */
+@layer base {
+  [data-reduced-motion] *,
+  [data-reduced-motion] *::before,
+  [data-reduced-motion] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Shiki dual themes: colours come from CSS variables so code follows light/dark. */
+.code-block pre {
+  background: transparent !important;
+}
+.code-block span {
+  color: var(--shiki-light);
+}
+.dark .code-block span {
+  color: var(--shiki-dark);
+}

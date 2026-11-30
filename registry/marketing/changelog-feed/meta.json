@@ -1,0 +1,37 @@
+{
+  "id": "changelog-feed",
+  "name": "Changelog feed",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "Public changelog or what's-new list with a sticky date rail, typed New/Improved/Fixed labels, optional media per release and a new-since-last-visit marker.",
+  "tags": ["changelog", "what's new", "release notes", "updates", "timeline"],
+  "useWhen": [
+    "A /changelog page that shows the product is alive",
+    "A what's-new panel or page inside the app (pass lastSeen)",
+    "Release notes with one headline change and a short list of the rest"
+  ],
+  "avoidWhen": [
+    "An activity log of user actions: use a timeline or audit log in the app",
+    "A single launch announcement: use a hero announcement pill or a banner"
+  ],
+  "states": ["with media", "change lists", "new since last visit", "linked titles", "empty", "single column under md"],
+  "a11y": [
+    "Ordered list of releases; each release is an <article> labelled by its h3",
+    "Dates use <time dateTime>",
+    "Change type is written as text in the label, not colour alone"
+  ],
+  "notes": [
+    "Title each release by its outcome ('Spend rules can now code transactions'), not 'Version 4.8'",
+    "One media slot per release at most; the list carries the rest",
+    "Label colours are soft tints; keep them small so the feed stays readable"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "atelier"],
+  "dependencies": [],
+  "requires": [],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "pricing-table",
+  "name": "Pricing table with billing toggle",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "Two-to-four plan pricing grid with a monthly/annual toggle that shows the per-month equivalent, the yearly total and the saving, plus custom-price and current-plan states.",
+  "tags": ["pricing", "plans", "billing toggle", "monthly annual", "saas", "upgrade"],
+  "useWhen": [
+    "SaaS landing or /pricing pages with 2-4 self-serve plans",
+    "In-app upgrade screens (mark the current plan)",
+    "Sales-led top tier next to self-serve tiers (price: \"Custom\")"
+  ],
+  "avoidWhen": [
+    "More than four plans or a long feature matrix: add a comparison table below instead of more cards",
+    "Usage-based pricing: show a calculator with a slider",
+    "One-off purchases: use product-card or a simple price block"
+  ],
+  "states": ["monthly", "annual", "featured plan", "custom price", "free plan", "current plan", "controlled or uncontrolled billing"],
+  "a11y": [
+    "Billing switch is a Radix ToggleGroup (arrow keys, aria-pressed), labelled 'Billing period'",
+    "Each plan is an <article> labelled by its h3",
+    "The billing caption is aria-live polite, so the new total is announced after toggling",
+    "Price swap has no vertical travel under reduced motion"
+  ],
+  "notes": [
+    "Annual shows the honest per-month figure and the billed total: never hide the yearly charge",
+    "One featured plan only, marked with a primary ring and badge rather than a gradient or scale-up",
+    "Write plan descriptions as who it is for (\"a founder doing the books on Sunday night\")",
+    "Gets loud with more than one badge or coloured CTA: one default button, the rest outline"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "atelier", "signal"],
+  "dependencies": ["lucide-react", "motion", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Tremor Blocks",
+    "url": "https://github.com/tremorlabs/tremor-blocks",
+    "license": "MIT",
+    "author": "Tremor Labs, Inc.",
+    "files": ["src/content/components/pricing-sections/pricing-section-05.tsx"]
+  },
+  "status": "stable"
+}

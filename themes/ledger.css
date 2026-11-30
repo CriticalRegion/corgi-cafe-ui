@@ -1,0 +1,94 @@
+/* Ledger: dense, numeric and calm, like a well-set financial page. Ink-black actions,
+   cobalt focus, tabular figures everywhere.
+   Use for: fintech, payments ops, reconciliation, admin queues, trading/quant, B2B dashboards.
+   Fonts: npm i @fontsource/ibm-plex-sans @fontsource/ibm-plex-mono
+          (import "@fontsource/ibm-plex-sans/400.css", 500, 600; mono 400, 500)
+          next/font/google: IBM_Plex_Sans, IBM_Plex_Mono
+   Density: compact · Radius: 4px · Motion: quick, no bounce */
+[data-theme="ledger"] {
+  color-scheme: light;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-code: "IBM Plex Mono", ui-monospace, monospace;
+  --font-features: "tnum" 1;
+  --radius: 0.25rem;
+
+  --background: #f4f4ef;
+  --foreground: #15171a;
+  --card: #ffffff;
+  --card-foreground: #15171a;
+  --popover: #ffffff;
+  --popover-foreground: #15171a;
+  --primary: #15171a;
+  --primary-foreground: #f7f7f2;
+  --secondary: #e6e6df;
+  --secondary-foreground: #15171a;
+  --muted: #ebebe4;
+  --muted-foreground: #53575d;
+  --accent: #e8eae3;
+  --accent-foreground: #15171a;
+  --destructive: #a1261d;
+  --destructive-foreground: #ffffff;
+  --destructive-soft: #fbe9e6;
+  --success: #0f6b3c;
+  --success-foreground: #ffffff;
+  --success-soft: #e2f3e8;
+  --warning: #8a4b00;
+  --warning-foreground: #ffffff;
+  --warning-soft: #fbefd9;
+  --info: #1f5fbf;
+  --info-foreground: #ffffff;
+  --info-soft: #e5eefb;
+  --highlight: #fff0a3;
+  --border: #dcdcd3;
+  --input: #83857e;
+  --ring: #1f5fbf;
+  --chart-1: #2b2f36;
+  --chart-2: #1f5fbf;
+  --chart-3: #0f766e;
+  --chart-4: #b25e00;
+  --chart-5: #a1261d;
+  --elevation-1: 0 1px 0 rgb(21 23 26 / 0.06);
+  --elevation-2: 0 12px 28px -10px rgb(21 23 26 / 0.25), 0 0 0 1px rgb(21 23 26 / 0.08);
+}
+
+[data-theme="ledger"].dark {
+  color-scheme: dark;
+  --background: #0f1012;
+  --foreground: #ecebe6;
+  --card: #17191c;
+  --card-foreground: #ecebe6;
+  --popover: #1b1d21;
+  --popover-foreground: #ecebe6;
+  --primary: #ecebe6;
+  --primary-foreground: #121315;
+  --secondary: #24272b;
+  --secondary-foreground: #ecebe6;
+  --muted: #1e2024;
+  --muted-foreground: #a4a7ac;
+  --accent: #24272c;
+  --accent-foreground: #ecebe6;
+  --destructive: #ff9d91;
+  --destructive-foreground: #3b0d08;
+  --destructive-soft: #3a1c19;
+  --success: #74dca2;
+  --success-foreground: #082b17;
+  --success-soft: #14301f;
+  --warning: #ffc266;
+  --warning-foreground: #2f1b00;
+  --warning-soft: #36280f;
+  --info: #8fb4ff;
+  --info-foreground: #0c1d3d;
+  --info-soft: #172640;
+  --highlight: #5c4c0c;
+  --border: #2a2d32;
+  --input: #75797f;
+  --ring: #8fb4ff;
+  --chart-1: #ecebe6;
+  --chart-2: #8fb4ff;
+  --chart-3: #5fd4c4;
+  --chart-4: #f0b45a;
+  --chart-5: #ff9d91;
+  --elevation-1: 0 1px 0 rgb(0 0 0 / 0.5);
+  --elevation-2: 0 20px 40px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.07);
+}

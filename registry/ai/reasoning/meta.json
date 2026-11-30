@@ -1,0 +1,43 @@
+{
+  "id": "reasoning",
+  "name": "Reasoning Disclosure",
+  "category": "ai",
+  "kind": "component",
+  "summary": "A collapsible 'Thinking' panel that opens by itself while the model reasons, shows a live timer, then folds to 'Thought for 14 seconds' once the answer starts, unless the reader took control.",
+  "tags": ["reasoning", "thinking", "chain of thought", "disclosure", "collapsible", "llm", "o1", "extended thinking"],
+  "useWhen": [
+    "Models that stream reasoning or thinking tokens before the answer",
+    "Showing the working behind a decision (refund, match, classification) without crowding the answer",
+    "Reloaded transcripts: pass duration and leave it closed"
+  ],
+  "avoidWhen": [
+    "Discrete agent steps with tool calls and statuses: use agent-plan",
+    "A single tool call's inputs and outputs: use tool-call",
+    "When the model's reasoning is hidden or summarised server-side and there is nothing to show: a ThinkingLabel is enough"
+  ],
+  "states": ["thinking (auto-open, shimmer label, live seconds)", "finished (auto-closes once after 1s)", "closed with known duration", "open", "user-controlled (never auto-toggles again)"],
+  "a11y": [
+    "Radix Collapsible trigger: a button with aria-expanded and aria-controls; Enter and Space toggle",
+    "Content stays mounted for the height animation but is inert and aria-hidden while closed",
+    "aria-busy on the content while reasoning streams",
+    "Reduced motion: no height transition and the label shimmer becomes plain text"
+  ],
+  "notes": [
+    "Reasoning reads as secondary: muted display serif behind a 2px left rule, smaller than the answer",
+    "No brain icon, no sparkles; the label and a small chevron are enough",
+    "Once the reader opens or closes it, the component stops auto-toggling. Respect that; it is the main bug in naive versions"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "neutral"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": ["streaming-text", "button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/reasoning.tsx"]
+  },
+  "status": "stable"
+}

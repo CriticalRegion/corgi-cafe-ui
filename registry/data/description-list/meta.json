@@ -1,0 +1,40 @@
+{
+  "id": "description-list",
+  "name": "Description List",
+  "category": "data",
+  "kind": "component",
+  "summary": "A semantic key-value list for record details with inline or stacked layout, monospaced ids with copy buttons, a Not set fallback and a loading skeleton.",
+  "tags": ["description list", "key value", "definition list", "details", "properties", "metadata", "dl"],
+  "useWhen": [
+    "Showing the fields of one record: customer, deployment, invoice",
+    "Inside a card, drawer or record-inspector panel",
+    "Ids, hashes and keys that people need to copy"
+  ],
+  "avoidWhen": [
+    "Many records side by side: use data-table",
+    "Editable fields: use form fields from forms",
+    "Long prose content: use a normal paragraph"
+  ],
+  "states": ["default", "stacked", "inline", "missing value", "copyable", "copied", "loading"],
+  "a11y": [
+    "Real dl/dt/dd, so assistive tech announces term and value pairs",
+    "Copy button has an aria-label naming the field and announces 'Copied' through a status region",
+    "Skeleton pulse stops under prefers-reduced-motion; dl has aria-busy",
+    "Missing values are text ('Not set'), never an empty gap"
+  ],
+  "notes": [
+    "Terms are muted and values are foreground: the value is what people came for",
+    "Dividers are hairlines with 10px row padding; no boxes around each row",
+    "Truncate ids with mono and truncate, never wrap a hash across lines",
+    "Keep terms to one or two words; the inline layout reserves about a third of the width"
+  ],
+  "tone": "quiet",
+  "themes": ["ledger", "neutral", "civic"],
+  "dependencies": ["lucide-react"],
+  "requires": [],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

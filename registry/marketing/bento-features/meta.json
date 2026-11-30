@@ -1,0 +1,43 @@
+{
+  "id": "bento-features",
+  "name": "Bento features",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "A restrained six-column bento grid where each card leads with a real piece of product UI and the copy sits underneath.",
+  "tags": ["bento", "feature grid", "features", "landing", "cards", "grid"],
+  "useWhen": [
+    "Showing 4-7 capabilities that each have a small visual (a timeline, a status bar, a chart)",
+    "One capability deserves more room: give it span 4 or tall",
+    "A second feature section after feature-rows"
+  ],
+  "avoidWhen": [
+    "Three equal cards with an icon each: write a short list or use feature-rows",
+    "Cards with no visuals and vague copy: the grid then looks like a template",
+    "Dashboards inside the app: use real dashboard cards"
+  ],
+  "states": ["span 2/3/4/6", "tall card", "with or without visual", "with link (whole card clickable)", "single column under md"],
+  "a11y": [
+    "Each card is an <article> with an h3",
+    "When a link is present the whole card is clickable via a stretched ::after, while the link keeps its text",
+    "Decorative visuals are aria-hidden where they carry no information"
+  ],
+  "notes": [
+    "No hover lift, glow or reveal-on-hover CTA: the content does the work",
+    "Vary spans (4+2, 2+2, 3+3) and keep one tall card at most",
+    "Visuals sit on a muted stage with a border-b divider so they read as product, not illustration",
+    "Gets loud if every card has a colourful chart; keep colour to one or two cards"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "atelier"],
+  "dependencies": ["lucide-react"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Magic UI",
+    "url": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "author": "Magic UI",
+    "files": ["apps/www/registry/magicui/bento-grid.tsx"]
+  },
+  "status": "stable"
+}

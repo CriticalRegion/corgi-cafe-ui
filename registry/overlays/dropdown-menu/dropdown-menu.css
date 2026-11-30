@@ -1,0 +1,41 @@
+/* dropdown-menu motion: a short fade and scale that travels 6px away from the anchor. Reduced motion
+   removes the travel and scale and keeps the fade. */
+[data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"] {
+  --dropdown-menu-x: 0px;
+  --dropdown-menu-y: 0px;
+  --dropdown-menu-scale: 0.96;
+}
+[data-slot="dropdown-menu-content"][data-side="top"], [data-slot="dropdown-menu-sub-content"][data-side="top"] { --dropdown-menu-y: 6px; }
+[data-slot="dropdown-menu-content"][data-side="bottom"], [data-slot="dropdown-menu-sub-content"][data-side="bottom"] { --dropdown-menu-y: -6px; }
+[data-slot="dropdown-menu-content"][data-side="left"], [data-slot="dropdown-menu-sub-content"][data-side="left"] { --dropdown-menu-x: 6px; }
+[data-slot="dropdown-menu-content"][data-side="right"], [data-slot="dropdown-menu-sub-content"][data-side="right"] { --dropdown-menu-x: -6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"] { --dropdown-menu-x: 0px !important; --dropdown-menu-y: 0px !important; --dropdown-menu-scale: 1 !important; }
+}
+:root[data-reduced-motion] :is([data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"]) {
+  --dropdown-menu-x: 0px !important;
+  --dropdown-menu-y: 0px !important;
+  --dropdown-menu-scale: 1 !important;
+}
+
+@keyframes dropdown-menu-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--dropdown-menu-x), var(--dropdown-menu-y)) scale(var(--dropdown-menu-scale));
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+@keyframes dropdown-menu-out {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(var(--dropdown-menu-scale));
+  }
+}

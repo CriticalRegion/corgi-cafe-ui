@@ -1,0 +1,40 @@
+{
+  "id": "activity-timeline",
+  "name": "Activity Timeline",
+  "category": "data",
+  "kind": "component",
+  "summary": "A vertical audit feed on a thin rail with toned icon markers, sentence-style events, real timestamps, optional detail and day headings.",
+  "tags": ["timeline", "activity", "feed", "audit log", "history", "events", "changelog"],
+  "useWhen": [
+    "The history of a record: invoice, order, ticket, deployment",
+    "An audit trail where who did what and when matters",
+    "Sidebar activity on a detail page"
+  ],
+  "avoidWhen": [
+    "A social-style feed with replies and reactions: build a comment thread",
+    "Process steps with a current step: use stepper from navigation",
+    "Hundreds of events at once: paginate or virtualise, this renders them all"
+  ],
+  "states": ["default", "grouped by day", "ungrouped", "with detail block", "loading", "empty"],
+  "a11y": [
+    "Semantic ol/li inside labelled sections, headings per day",
+    "Each time is a <time dateTime> with the full date in the title",
+    "Markers are aria-hidden: tone and icon never carry the meaning, the sentence does",
+    "No animation"
+  ],
+  "notes": [
+    "The rail is a 1px border colour line behind ringed markers: it should recede",
+    "Write events as sentences with the actor and the object in strong text, not as 'Status changed'",
+    "Times render in UTC with the zone shown; switch to the user's zone in your app and keep the suffix",
+    "Use tone sparingly: success, warning and danger only for events that are exactly that"
+  ],
+  "tone": "quiet",
+  "themes": ["ledger", "neutral", "civic"],
+  "dependencies": [],
+  "requires": [],
+  "source": {
+    "kind": "original",
+    "name": "Hack Design"
+  },
+  "status": "stable"
+}

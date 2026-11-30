@@ -1,0 +1,42 @@
+{
+  "id": "prompt-suggestions",
+  "name": "Prompt Suggestions",
+  "category": "ai",
+  "kind": "block",
+  "summary": "The empty-thread welcome (display-font greeting, one line of help) with two-line starter cards, plus a sideways-scrolling row of follow-up chips that hand their prompt to the composer.",
+  "tags": ["suggestions", "starter prompts", "empty state", "welcome", "chips", "onboarding", "chat", "assistant"],
+  "useWhen": [
+    "A new, empty chat: show what the assistant is good at with concrete starter prompts",
+    "Follow-up chips after an answer (shorter, show the query, compare)",
+    "Teaching a domain assistant's scope without a tutorial"
+  ],
+  "avoidWhen": [
+    "Autocomplete while typing: use a combobox or command list",
+    "Generic prompts ('Tell me a joke'): write ones specific to the product's data",
+    "More than six cards: people stop reading; pick the best four"
+  ],
+  "states": ["welcome", "cards (entrance stagger)", "chips (overflow scroll)", "narrow (one column)", "hover and focus"],
+  "a11y": [
+    "Suggestions are real buttons in a labelled group",
+    "Cards show the full prompt as text, so the accessible name says exactly what will be sent",
+    "Entrance stagger is skipped under reduced motion (useReducedMotionConfig)"
+  ],
+  "notes": [
+    "The greeting is the one place a big display serif is right; keep it to one line",
+    "Prefer filling the composer over sending immediately, so people can edit before spending a request",
+    "Write suggestions with real nouns from the product (metrics, customers, files), never 'Ask me anything'"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "neutral"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": ["prompt-composer"],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/suggestion.tsx"]
+  },
+  "status": "stable"
+}

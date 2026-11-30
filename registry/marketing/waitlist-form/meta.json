@@ -1,0 +1,43 @@
+{
+  "id": "waitlist-form",
+  "name": "Waitlist form",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "Email waitlist sign-up with validation, submitting, server-error and already-joined states, and a success card showing queue position and a copyable referral link.",
+  "tags": ["waitlist", "signup", "email capture", "beta", "newsletter", "referral", "pre-launch"],
+  "useWhen": [
+    "Pre-launch or private-beta pages",
+    "Hackathon demos where the product is not public yet",
+    "A newsletter sign-up that should confirm in place rather than redirect"
+  ],
+  "avoidWhen": [
+    "Account creation with passwords: use a sign-up form",
+    "The product works without sign-up: use hero-demo-input and let people try it",
+    "Multi-field lead forms: use a form layout"
+  ],
+  "states": ["idle", "client validation error", "submitting", "server error", "success with position", "already joined", "left or centred"],
+  "a11y": [
+    "Labelled email input (sr-only label) with autocomplete=email and inputMode=email",
+    "Errors set aria-invalid and replace the helper text that the input is described by",
+    "Submit button sets aria-busy; the whole region is aria-live polite so success is announced",
+    "Success reveal has no travel under reduced motion"
+  ],
+  "notes": [
+    "The success state is the point: a position number and a referral link make joining feel real",
+    "Put honest proof in the helper (3,180 teams waiting) instead of 'Join thousands'",
+    "Keep the headline about what the product does, not 'Something big is coming'"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "signal", "neutral"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "HyperUI",
+    "url": "https://github.com/markmead/hyperui",
+    "license": "MIT",
+    "author": "Mark Mead",
+    "files": ["public/examples/marketing/newsletter-signup/1.html"]
+  },
+  "status": "stable"
+}

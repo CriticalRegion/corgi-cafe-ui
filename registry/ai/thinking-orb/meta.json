@@ -1,0 +1,35 @@
+{
+  "id": "thinking-orb",
+  "name": "Thinking Orb",
+  "category": "ai",
+  "kind": "animation",
+  "summary": "A ring of dots that breathe in sequence while an agent works, beside the step it is on, settling to success or error; a calmer alternative to a spinner for AI wait states.",
+  "tags": ["thinking", "loading", "agent", "ai", "working", "status", "spinner alternative", "orb"],
+  "useWhen": [
+    "An agent or model is working for a few seconds and you can name the step (wait, made legible)",
+    "Inline beside a chat message, a tool call or a card that is being generated",
+    "Multi-step runs where the label changes as the agent moves on"
+  ],
+  "avoidWhen": [
+    "Waits under ~400ms: show nothing, or the result",
+    "When you know the progress: use progress-status with a real percentage or steps",
+    "Waits for streamed text: text-shimmer on the label or streaming-text reads better"
+  ],
+  "states": ["thinking", "done", "error", "small inline", "reduced motion (static dots)"],
+  "a11y": [
+    "role=status with aria-live=polite, so the label is announced when it changes, not every frame",
+    "Colour is not the only signal: the label says done or what failed",
+    "Reduced motion: dots stay still"
+  ],
+  "notes": [
+    "The label is the real UI: name the step and its scope (Searching 14 documents), never just Thinking",
+    "The animation stops when done; a loop that keeps going after the work ends reads as stuck",
+    "10 dots at 28px; fewer dots for small inline sizes"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "signal", "neutral"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": { "kind": "inspired", "name": "Thinking Orbs", "url": "https://github.com/Jakubantalik/thinking-orbs" },
+  "status": "stable"
+}

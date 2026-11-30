@@ -1,0 +1,43 @@
+{
+  "id": "testimonials",
+  "name": "Testimonials",
+  "category": "marketing",
+  "kind": "block",
+  "summary": "One outcome-led featured quote with a big metric, plus a masonry wall of shorter quotes, each with real-format attribution: name, role, company, and where and when it was said.",
+  "tags": ["testimonials", "quotes", "social proof", "reviews", "customer stories", "masonry"],
+  "useWhen": [
+    "Landing pages that need proof after features and before pricing",
+    "You have at least one quote with a measurable result",
+    "Linking quotes to their source (G2, LinkedIn, a case study)"
+  ],
+  "avoidWhen": [
+    "Product reviews with star ratings: use product-reviews",
+    "You only have logos: use logo-strip",
+    "Auto-rotating carousels: they hide most quotes and are hard to read"
+  ],
+  "states": ["featured with metric", "featured without metric", "wall only", "photo or initials avatar", "linked or plain source"],
+  "a11y": [
+    "Each quote is a <figure> with <blockquote> and <figcaption>",
+    "Avatar photos are decorative (empty alt) because the name is printed beside them",
+    "Source links are real links with visible text"
+  ],
+  "notes": [
+    "Attribution is what makes it believable: full name, real title, company, and a dated source",
+    "Lead with the metric (3 days) and quote the specific pain, not 'game-changer'",
+    "Mix photo and initials avatars freely; never use stock-photo faces for real customers",
+    "Masonry columns keep varied quote lengths from leaving holes; do not force equal heights"
+  ],
+  "tone": "quiet",
+  "themes": ["atelier", "neutral", "ledger"],
+  "dependencies": [],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Tailark",
+    "url": "https://github.com/tailark/blocks",
+    "license": "MIT",
+    "author": "Irung",
+    "files": ["registry/bases/base/mist/blocks/testimonials/two.tsx"]
+  },
+  "status": "stable"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "tool-approval",
+  "name": "Tool Approval",
+  "category": "ai",
+  "kind": "block",
+  "summary": "Human-in-the-loop approval for agent actions: one pending card at a time with the command, fields or a unified diff, Deny and Allow (press-and-hold for destructive calls), and decided calls folding into a one-line trace.",
+  "tags": ["approval", "human in the loop", "agent", "tool call", "permission", "diff", "confirm", "allow", "deny", "coding agent"],
+  "useWhen": [
+    "Agents that must ask before running commands, writing files or sending messages",
+    "Showing a proposed file edit as a diff with Apply and Deny",
+    "Keeping a compact audit trail of what was allowed, denied and what failed"
+  ],
+  "avoidWhen": [
+    "Calls that run without asking: use tool-call",
+    "Reviewing many files of changes at once: a full diff review with per-file decisions fits better",
+    "A single irreversible user action outside an agent: use an alert dialog"
+  ],
+  "states": ["approval requested", "N waiting", "running (output streams)", "done", "denied", "failed", "destructive (hold to allow)", "auto-approved after 'don't ask again'"],
+  "a11y": [
+    "Each pending card is a labelled section; Escape inside it denies",
+    "After a keyboard decision focus moves to the next card instead of falling to the page",
+    "Hold to allow works with Space or Enter held as well as the pointer, and cancels on blur or release",
+    "Diff lines carry screen-reader 'added' and 'removed' words; trace rows are buttons with aria-expanded",
+    "MotionConfig reducedMotion=user: entrances and height changes become instant"
+  ],
+  "notes": [
+    "One decision at a time on top, history above as quiet one-liners: the stack never grows into a wall of cards",
+    "Destructive calls are the only place red appears, and they can never be auto-approved",
+    "The diff uses success-soft and destructive-soft rows, not saturated green and red"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "neutral", "signal"],
+  "dependencies": ["lucide-react", "motion"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Kokonut UI",
+    "url": "https://github.com/kokonut-labs/kokonutui",
+    "license": "MIT",
+    "author": "kokonutUI",
+    "files": ["components/kokonutui/ai-tool-approval.tsx", "components/kokonutui/ai-diff-review.tsx"]
+  },
+  "status": "stable"
+}

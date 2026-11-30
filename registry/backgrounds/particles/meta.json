@@ -1,0 +1,40 @@
+{
+  "id": "particles",
+  "name": "Particles",
+  "category": "backgrounds",
+  "kind": "animation",
+  "summary": "A canvas field of drifting particles with gentle pointer parallax and an optional starfield twinkle, tinted by a theme token and paused whenever it is off-screen.",
+  "tags": ["particles", "starfield", "stars", "dust", "canvas", "parallax", "hero background", "space"],
+  "useWhen": [
+    "A space, satellite, AI or 'night sky' hero (twinkle on)",
+    "A little floating dust inside one waitlist or launch card"
+  ],
+  "avoidWhen": [
+    "Any working UI surface",
+    "When another animated background is already on the page",
+    "Very large quantities on mobile: scale quantity with area"
+  ],
+  "states": ["drifting", "pointer parallax", "paused (off-screen or tab hidden)", "reduced motion (one still frame)", "theme change (recoloured)"],
+  "a11y": [
+    "aria-hidden and pointer-events-none; the pointer listener is passive and read-only",
+    "Reduced motion draws one still frame: no drift, no twinkle, no parallax"
+  ],
+  "notes": [
+    "Foreground colour at the default alphas reads as stars in dark mode and as fine dust in light mode",
+    "Keep quantity near 1 per 6,000px²; denser looks like a screensaver",
+    "Performance: one 2D canvas, one arc fill per particle per frame at display refresh rate. 150 particles is well under 1ms per frame; the loop stops completely off-screen and in hidden tabs"
+  ],
+  "tone": "expressive",
+  "themes": ["signal", "neutral", "studio"],
+  "dependencies": ["motion"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "Magic UI",
+    "url": "https://github.com/magicuidesign/magicui",
+    "license": "MIT",
+    "author": "Magic UI",
+    "files": ["apps/www/registry/magicui/particles.tsx"]
+  },
+  "status": "stable"
+}

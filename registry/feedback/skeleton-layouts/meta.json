@@ -1,0 +1,45 @@
+{
+  "id": "skeleton-layouts",
+  "name": "Skeleton layouts",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "A shimmering Skeleton primitive plus table, stat card, list and text presets sized to the loaded content, wrapped in one polite loading announcement.",
+  "tags": ["skeleton", "loading", "placeholder", "shimmer", "table", "card", "list"],
+  "useWhen": [
+    "Content with a known shape is loading for more than about 300 ms (tables, cards, lists, articles)",
+    "You need the page not to jump when data arrives",
+    "Replacing a spinner that sits in the middle of an otherwise blank region"
+  ],
+  "avoidWhen": [
+    "Short waits under 300 ms: render nothing or keep the previous content",
+    "A background action with a known step or percentage: use progress-status",
+    "Unknown or highly variable layout: show a small spinner inside the region instead",
+    "The request failed or returned nothing: switch to empty-state"
+  ],
+  "states": ["loading", "shimmer", "reduced motion (static)", "table", "cards", "list", "text"],
+  "a11y": [
+    "SkeletonGroup sets role=status and aria-busy and announces its label once; individual blocks are aria-hidden",
+    "Shimmer stops under prefers-reduced-motion and the gallery's reduced-motion switch, leaving static muted blocks",
+    "Remove the group (do not leave aria-busy) when content arrives so the next announcement is the content",
+    "Placeholders are not focusable and never contain interactive controls"
+  ],
+  "notes": [
+    "Match height, widths and gaps of the real content; a skeleton that is the wrong size is worse than a spinner",
+    "The shimmer is an 8% foreground sweep over a 7% foreground base, which reads on all six themes in light and dark",
+    "Vary the last text line and the table opacity slightly so it looks like content, not a grid",
+    "Gets noisy when many blocks shimmer in sync on a large screen: use the 4 to 6 rows the viewport really needs"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "ledger", "studio"],
+  "dependencies": [],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/skeleton.tsx"]
+  },
+  "status": "stable"
+}

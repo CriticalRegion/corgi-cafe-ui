@@ -1,0 +1,44 @@
+{
+  "id": "empty-state",
+  "name": "Empty state",
+  "category": "feedback",
+  "kind": "component",
+  "summary": "A composable empty state with an icon tile, title, description and actions, shown here as first use, no results with a clear-filters action, and an error with retry.",
+  "tags": ["empty state", "zero state", "no results", "first run", "error state", "retry", "shadcn"],
+  "useWhen": [
+    "A list, table or dashboard card has nothing to show yet and the user can fix that (first use)",
+    "Filters or a search return zero rows (name the filters, offer Clear all)",
+    "A data request failed and the region needs a retry (error tone)"
+  ],
+  "avoidWhen": [
+    "Data is still loading: use skeleton-layouts so the layout does not jump",
+    "A short inline hint inside a small control (empty select): use plain muted text",
+    "A failure that affects the whole page: use banner or a full error page"
+  ],
+  "states": ["first use", "no results", "error", "compact", "with one action", "with two actions"],
+  "a11y": [
+    "Real heading element (h2 by default, as prop to change level) so it joins the document outline",
+    "Icon tile is aria-hidden; the title and description carry the message",
+    "Not a live region by default: it appears with the content, add role=alert on the container only when it replaces content after a user action fails",
+    "Actions are ordinary Buttons, so keyboard and focus rings come for free"
+  ],
+  "notes": [
+    "Say what is missing, why, and the single next step: 'No invoices yet' beats 'Nothing here'",
+    "No illustration on purpose; a small icon tile keeps dense product screens calm",
+    "Error tone only recolours the tile; keep the title factual and add 'your data is safe' only when it is true",
+    "The dashed border marks the slot; drop it with border-0 when the empty state sits inside a card"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "atelier", "ledger"],
+  "dependencies": ["class-variance-authority"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/empty.tsx"]
+  },
+  "status": "stable"
+}

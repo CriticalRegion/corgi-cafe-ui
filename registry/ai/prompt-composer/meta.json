@@ -1,0 +1,45 @@
+{
+  "id": "prompt-composer",
+  "name": "Prompt Composer",
+  "category": "ai",
+  "kind": "component",
+  "summary": "The chat input box: autosizing textarea, file chips (button, paste and drop), a model picker with descriptions, Send that becomes Stop while generating, a keyboard hint, and real error and disabled states.",
+  "tags": ["prompt", "composer", "chat input", "textarea", "attachments", "model picker", "send", "stop", "llm", "ai"],
+  "useWhen": [
+    "The input at the bottom of any assistant or agent chat",
+    "A single-shot generator (draft an email, write SQL) that needs model choice and attachments",
+    "When you need Stop while the reply streams (status submitted or streaming plus onStop)"
+  ],
+  "avoidWhen": [
+    "A plain search field: use a search input or the command palette",
+    "Long-form editing of a document: use a real editor",
+    "Inline edit-in-place of an existing message: a small textarea with Save and Cancel is lighter"
+  ],
+  "states": ["empty (send disabled)", "typing", "with attachments", "dragging files over", "submitted (spinner)", "streaming (stop)", "error", "disabled with reason"],
+  "a11y": [
+    "Enter sends, Shift+Enter adds a line, and nothing sends during IME composition",
+    "Esc stops a generation; Backspace in an empty box removes the last attachment",
+    "Labelled textarea described by the hint and the error; aria-invalid on error; the error row is role=alert",
+    "Model picker is a Radix dropdown radio group (arrow keys, typeahead, checked state)",
+    "Every icon button has an aria-label (Attach files, Send message, Stop generating, Remove <file>)"
+  ],
+  "notes": [
+    "One filled circular button (send/stop) is the only primary in the box; everything else is ghost",
+    "Focus shows on the whole box (border plus a soft ring), not on the textarea, so it reads as one control",
+    "The disabled state says why and when it lifts. Never just grey it out",
+    "Autosize uses field-sizing: content with a 15rem cap; older browsers fall back to a fixed one-line box that scrolls"
+  ],
+  "tone": "quiet",
+  "themes": ["studio", "neutral"],
+  "dependencies": ["lucide-react", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "Vercel AI Elements",
+    "url": "https://github.com/vercel/ai-elements",
+    "license": "Apache-2.0",
+    "author": "Vercel, Inc.",
+    "files": ["packages/elements/src/prompt-input.tsx"]
+  },
+  "status": "stable"
+}

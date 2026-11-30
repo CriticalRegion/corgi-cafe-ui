@@ -1,0 +1,45 @@
+{
+  "id": "expandable-card",
+  "name": "Expandable Card",
+  "category": "motion",
+  "kind": "animation",
+  "summary": "A card that morphs into its detail dialog through shared layoutIds (card, media, title), built on Radix Dialog so focus, Escape and scroll lock are correct.",
+  "tags": ["shared layout", "layoutId", "card to detail", "morph", "expand", "dialog", "hero transition", "magic move"],
+  "useWhen": [
+    "Browsing a grid where opening an item should feel like the same object getting bigger (continuity): gallery, roadmap, product, recipe cards",
+    "The detail view reuses the card's art and title, so the eye can track them through the morph",
+    "A few cards per screen (up to ~20)"
+  ],
+  "avoidWhen": [
+    "The detail is a full page with its own URL and back button: navigate, and use route-transition or the View Transitions API",
+    "Dense tables or lists: a sheet or plain dialog opens faster",
+    "Forms or confirmations: use a standard dialog; the morph adds nothing there"
+  ],
+  "states": ["closed", "opening (morph)", "open", "closing (morph back)", "controlled open", "reduced motion (fade, no morph)"],
+  "a11y": [
+    "Radix Dialog: focus moves into the dialog, is trapped, and returns to the card on close",
+    "Escape and overlay click close; body scroll is locked while open",
+    "The detail title is the dialog's accessible name (Dialog.Title)",
+    "The card is a real button (Enter and Space open it)",
+    "Reduced motion: layoutIds are dropped and the dialog fades"
+  ],
+  "notes": [
+    "Only morph what exists in both views (media, title, subtitle); body copy fades in after the morph starts",
+    "Uses spring.smooth (0.35s, bounce 0.1); more bounce makes a large surface wobble",
+    "Media should be the same image or art in both states, cropped differently, never a different picture",
+    "Loud if the grid has many large cards morphing to full screen; cap the dialog at max-w-lg"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "atelier", "studio"],
+  "dependencies": ["lucide-react", "motion", "radix-ui"],
+  "requires": ["button"],
+  "source": {
+    "kind": "adapted",
+    "name": "motion-primitives",
+    "url": "https://github.com/ibelick/motion-primitives",
+    "license": "MIT",
+    "author": "ibelick",
+    "files": ["components/core/morphing-dialog.tsx"]
+  },
+  "status": "stable"
+}

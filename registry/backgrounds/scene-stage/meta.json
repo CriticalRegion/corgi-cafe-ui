@@ -1,0 +1,35 @@
+{
+  "id": "scene-stage",
+  "name": "3D Scene Stage",
+  "category": "backgrounds",
+  "kind": "component",
+  "summary": "A React Three Fiber stage with anti-slop defaults: offline studio lighting, tone mapping, contact shadows, a framed 30° camera, damped orbit, a loading poster and pausing off-screen.",
+  "tags": ["3d", "three.js", "react-three-fiber", "drei", "gltf", "product", "model", "hero", "webgl"],
+  "useWhen": [
+    "Showing a real 3D model (product, device, building, character) where turning it explains something a picture can't",
+    "A landing hero with one 3D object, as the page's single expressive moment",
+    "Starting any custom R3F scene, so lighting, shadows and performance are right from the first frame"
+  ],
+  "avoidWhen": [
+    "A product viewer that should offer AR on phones: use product-viewer (model-viewer)",
+    "Spinning primitives with no meaning: use a 2D visual instead",
+    "Dashboards and app chrome"
+  ],
+  "states": ["loading (poster and progress)", "interactive orbit", "turntable", "off-screen (paused)", "slow device (lower resolution)", "reduced motion (no auto-rotation)"],
+  "a11y": [
+    "role=img with a label describing the scene",
+    "Zoom off by default so the wheel still scrolls the page",
+    "Auto-rotation stops under reduced motion; loading status is announced"
+  ],
+  "notes": [
+    "Compress models before shipping: npx @gltf-transform/cli optimize in.glb out.glb (Draco or meshopt, KTX2)",
+    "Lightformers give studio light with no network; pass environment=\"city\" etc. for drei's HDRI presets (fetched from a CDN) or { files } for your own Poly Haven HDRI",
+    "Run npm run 3d -- --checklist before shipping; this entry covers lighting, tone mapping, grounding, camera, loading and performance, but not the model itself"
+  ],
+  "tone": "expressive",
+  "themes": ["neutral", "studio", "atelier"],
+  "dependencies": ["three", "@react-three/fiber", "@react-three/drei", "motion"],
+  "requires": [],
+  "source": { "kind": "original", "name": "Hack Design" },
+  "status": "stable"
+}

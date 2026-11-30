@@ -1,0 +1,45 @@
+{
+  "id": "otp-input",
+  "name": "OTP Input",
+  "category": "forms",
+  "kind": "component",
+  "summary": "A one-time-code field with separate slots over a single real input, so paste, SMS autofill and screen readers work, plus grouping, loading and error states.",
+  "tags": ["otp", "one time code", "verification", "2fa", "pin", "input-otp", "code input"],
+  "useWhen": [
+    "Email or SMS verification codes and two-factor authentication",
+    "Short PINs or recovery codes where the user sees each character slot",
+    "Any code of fixed length where paste and autofill must work"
+  ],
+  "avoidWhen": [
+    "Variable-length or long tokens: use text-field",
+    "Free text that merely looks like a code (promo codes): use text-field",
+    "Passwords: never mask this component's value or reuse it for secrets that must be hidden"
+  ],
+  "states": ["empty", "typing", "active slot", "filled", "complete", "loading (verifying)", "error", "disabled", "grouped"],
+  "a11y": [
+    "A single native input (input-otp) carries focus, value, autocomplete=one-time-code and inputMode",
+    "Visible label via htmlFor; hint and error linked with aria-describedby; error is role=alert and sets aria-invalid",
+    "Slots are decorative (aria-hidden) so screen readers hear one field, not six",
+    "Paste fills all slots; Backspace and arrow keys move the caret; caret blink only runs with motion allowed",
+    "While verifying the input is disabled and aria-busy is set"
+  ],
+  "notes": [
+    "Keep it centred or left-aligned with its label; do not stretch slots to full width on desktop",
+    "onComplete can return a promise: the field shows a spinner and blocks input until it settles",
+    "Group 6 digits as 3+3 for readability; do not group 4 or fewer",
+    "Quiet; the active slot gets the ring colour, nothing animates besides the caret"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "civic"],
+  "dependencies": ["input-otp", "lucide-react"],
+  "requires": [],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui on input-otp",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/input-otp.tsx"]
+  },
+  "status": "stable"
+}

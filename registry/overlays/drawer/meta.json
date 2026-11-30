@@ -1,0 +1,45 @@
+{
+  "id": "drawer",
+  "name": "Drawer",
+  "category": "overlays",
+  "kind": "component",
+  "summary": "A draggable bottom sheet built on Vaul with snap points, velocity-based dismissal and a grab handle, the right overlay for touch screens.",
+  "tags": ["drawer", "bottom sheet", "vaul", "mobile", "gesture", "snap points", "overlay"],
+  "useWhen": [
+    "Mobile and touch-first actions where thumbs reach the bottom of the screen",
+    "A sheet that should be swipe-dismissible or expandable by dragging (snap points)",
+    "The mobile half of a responsive dialog (dialog above 640px, drawer below)"
+  ],
+  "avoidWhen": [
+    "Desktop-first confirmations: use dialog or alert-dialog",
+    "A persistent side panel on large screens: use sheet or a resizable pane",
+    "Destructive confirmations that must not dismiss by swipe: use alert-dialog"
+  ],
+  "states": ["closed", "open", "dragging", "snap points", "scrollable body", "direction: bottom, top, left, right"],
+  "a11y": [
+    "role=dialog with aria-modal; focus is trapped and returns to the trigger on close",
+    "Escape and a tap on the scrim close it; the drag gesture is an enhancement, never the only way out",
+    "Always render DrawerTitle (sr-only is fine); a description is recommended",
+    "Vaul stops a drag from starting inside elements marked data-vaul-no-drag (DrawerBody) so content can scroll",
+    "Reduced motion collapses the CSS transitions to an instant open and close"
+  ],
+  "notes": [
+    "Vaul upstream is in maintenance mode but stable on React 19; pin the version",
+    "Give the footer large, full-width buttons; this is a touch surface",
+    "For snap points, make the body overflow-hidden until it reaches the top snap",
+    "Use the dialog on desktop: see the responsive demo for the matchMedia switch"
+  ],
+  "tone": "quiet",
+  "themes": ["neutral", "signal", "studio", "civic"],
+  "dependencies": ["vaul"],
+  "requires": ["button", "dialog"],
+  "source": {
+    "kind": "adapted",
+    "name": "shadcn/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "license": "MIT",
+    "author": "shadcn",
+    "files": ["apps/v4/registry/new-york-v4/ui/drawer.tsx"]
+  },
+  "status": "stable"
+}
