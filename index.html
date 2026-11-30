@@ -1,12 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="corgi">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=/app/" />
-    <title>Delay Repay</title>
-    <script>location.replace("/app/" + location.search + location.hash);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>Delay Repay · UK rail companion</title>
+    <meta name="description" content="Prepare a UK rail compensation claim and try a clearly simulated end-to-end claim journey." />
+    <meta property="og:title" content="Delay Repay Bot" />
+    <meta property="og:description" content="Your ticket, a clear compensation estimate, and a prepared claim. A UK rail demo." />
+    <meta property="og:type" content="website" />
+    <script>
+      // Render the app here, not a redirect: production may serve this page for any route.
+      try {
+        var t = localStorage.getItem("delay-repay-theme.v2");
+        if (t) document.documentElement.dataset.theme = t;
+        var m = localStorage.getItem("delay-repay-mode.v2");
+        if (m === "dark") document.documentElement.classList.add("dark");
+      } catch (e) {}
+    </script>
   </head>
-  <body>
-    <p><a href="/app/">Open the app</a></p>
+  <body class="bg-background text-foreground antialiased">
+    <div id="root"></div>
+    <script type="module" src="/app/main.tsx"></script>
   </body>
 </html>
