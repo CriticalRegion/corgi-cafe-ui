@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { BlocksIcon, ExternalLinkIcon, HomeIcon, MoonIcon, PaletteIcon, SearchIcon, SunIcon, TrainFrontIcon } from "lucide-react";
+import { AlertCircleIcon, BlocksIcon, CheckCircle2Icon, ExternalLinkIcon, HomeIcon, MoonIcon, PaletteIcon, SearchIcon, ShieldCheckIcon, SunIcon, TrainFrontIcon } from "lucide-react";
 import { Button } from "@/registry/actions/button";
 import { CopyButton } from "@/registry/actions/copy-button";
 import { StatusBadge } from "@/registry/data/status-badge";
@@ -40,7 +40,7 @@ import { parseTicket } from "./lib/tickets";
 import { SAMPLE_EMAILS } from "./lib/types";
 import { ClaimDrafts } from "./pages/ClaimDrafts";
 import { Wallet } from "./pages/Wallet";
-import type { Claim } from "./lib/types";
+import type { Claim, Journey, Ticket } from "./lib/types";
 import { categories, entries, galleryHref, importLine, loadExports, matches, type KitEntry } from "./kit";
 import { THEMES, useTheme, type Mode } from "./theme";
 
@@ -178,23 +178,179 @@ export function App() {
 
 // ---- Home: where the product gets built ---------------------------------------------------------
 function HomePage() {
-  const journeys = useMemo(() => buildJourneys(SAMPLE_EMAILS.map(parseTicket)), []);
-  const [claims, setClaims] = useState<Claim[]>([]);
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState<{ tone: "error" | "success"; text: string } | null>(null);
+  const [saved, setSaved] = useState(() => readHomeData());
+  const [storageError, setStorageError] = useState(saved.storageError);
+  const [canPersist, setCanPersist] = useState(saved.canPersist);
+  const tickets = saved.tickets;
+  const claims = saved.claims;
+  const journeys = useMemo(() => buildJourneys(tickets), [tickets]);
+
+  useEffect(() => {
+    if (!canPersist) return;
+    try {
+      window.localStorage.setItem(HOME_STORAGE_KEY, JSON.stringify({ version: 1, tickets, claims }));
+      setStorageError("");
+    } catch {
+      setStorageError("Your changes are still here for this visit, but your browser could not save them. Check available storage and keep this tab open before leaving.");
+      setCanPersist(false);
+    }
+  }, [tickets, claims, canPersist]);
+
+  function addTicket() {
+    try {
+      const ticket = parseTicket(email);
+      if (tickets.some((item) => item.id === ticket.id)) {
+        setMessage({ tone: "error", text: "That ticket is already in your wallet. No duplicate was added." });
+        return;
+      }
+      // Check against the demo rail timetable before accepting it into the wallet.
+      buildJourneys([ticket]);
+      setSaved((current) => ({ ...current, tickets: [...current.tickets, ticket] }));
+      setEmail("");
+      setMessage({ tone: "success", text: `${ticket.fromName} to ${ticket.toName} is now in your wallet.` });
+    } catch (error) {
+      setMessage({ tone: "error", text: error instanceof Error ? error.message : "We couldn't read that ticket. Check the email and try again." });
+    }
+  }
+
+  function addSample(sample: string) {
+    setEmail(sample);
+    setMessage(null);
+  }
+
+  function createClaim(journey: Journey) {
+    if (claims.some((claim) => claim.journey.ticket.id === journey.ticket.id)) return;
+    try {
+      const claim = draftClaim(journey);
+      setSaved((current) => ({ ...current, claims: [...current.claims, claim] }));
+      setMessage({ tone: "success", text: "Your claim draft is ready below. Review it before copying." });
+    } catch (error) {
+      setMessage({ tone: "error", text: error instanceof Error ? error.message : "This journey could not be drafted." });
+    }
+  }
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-7">
+      <section className="relative overflow-hidden rounded-2xl border bg-card p-5 shadow-xs sm:p-8">
+        <div className="pointer-events-none absolute -right-12 -top-16 size-52 rounded-full border-[28px] border-primary/10 sm:size-64" aria-hidden="true" />
+        <div className="relative max-w-3xl">
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground">
+            <TrainFrontIcon className="size-3.5 text-primary" />
+            A calmer way to claim
+          </div>
+          <PageHeader
+            title="A late train? Let's sort it."
+            description="Paste the text of your e-ticket email. We’ll check it against the demo timetable and prepare a claim you can review and copy."
+          />
+          <form className="mt-6 space-y-3" onSubmit={(event) => { event.preventDefault(); addTicket(); }}>
+            <label htmlFor="ticket-email" className="block text-sm font-medium">Ticket email</label>
+            <textarea
+              id="ticket-email"
+              value={email}
+              onChange={(event) => { setEmail(event.target.value); setMessage(null); }}
+              placeholder="Paste the e-ticket email text here…"
+              rows={7}
+              className="w-full resize-y rounded-xl border bg-background px-3.5 py-3 font-mono text-sm leading-relaxed shadow-xs outline-none transition focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30"
+              aria-describedby="email-help"
+            />
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <p id="email-help" className="max-w-lg text-xs leading-relaxed text-muted-foreground">We only read the pasted text in this browser. No account or email connection needed.</p>
+              <Button type="submit" disabled={!email.trim()} className="w-full sm:w-auto">
+                <SearchIcon />
+                Check ticket
+              </Button>
+            </div>
+          </form>
+          <div className="mt-5 border-t pt-4">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Try a sample ticket</p>
+            <div className="flex flex-wrap gap-2">
+              {SAMPLE_EMAILS.map((sample, index) => {
+                const operator = index === 0 ? "Avanti West Coast" : index === 1 ? "LNER" : "GWR";
+                return <Button key={operator} type="button" size="sm" variant="outline" onClick={() => addSample(sample)}>{operator}</Button>;
+              })}
+            </div>
+            <p className="mt-2 text-xs text-muted-foreground">Samples use mock rail data and can be added to your wallet.</p>
+          </div>
+        </div>
+      </section>
+
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="flex items-start gap-3 rounded-xl border bg-muted/50 p-4">
+          <ShieldCheckIcon className="mt-0.5 size-5 shrink-0 text-primary" />
+          <div><p className="text-sm font-semibold">Mock rail data</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">Delay times are examples from a fixed demo timetable, not live or verified rail information.</p></div>
+        </div>
+        <div className="flex items-start gap-3 rounded-xl border bg-muted/50 p-4">
+          <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-primary" />
+          <div><p className="text-sm font-semibold">Draft only. Nothing is submitted.</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">Check the operator’s rules and evidence, then copy the text into their claim form yourself.</p></div>
+        </div>
+      </div>
+
+      {storageError && (
+        <div role="alert" className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm">
+          <AlertCircleIcon className="mt-0.5 size-4 shrink-0 text-destructive" />
+          <div><p className="font-semibold">Browser storage needs attention</p><p className="mt-1 text-muted-foreground">{storageError}</p></div>
+        </div>
+      )}
+      {message && (
+        <div role={message.tone === "error" ? "alert" : "status"} className={`flex items-start gap-2 rounded-lg border px-3 py-2.5 text-sm ${message.tone === "error" ? "border-destructive/30 bg-destructive/5 text-destructive" : "border-primary/25 bg-primary/5 text-foreground"}`}>
+          {message.tone === "error" ? <AlertCircleIcon className="mt-0.5 size-4 shrink-0" /> : <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-primary" />}
+          <span>{message.text}</span>
+        </div>
+      )}
+
       <OwedBanner journeys={journeys} />
-      <PageHeader
-        title="Delay Repay Bot"
-        description="Your train tickets, how late each train was, and the compensation you're owed. One tap drafts the claim."
-      />
       <Wallet
         journeys={journeys}
-        onDraft={(j) => setClaims((c) => (c.some((x) => x.journey.ticket.id === j.ticket.id) ? c : [...c, draftClaim(j)]))}
+        onDraft={createClaim}
         drafted={claims.map((c) => c.journey.ticket.id)}
       />
       <ClaimDrafts claims={claims} />
     </div>
   );
+}
+
+const HOME_STORAGE_KEY = "corgi-cafe.delay-repay.home.v1";
+
+function readHomeData(): { tickets: Ticket[]; claims: Claim[]; storageError: string; canPersist: boolean } {
+  try {
+    const raw = window.localStorage.getItem(HOME_STORAGE_KEY);
+    if (raw === null) {
+      // Start empty so choosing and checking a sample demonstrates the complete flow.
+      return { tickets: [], claims: [], storageError: "", canPersist: true };
+    }
+    const parsed = JSON.parse(raw) as { version?: number; tickets?: Ticket[]; claims?: Claim[] };
+    if (parsed.version !== 1 || !Array.isArray(parsed.tickets) || !Array.isArray(parsed.claims)) {
+      throw new Error("Saved wallet data has an unexpected format.");
+    }
+    const tickets = parsed.tickets;
+    const claims = parsed.claims;
+    if (tickets.some((ticket) => !ticket ||
+      [ticket.id, ticket.operator, ticket.from, ticket.to, ticket.fromName, ticket.toName, ticket.departs, ticket.arrives, ticket.bookingRef].some((field) => typeof field !== "string" || !field) ||
+      !["single", "return"].includes(ticket.type) || !["email", "photo", "sample"].includes(ticket.source))) {
+      throw new Error("Saved wallet data could not be read safely.");
+    }
+    // Validate saved ticket records against the supported demo timetable before rendering them.
+    const journeys = buildJourneys(tickets);
+    if (claims.some((claim) => !claim || typeof claim.id !== "string" || typeof claim.body !== "string" || !claim.journey?.ticket?.id)) {
+      throw new Error("Saved claim drafts could not be read safely.");
+    }
+    const safeClaims = claims.map((claim) => {
+      const journey = journeys.find((item) => item.ticket.id === claim.journey.ticket.id);
+      if (!journey || claim.status !== "draft") throw new Error("A saved claim does not match this wallet.");
+      // Rebuild dates, links and amounts from validated ticket data, not arbitrary saved fields.
+      return { ...draftClaim(journey), body: claim.body };
+    });
+    return { tickets, claims: safeClaims, storageError: "", canPersist: true };
+  } catch (error) {
+    return {
+      tickets: [],
+      claims: [],
+      storageError: `We couldn't read your saved wallet, so we have not replaced it or loaded demo tickets. ${error instanceof Error ? error.message : "Browser storage is unavailable."}`,
+      canPersist: false,
+    };
+  }
 }
 
 function KitPage({ category, theme, setTheme }: { category?: string; theme: string; setTheme: (t: string) => void }) {

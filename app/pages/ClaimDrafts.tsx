@@ -15,7 +15,7 @@ export function ClaimDrafts({ claims }: { claims: Claim[] }) {
   return (
     <section aria-labelledby="claims-title" className="space-y-3">
       <h2 id="claims-title" className="font-display text-lg font-semibold">
-        Claim drafts <span className="text-sm font-normal text-muted-foreground">· ready to send</span>
+        Claim drafts <span className="text-sm font-normal text-muted-foreground">· review before submitting</span>
       </h2>
       <ul className="space-y-3">
         {claims.map((c) => {

@@ -27,8 +27,8 @@ export function OwedBanner({ journeys, loading = false, action }: { journeys: Jo
   }
 
   return (
-    <Banner tone="info" icon={<PoundSterlingIcon />} title={`You're owed ${gbp.format(totalOwedPence(journeys) / 100)}`} action={action}>
-      across {claimable.length} delayed {claimable.length === 1 ? "journey" : "journeys"}. It took you 0 minutes.
+    <Banner tone="info" icon={<PoundSterlingIcon />} title={`Estimated compensation: ${gbp.format(totalOwedPence(journeys) / 100)}`} action={action}>
+      across {claimable.length} delayed {claimable.length === 1 ? "journey" : "journeys"}, based on mock rail data.
     </Banner>
   );
 }
