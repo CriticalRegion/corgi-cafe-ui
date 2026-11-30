@@ -26,7 +26,7 @@ export function Wallet({ journeys, onDraft, drafted = [] }: { journeys: Journey[
             <TrainFrontIcon />
           </EmptyMedia>
           <EmptyTitle>No tickets checked yet</EmptyTitle>
-          <EmptyDescription>Paste a ticket email above, or choose a sample, and we’ll look for a delay.</EmptyDescription>
+          <EmptyDescription>Link a demo ticket source, paste an email, or choose a sample to get started.</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
@@ -37,7 +37,7 @@ export function Wallet({ journeys, onDraft, drafted = [] }: { journeys: Journey[
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[.12em] text-primary">02 · Your tickets</p>
-          <h2 id="wallet-title" className="mt-1 font-display text-xl font-semibold tracking-tight">
+          <h2 id="wallet-title" tabIndex={-1} className="mt-1 font-display text-xl font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring">
             Journey wallet <span className="text-sm font-normal text-muted-foreground">· {journeys.length}</span>
           </h2>
         </div>

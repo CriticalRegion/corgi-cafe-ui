@@ -24,6 +24,7 @@ import {
 } from "@/registry/navigation/app-shell";
 import { DEMO_PROFILE, ManagedClaimDemo, type PassengerProfile } from "./components/ManagedClaimDemo";
 import { PassengerOnboarding } from "./components/PassengerOnboarding";
+import { LinkedTicketSources, type DemoTicketSource, type TicketImportResult } from "./components/LinkedTicketSources";
 import { OwedBanner } from "./components/OwedBanner";
 import { TicketParseError, WalletLoading } from "./components/States";
 import { buildJourneys, draftClaim } from "./lib/refund";
@@ -174,6 +175,26 @@ function HomePage() {
     createClaim(journey);
   }
 
+  useEffect(() => {
+    if (!pendingJourney || !onboardingOpen) return;
+    const input = document.getElementById("passenger-name");
+    input?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
+    input?.focus({ preventScroll: true });
+  }, [pendingJourney, onboardingOpen]);
+
+  function importLinkedTickets(source: DemoTicketSource): TicketImportResult {
+    const imported = SEED_JOURNEYS
+      .filter((journey) => source === "booking" || ["Avanti West Coast", "LNER", "GWR"].includes(journey.ticket.operator))
+      .map((journey) => journey.ticket);
+    buildJourneys(imported);
+    const added = imported.filter((ticket) => !tickets.some((existing) => sameTicket(existing, ticket))).length;
+    setSaved((current) => ({
+      ...current,
+      tickets: [...current.tickets, ...imported.filter((ticket) => !current.tickets.some((existing) => sameTicket(existing, ticket)))],
+    }));
+    return { added, found: imported.length };
+  }
+
   function runDemoClaim() {
     const seed = SEED_JOURNEYS.find((j) => j.ticket.id === "t-avanti")!.ticket;
     const ticket = tickets.find((item) => sameTicket(item, seed)) ?? seed;
@@ -302,6 +323,7 @@ function HomePage() {
           Check your ticket, see what the delay could mean, and leave with a claim ready to review.
         </p>
       </header>
+      <LinkedTicketSources onImport={importLinkedTickets} />
       {profile ? (
         <>
           <section className="flex flex-col gap-3 rounded-xl border bg-card px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
