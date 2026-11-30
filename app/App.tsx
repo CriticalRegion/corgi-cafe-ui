@@ -23,11 +23,13 @@ import {
   SidebarTrigger,
 } from "@/registry/navigation/app-shell";
 import { DEMO_PROFILE, ManagedClaimDemo, type PassengerProfile } from "./components/ManagedClaimDemo";
+import { PassengerOnboarding } from "./components/PassengerOnboarding";
 import { OwedBanner } from "./components/OwedBanner";
 import { TicketParseError, WalletLoading } from "./components/States";
 import { buildJourneys, draftClaim } from "./lib/refund";
 import { SEED_JOURNEYS } from "./lib/seed";
 import { parseTicket } from "./lib/tickets";
+import { readDemoProfile, validateDemoProfile, writeDemoProfile, type DemoProfile, type DemoProfileReadResult } from "./lib/demo-profile";
 import { SAMPLE_EMAILS } from "./lib/types";
 import { ClaimDrafts } from "./pages/ClaimDrafts";
 import { Wallet } from "./pages/Wallet";
@@ -130,7 +132,14 @@ function HomePage() {
   const tickets = saved.tickets;
   const claims = saved.claims;
   const journeys = useMemo(() => buildJourneys(tickets), [tickets]);
-  const [profile, setProfile] = useState<PassengerProfile>(DEMO_PROFILE);
+  const [profileLoad] = useState<DemoProfileReadResult>(() => readDemoProfile());
+  const [profile, setProfile] = useState<DemoProfile | null>(() => profileLoad.status === "valid" ? profileLoad.profile : null);
+  const [onboardingOpen, setOnboardingOpen] = useState(() => profileLoad.status !== "valid");
+  const [profileStorageAllowed, setProfileStorageAllowed] = useState(() => profileLoad.status === "empty" || profileLoad.status === "valid");
+  const [profileStorageNotice, setProfileStorageNotice] = useState(() =>
+    profileLoad.status === "invalid" || profileLoad.status === "unavailable" ? profileLoad.message : "",
+  );
+  const [pendingJourney, setPendingJourney] = useState<Journey | null>(null);
   const [activeClaimId, setActiveClaimId] = useState<string | null>(null);
   const [claimOpenCount, setClaimOpenCount] = useState(0);
   const activeClaim = claims.find((c) => c.id === activeClaimId) ?? null;
@@ -142,7 +151,7 @@ function HomePage() {
     el?.focus({ preventScroll: true });
   }, [activeClaimId, claimOpenCount]);
 
-  function openClaim(journey: Journey) {
+  function createClaim(journey: Journey) {
     setClaimOpenCount((count) => count + 1);
     const existing = claims.find((claim) => claim.journey.ticket.id === journey.ticket.id);
     if (existing) { setActiveClaimId(existing.id); return; }
@@ -156,6 +165,15 @@ function HomePage() {
     }
   }
 
+  function openClaim(journey: Journey) {
+    if (!profile) {
+      setPendingJourney(journey);
+      setOnboardingOpen(true);
+      return;
+    }
+    createClaim(journey);
+  }
+
   function runDemoClaim() {
     const seed = SEED_JOURNEYS.find((j) => j.ticket.id === "t-avanti")!.ticket;
     const ticket = tickets.find((item) => sameTicket(item, seed)) ?? seed;
@@ -165,6 +183,55 @@ function HomePage() {
       openClaim(journey);
     } catch (error) {
       setMessage({ tone: "error", text: error instanceof Error ? error.message : "The demo journey could not be loaded." });
+    }
+  }
+
+  function savePassengerProfile(next: DemoProfile, startDemo = false) {
+    const validated = validateDemoProfile(next);
+    if (!validated) return;
+    let notice = "";
+    if (profileStorageAllowed) {
+      try {
+        writeDemoProfile(validated);
+      } catch {
+        notice = "Your details are active for this visit, but browser storage could not save them. They may not be here after you leave.";
+      }
+    } else {
+      notice = "Your details are active for this visit only. Browser storage was not changed; choose “Try saving / replace saved demo details” first if you want to save them.";
+    }
+    setProfile(validated);
+    setProfileStorageNotice(notice);
+    setOnboardingOpen(false);
+    if (pendingJourney) {
+      const journey = pendingJourney;
+      setPendingJourney(null);
+      createClaim(journey);
+    } else if (startDemo) {
+      const seed = SEED_JOURNEYS.find((journey) => journey.ticket.id === "t-avanti")!.ticket;
+      const ticket = tickets.find((item) => sameTicket(item, seed)) ?? seed;
+      setSaved((current) => current.tickets.some((item) => sameTicket(item, ticket)) ? current : { ...current, tickets: [...current.tickets, ticket] });
+      createClaim(buildJourneys([ticket])[0]);
+    }
+  }
+
+  function updateClaimProfile(next: PassengerProfile) {
+    if (!profile) return;
+    const updated: DemoProfile = { ...profile, name: next.name, email: next.email };
+    setProfile(updated);
+    const validated = validateDemoProfile(updated);
+    if (!validated) {
+      setProfileStorageNotice("Your edits are active in this claim for now. Enter a valid name and email to save them in this browser.");
+      return;
+    }
+    if (!profileStorageAllowed) {
+      setProfileStorageNotice("Your edits are active for this visit only. Browser storage was not changed.");
+      return;
+    }
+    try {
+      writeDemoProfile(validated);
+      setProfileStorageNotice("");
+    } catch {
+      setProfileStorageNotice("Your edits are active for this visit, but browser storage could not save them.");
     }
   }
 
@@ -235,6 +302,40 @@ function HomePage() {
           Check your ticket, see what the delay could mean, and leave with a claim ready to review.
         </p>
       </header>
+      {profile ? (
+        <>
+          <section className="flex flex-col gap-3 rounded-xl border bg-card px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-[.1em] text-primary">Your details</p>
+              <p className="mt-1 truncate text-sm font-medium">{profile.name} <span className="font-normal text-muted-foreground">· {profile.email}</span></p>
+            </div>
+            <Button type="button" size="sm" variant="outline" className="w-full shrink-0 sm:w-auto" onClick={() => setOnboardingOpen(true)}>Edit details</Button>
+          </section>
+          {onboardingOpen && (
+            <PassengerOnboarding
+              profile={profile}
+              storageNotice={profileStorageNotice}
+              onAllowStorage={() => { setProfileStorageAllowed(true); setProfileStorageNotice("You chose to try saving details here. Existing unreadable demo details may be replaced only when you continue."); }}
+              onContinue={savePassengerProfile}
+              onCancel={() => setOnboardingOpen(false)}
+            />
+          )}
+        </>
+      ) : onboardingOpen ? (
+        <PassengerOnboarding
+          profile={null}
+          storageNotice={profileStorageNotice}
+          onAllowStorage={() => { setProfileStorageAllowed(true); setProfileStorageNotice("You chose to try saving details here. Existing unreadable demo details may be replaced only when you continue."); }}
+          onContinue={savePassengerProfile}
+          onCancel={() => { setOnboardingOpen(false); setPendingJourney(null); }}
+        />
+      ) : (
+        <section className="flex flex-col gap-3 rounded-xl border border-warning/30 bg-warning/5 p-4 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm leading-relaxed">Passenger details are needed before preparing a claim. You can still browse journeys and sample tickets.</p>
+          <Button type="button" size="sm" className="w-full shrink-0 sm:w-auto" onClick={() => setOnboardingOpen(true)}>Set up demo details</Button>
+        </section>
+      )}
+      {profileStorageNotice && profile && !onboardingOpen && <p role="status" className="rounded-lg border border-warning/30 bg-warning/5 px-3 py-2 text-sm">{profileStorageNotice}</p>}
       <section aria-label="Demo claim" className="demo-spotlight flex flex-col gap-4 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
         <div className="relative z-10 max-w-2xl">
           <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">See the whole journey, start to finish <StatusBadge tone="warning" size="sm">Simulated</StatusBadge></p>
@@ -316,7 +417,7 @@ function HomePage() {
         drafted={claims.map((c) => c.journey.ticket.id)}
       />}
       {activeClaim && (
-        <ManagedClaimDemo key={activeClaim.id} claim={activeClaim} profile={profile} onProfileChange={setProfile} onClose={() => setActiveClaimId(null)} />
+        <ManagedClaimDemo key={activeClaim.id} claim={activeClaim} profile={profile ?? DEMO_PROFILE} onProfileChange={updateClaimProfile} onClose={() => setActiveClaimId(null)} />
       )}
       <ClaimDrafts claims={claims} />
     </div>

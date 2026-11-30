@@ -6,13 +6,11 @@ import { CheckCircle2Icon, CircleIcon, PlayIcon, RotateCcwIcon, SendIcon, XIcon 
 import { Button } from "@/registry/actions/button";
 import { StatusBadge } from "@/registry/data/status-badge";
 import type { Claim } from "@/app/lib/types";
+import type { DemoProfile } from "@/app/lib/demo-profile";
 
-export interface PassengerProfile {
-  name: string;
-  email: string;
-}
+export type PassengerProfile = Pick<DemoProfile, "name" | "email" | "payoutPreference">;
 
-export const DEMO_PROFILE: PassengerProfile = { name: "Demo passenger", email: "passenger@example.com" };
+export const DEMO_PROFILE: PassengerProfile = { name: "Demo passenger", email: "passenger@example.com", payoutPreference: "operator-managed" };
 
 const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
 const STEP_MS = 1100;
@@ -29,6 +27,8 @@ function formText(claim: Claim, profile: PassengerProfile) {
   return [
     `Passenger name: ${profile.name || "(not entered)"}`,
     `Contact email: ${profile.email || "(not entered)"}`,
+    `Sample payout preference: ${profile.payoutPreference === "bank-transfer" ? "Bank transfer preference" : "Operator-managed / direct payout"} (demo choice only; no real payment)`,
+    `Not a real payment: this demo does not collect account details or move money.`,
     "",
     claim.body,
   ].join("\n");
@@ -82,6 +82,7 @@ export function ManagedClaimDemo({
     ["Fare paid", gbp.format(t.pricePence / 100)],
     ["Minutes late", String(claim.journey.delay.minutesLate)],
     ["Estimated compensation", gbp.format(claim.journey.owedPence / 100)],
+    ["Sample payout preference", `${profile.payoutPreference === "bank-transfer" ? "Bank transfer preference" : "Operator-managed / direct payout"} · demo only`],
   ];
 
   return (
@@ -108,11 +109,11 @@ export function ManagedClaimDemo({
           <legend className="mb-2 text-xs font-semibold uppercase tracking-[.1em] text-muted-foreground">Your details · editable</legend>
           <label className="space-y-1.5">
             <span className="block text-sm font-medium">Passenger name</span>
-            <input required autoComplete="name" value={profile.name} onChange={(e) => onProfileChange({ ...profile, name: e.target.value })} className={input} />
+            <input data-testid="input-claim-passenger-name" required autoComplete="name" value={profile.name} onChange={(e) => onProfileChange({ ...profile, name: e.target.value })} className={input} />
           </label>
           <label className="space-y-1.5">
             <span className="block text-sm font-medium">Email</span>
-            <input required type="email" autoComplete="email" value={profile.email} onChange={(e) => onProfileChange({ ...profile, email: e.target.value })} className={input} />
+            <input data-testid="input-claim-passenger-email" required type="email" autoComplete="email" value={profile.email} onChange={(e) => onProfileChange({ ...profile, email: e.target.value })} className={input} />
           </label>
         </fieldset>
 
@@ -141,7 +142,7 @@ export function ManagedClaimDemo({
             {done ? <RotateCcwIcon /> : <SendIcon />}
             {done ? "Replay demo" : running ? "Simulating…" : "Simulate submission"}
           </Button>
-          <p className="text-xs text-muted-foreground">Preview only. Nothing is sent.</p>
+          <p className="text-xs text-muted-foreground">Preview only. Payout choice is illustrative; no claim, email or payment is sent.</p>
         </div>
       </form>
 
