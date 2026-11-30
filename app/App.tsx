@@ -35,7 +35,9 @@ import {
   useCommandHotkey,
 } from "@/registry/navigation/command-palette";
 import { OwedBanner } from "./components/OwedBanner";
-import { SEED_JOURNEYS, seedClaim } from "./lib/seed";
+import { buildJourneys, draftClaim } from "./lib/refund";
+import { parseTicket } from "./lib/tickets";
+import { SAMPLE_EMAILS } from "./lib/types";
 import { ClaimDrafts } from "./pages/ClaimDrafts";
 import { Wallet } from "./pages/Wallet";
 import type { Claim } from "./lib/types";
@@ -176,7 +178,7 @@ export function App() {
 
 // ---- Home: where the product gets built ---------------------------------------------------------
 function HomePage() {
-  const journeys = SEED_JOURNEYS;
+  const journeys = useMemo(() => buildJourneys(SAMPLE_EMAILS.map(parseTicket)), []);
   const [claims, setClaims] = useState<Claim[]>([]);
   return (
     <div className="space-y-8">
@@ -187,7 +189,7 @@ function HomePage() {
       />
       <Wallet
         journeys={journeys}
-        onDraft={(j) => setClaims((c) => (c.some((x) => x.journey.ticket.id === j.ticket.id) ? c : [...c, seedClaim(j)]))}
+        onDraft={(j) => setClaims((c) => (c.some((x) => x.journey.ticket.id === j.ticket.id) ? c : [...c, draftClaim(j)]))}
         drafted={claims.map((c) => c.journey.ticket.id)}
       />
       <ClaimDrafts claims={claims} />
