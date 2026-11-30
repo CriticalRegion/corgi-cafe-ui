@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { CheckCircle2Icon, ShieldCheckIcon, XIcon } from "lucide-react";
 import { Button } from "@/registry/actions/button";
-import { isValidDemoEmail, type DemoProfile, type PayoutPreference } from "@/app/lib/demo-profile";
+import { createDemoCard, isValidDemoEmail, type DemoProfile, type PayoutPreference } from "@/app/lib/demo-profile";
+import { DemoPayoutCard } from "./DemoPayoutCard";
 
 const SAMPLE_PROFILE = { name: "Demo passenger", email: "passenger@example.com" };
 
@@ -20,7 +21,8 @@ export function PassengerOnboarding({
 }) {
   const [name, setName] = useState(profile?.name ?? "");
   const [email, setEmail] = useState(profile?.email ?? "");
-  const [payoutPreference, setPayoutPreference] = useState<PayoutPreference>(profile?.payoutPreference ?? "operator-managed");
+  const [payoutPreference, setPayoutPreference] = useState<PayoutPreference>(profile?.payoutPreference ?? "demo-card");
+  const [demoCard, setDemoCard] = useState(() => profile?.demoCard ?? createDemoCard());
   const [consent, setConsent] = useState(false);
   const [error, setError] = useState("");
   const [simulating, setSimulating] = useState(false);
@@ -41,16 +43,18 @@ export function PassengerOnboarding({
     const trimmedEmail = email.trim();
     if (!trimmedName) { setError("Enter your full name to prepare the demo."); return; }
     if (!isValidDemoEmail(trimmedEmail)) { setError("Enter a valid email address for the example claim."); return; }
-    if (payoutPreference !== "operator-managed" && payoutPreference !== "bank-transfer") { setError("Choose a sample payout preference."); return; }
+    if (payoutPreference !== "operator-managed" && payoutPreference !== "bank-transfer" && payoutPreference !== "demo-card") { setError("Choose a sample payout preference."); return; }
     if (!consent) { setError("Confirm the demo permission before continuing."); return; }
-    onContinue({ version: 1, name: trimmedName, email: trimmedEmail, payoutPreference, consent: true });
+    onContinue({ version: 1, name: trimmedName, email: trimmedEmail, payoutPreference, consent: true, ...(payoutPreference === "demo-card" ? { demoCard } : {}) });
   }
 
   function simulateSignUp() {
     if (simulating) return;
     setName(SAMPLE_PROFILE.name);
     setEmail(SAMPLE_PROFILE.email);
-    setPayoutPreference("operator-managed");
+    const sampleCard = createDemoCard();
+    setDemoCard(sampleCard);
+    setPayoutPreference("demo-card");
     setConsent(false);
     setError("");
     setSimulating(true);
@@ -59,7 +63,8 @@ export function PassengerOnboarding({
       onContinue({
         version: 1,
         ...SAMPLE_PROFILE,
-        payoutPreference: "operator-managed",
+        payoutPreference: "demo-card",
+        demoCard: sampleCard,
         consent: true,
       }, true);
     }, 600);
@@ -92,10 +97,17 @@ export function PassengerOnboarding({
         <div className="space-y-2">
           <label htmlFor="payout-preference" className="block text-sm font-medium">Sample payout preference <span className="text-destructive">*</span></label>
           <select id="payout-preference" data-testid="select-payout-preference" required disabled={simulating} value={payoutPreference} onChange={(event) => setPayoutPreference(event.target.value as PayoutPreference)} className="w-full rounded-md border bg-background px-3 py-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30">
+            <option value="demo-card">Demo card · simulated payout</option>
             <option value="operator-managed">Operator-managed / direct payout</option>
             <option value="bank-transfer">Bank transfer preference</option>
           </select>
           <p className="text-xs text-muted-foreground">Demo choice only. Do not enter bank or account details; no money moves.</p>
+          {payoutPreference === "demo-card" && (
+            <div className="space-y-2 pt-2">
+              <DemoPayoutCard card={demoCard} name={name} />
+              <Button type="button" size="sm" variant="ghost" disabled={simulating} onClick={() => setDemoCard(createDemoCard())}>Generate another demo card</Button>
+            </div>
+          )}
         </div>
 
         <Button type="button" variant="outline" size="sm" disabled={simulating} onClick={() => { setName(SAMPLE_PROFILE.name); setEmail(SAMPLE_PROFILE.email); setError(""); }}>

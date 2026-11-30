@@ -6,9 +6,10 @@ import { CheckCircle2Icon, CircleIcon, PlayIcon, RotateCcwIcon, SendIcon, XIcon 
 import { Button } from "@/registry/actions/button";
 import { StatusBadge } from "@/registry/data/status-badge";
 import type { Claim } from "@/app/lib/types";
-import type { DemoProfile } from "@/app/lib/demo-profile";
+import { describeDemoPayout, type DemoProfile } from "@/app/lib/demo-profile";
+import { DemoPayoutCard } from "./DemoPayoutCard";
 
-export type PassengerProfile = Pick<DemoProfile, "name" | "email" | "payoutPreference">;
+export type PassengerProfile = Pick<DemoProfile, "name" | "email" | "payoutPreference" | "demoCard">;
 
 export const DEMO_PROFILE: PassengerProfile = { name: "Demo passenger", email: "passenger@example.com", payoutPreference: "operator-managed" };
 
@@ -27,7 +28,7 @@ function formText(claim: Claim, profile: PassengerProfile) {
   return [
     `Passenger name: ${profile.name || "(not entered)"}`,
     `Contact email: ${profile.email || "(not entered)"}`,
-    `Sample payout preference: ${profile.payoutPreference === "bank-transfer" ? "Bank transfer preference" : "Operator-managed / direct payout"} (demo choice only; no real payment)`,
+    `Sample payout preference: ${describeDemoPayout(profile)} (demo choice only; no real payment)`,
     `Not a real payment: this demo does not collect account details or move money.`,
     "",
     claim.body,
@@ -82,7 +83,7 @@ export function ManagedClaimDemo({
     ["Fare paid", gbp.format(t.pricePence / 100)],
     ["Minutes late", String(claim.journey.delay.minutesLate)],
     ["Estimated compensation", gbp.format(claim.journey.owedPence / 100)],
-    ["Sample payout preference", `${profile.payoutPreference === "bank-transfer" ? "Bank transfer preference" : "Operator-managed / direct payout"} · demo only`],
+    ["Sample payout preference", `${describeDemoPayout(profile)} · demo only`],
   ];
 
   return (
@@ -117,6 +118,9 @@ export function ManagedClaimDemo({
           </label>
         </fieldset>
 
+        {profile.payoutPreference === "demo-card" && profile.demoCard && (
+          <DemoPayoutCard card={profile.demoCard} name={profile.name} />
+        )}
         <fieldset>
           <legend className="mb-2 text-xs font-semibold uppercase tracking-[.1em] text-muted-foreground">Journey details · from your ticket</legend>
           <dl className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -169,6 +173,11 @@ export function ManagedClaimDemo({
               <p className="mb-1 text-xs font-semibold text-muted-foreground">Example customer update (simulated, not sent to {profile.email || "anyone"})</p>
               <p>Hi {firstName}, we have received your Delay Repay claim {ref} for {t.fromName} to {t.toName} on {t.departs.slice(0, 10)}. {step >= 4 ? `It has been approved and ${gbp.format(claim.journey.owedPence / 100)} is on its way.` : "We will update you as it progresses."}</p>
             </div>
+          )}
+          {done && profile.payoutPreference === "demo-card" && profile.demoCard && (
+            <p role="status" className="rounded-md border border-primary/20 bg-accent/40 p-3 text-sm">
+              Simulated payout: {gbp.format(claim.journey.owedPence / 100)} to demo card ending {profile.demoCard.lastFour}. No money has moved.
+            </p>
           )}
           {done && (
             <Button type="button" size="sm" variant="outline" onClick={simulate}>

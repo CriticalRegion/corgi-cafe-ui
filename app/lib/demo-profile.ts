@@ -1,12 +1,25 @@
 export const DEMO_PROFILE_STORAGE_KEY = "corgi-cafe.delay-repay.demo-profile.v1";
 
-export type PayoutPreference = "operator-managed" | "bank-transfer";
+export type PayoutPreference = "operator-managed" | "bank-transfer" | "demo-card";
+
+export interface DemoCard {
+  lastFour: string;
+  expiry: string;
+}
+
+// Display-only fragments: never generate or collect a full card number or CVV.
+export function createDemoCard(random = Math.random, now = new Date()): DemoCard {
+  const lastFour = Math.floor(random() * 10_000).toString().padStart(4, "0");
+  const month = (Math.floor(random() * 12) + 1).toString().padStart(2, "0");
+  return { lastFour, expiry: `${month}/${String(now.getFullYear() + 3).slice(-2)}` };
+}
 
 export interface DemoProfile {
   version: 1;
   name: string;
   email: string;
   payoutPreference: PayoutPreference;
+  demoCard?: DemoCard;
   consent: true;
 }
 
@@ -28,16 +41,33 @@ export function validateDemoProfile(value: unknown): DemoProfile | null {
     !name ||
     !isValidDemoEmail(email) ||
     typeof candidate.payoutPreference !== "string" ||
-    !["operator-managed", "bank-transfer"].includes(candidate.payoutPreference) ||
+    !["operator-managed", "bank-transfer", "demo-card"].includes(candidate.payoutPreference) ||
     candidate.consent !== true
   ) return null;
+  let demoCard: DemoCard | undefined;
+  if (candidate.payoutPreference === "demo-card") {
+    const card = candidate.demoCard as Partial<DemoCard> | undefined;
+    if (!card || typeof card.lastFour !== "string" || !/^\d{4}$/.test(card.lastFour) ||
+      typeof card.expiry !== "string" || !/^(0[1-9]|1[0-2])\/\d{2}$/.test(card.expiry)) return null;
+    demoCard = { lastFour: card.lastFour, expiry: card.expiry };
+  }
   return {
     version: 1,
     name,
     email,
     payoutPreference: candidate.payoutPreference as PayoutPreference,
     consent: true,
+    ...(demoCard ? { demoCard } : {}),
   };
+}
+
+export function describeDemoPayout(profile: Pick<DemoProfile, "payoutPreference" | "demoCard">): string {
+  if (profile.payoutPreference === "demo-card") {
+    return profile.demoCard
+      ? `Demo card ending ${profile.demoCard.lastFour} · expiry ${profile.demoCard.expiry} (simulated)`
+      : "Demo card (simulated)";
+  }
+  return profile.payoutPreference === "bank-transfer" ? "Bank transfer preference" : "Operator-managed / direct payout";
 }
 
 export function isValidDemoEmail(email: string): boolean {
