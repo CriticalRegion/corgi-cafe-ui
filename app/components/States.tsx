@@ -27,16 +27,16 @@ export function WalletLoading({ count = 4 }: { count?: number }) {
 }
 
 /** A pasted email we couldn't read as a ticket. */
-export function TicketParseError({ onRetry }: { onRetry?: () => void }) {
+export function TicketParseError({ onRetry, message }: { onRetry?: () => void; message?: string }) {
   return (
-    <Empty className="rounded-xl border border-destructive/40 bg-destructive-soft/40 py-10">
+    <Empty role="alert" className="rounded-xl border border-destructive/40 bg-destructive-soft/40 py-10">
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <AlertTriangleIcon />
         </EmptyMedia>
         <EmptyTitle>We couldn't read that ticket</EmptyTitle>
         <EmptyDescription>
-          Paste the whole e-ticket email, including the booking reference, stations, times and price.
+          {message ?? "Paste the whole e-ticket email, including the booking reference, stations, times and price."}
         </EmptyDescription>
       </EmptyHeader>
       {onRetry && (

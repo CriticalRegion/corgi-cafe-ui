@@ -12,18 +12,19 @@ export function refundBand(minutesLate: number): RefundBand {
 }
 
 /**
- * All money is in pence. Under the supplied demo rules, 15–29 / 30–59 pay
- * 25% / 50% of the fare paid; 60–119 pays one single fare (half a return);
+ * All money is in pence. Match the team's demo rules: 15–29 / 30–59 pay
+ * 25% / 50% of the single-leg fare; 60–119 pays one single fare (half a return);
  * 120+ pays the full fare paid. Compensation never exceeds the ticket price.
  */
 export function refundFor(minutesLate: number, farePence: number, ticketType: Ticket["type"] = "single"): number {
   if (!Number.isSafeInteger(farePence) || farePence < 0) throw new Error("Fare must be a non-negative integer number of pence.");
   const band = refundBand(minutesLate);
+  const singleLegFare = ticketType === "return" ? farePence / 2 : farePence;
   switch (band) {
     case "none": return 0;
-    case "15-29": return Math.round(farePence * 0.25);
-    case "30-59": return Math.round(farePence * 0.5);
-    case "60-119": return Math.round(farePence * (ticketType === "return" ? 0.5 : 1));
+    case "15-29": return Math.round(singleLegFare * 0.25);
+    case "30-59": return Math.round(singleLegFare * 0.5);
+    case "60-119": return Math.round(singleLegFare);
     case "120+": return farePence;
   }
 }
@@ -45,6 +46,8 @@ const OPERATOR_URLS: Record<string, string> = {
   "Avanti West Coast": "https://www.avantiwestcoast.co.uk/help-and-support/delay-repay",
   LNER: "https://www.lner.co.uk/support/refunds-and-compensation/delay-repay/",
   GWR: "https://www.gwr.com/help-and-support/refunds-and-compensation/delay-repay",
+  Southern: "https://www.southernrailway.com/delay-repay",
+  Northern: "https://www.northernrailway.co.uk/delay-repay",
 };
 
 function claimText(ticket: Ticket, delay: Delay): string {

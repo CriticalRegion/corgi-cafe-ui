@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, useTransition } from "react";
 import { AlertCircleIcon, BlocksIcon, CheckCircle2Icon, ExternalLinkIcon, HomeIcon, MoonIcon, PaletteIcon, SearchIcon, ShieldCheckIcon, SunIcon, TrainFrontIcon } from "lucide-react";
 import { Button } from "@/registry/actions/button";
 import { CopyButton } from "@/registry/actions/copy-button";
@@ -35,7 +35,9 @@ import {
   useCommandHotkey,
 } from "@/registry/navigation/command-palette";
 import { OwedBanner } from "./components/OwedBanner";
+import { TicketParseError, WalletLoading } from "./components/States";
 import { buildJourneys, draftClaim } from "./lib/refund";
+import { SEED_JOURNEYS } from "./lib/seed";
 import { parseTicket } from "./lib/tickets";
 import { SAMPLE_EMAILS } from "./lib/types";
 import { ClaimDrafts } from "./pages/ClaimDrafts";
@@ -179,7 +181,8 @@ export function App() {
 // ---- Home: where the product gets built ---------------------------------------------------------
 function HomePage() {
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState<{ tone: "error" | "success"; text: string } | null>(null);
+  const [message, setMessage] = useState<{ tone: "error" | "success"; text: string; ticketError?: boolean } | null>(null);
+  const [isChecking, startChecking] = useTransition();
   const [saved, setSaved] = useState(() => readHomeData());
   const [storageError, setStorageError] = useState(saved.storageError);
   const [canPersist, setCanPersist] = useState(saved.canPersist);
@@ -199,20 +202,41 @@ function HomePage() {
   }, [tickets, claims, canPersist]);
 
   function addTicket() {
-    try {
-      const ticket = parseTicket(email);
-      if (tickets.some((item) => item.id === ticket.id)) {
-        setMessage({ tone: "error", text: "That ticket is already in your wallet. No duplicate was added." });
-        return;
+    startChecking(() => {
+      try {
+        const ticket = parseTicket(email);
+        if (tickets.some((item) => sameTicket(item, ticket))) {
+          setMessage({ tone: "error", text: "That ticket is already in your wallet. No duplicate was added." });
+          return;
+        }
+        // Check against the demo rail timetable before accepting it into the wallet.
+        buildJourneys([ticket]);
+        setSaved((current) => ({
+          ...current,
+          tickets: current.tickets.some((item) => sameTicket(item, ticket)) ? current.tickets : [...current.tickets, ticket],
+        }));
+        setEmail("");
+        setMessage({ tone: "success", text: `${ticket.fromName} to ${ticket.toName} is now in your wallet.` });
+      } catch (error) {
+        setMessage({ tone: "error", ticketError: true, text: error instanceof Error ? error.message : "We couldn't read that ticket. Check the email and try again." });
       }
-      // Check against the demo rail timetable before accepting it into the wallet.
-      buildJourneys([ticket]);
-      setSaved((current) => ({ ...current, tickets: [...current.tickets, ticket] }));
-      setEmail("");
-      setMessage({ tone: "success", text: `${ticket.fromName} to ${ticket.toName} is now in your wallet.` });
-    } catch (error) {
-      setMessage({ tone: "error", text: error instanceof Error ? error.message : "We couldn't read that ticket. Check the email and try again." });
-    }
+    });
+  }
+
+  function loadTeamDemo() {
+    startChecking(() => {
+      const demoTickets = SEED_JOURNEYS.map((journey) => journey.ticket);
+      // Validate first; merging must never discard a saved wallet or its drafts.
+      buildJourneys(demoTickets);
+      const added = demoTickets.filter((ticket) => !tickets.some((item) => sameTicket(item, ticket))).length;
+      setSaved((current) => ({
+        ...current,
+        tickets: [...current.tickets, ...demoTickets.filter((ticket) => !current.tickets.some((item) => sameTicket(item, ticket)))],
+      }));
+      setMessage({ tone: "success", text: added
+        ? `Added ${added} demo ${added === 1 ? "journey" : "journeys"}. Your existing tickets and drafts were kept.`
+        : "All five demo journeys are already in your wallet. No duplicates were added." });
+    });
   }
 
   function addSample(sample: string) {
@@ -257,9 +281,9 @@ function HomePage() {
             />
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p id="email-help" className="max-w-lg text-xs leading-relaxed text-muted-foreground">We only read the pasted text in this browser. No account or email connection needed.</p>
-              <Button type="submit" disabled={!email.trim()} className="w-full sm:w-auto">
+              <Button type="submit" disabled={!email.trim() || isChecking} className="w-full sm:w-auto">
                 <SearchIcon />
-                Check ticket
+                {isChecking ? "Checking…" : "Check ticket"}
               </Button>
             </div>
           </form>
@@ -270,8 +294,9 @@ function HomePage() {
                 const operator = index === 0 ? "Avanti West Coast" : index === 1 ? "LNER" : "GWR";
                 return <Button key={operator} type="button" size="sm" variant="outline" onClick={() => addSample(sample)}>{operator}</Button>;
               })}
+              <Button type="button" size="sm" disabled={isChecking} onClick={loadTeamDemo}>Load team demo</Button>
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">Samples use mock rail data and can be added to your wallet.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Try one email, or load the team’s five journeys with a £47.28 demo estimate. Existing tickets are kept.</p>
           </div>
         </div>
       </section>
@@ -293,25 +318,37 @@ function HomePage() {
           <div><p className="font-semibold">Browser storage needs attention</p><p className="mt-1 text-muted-foreground">{storageError}</p></div>
         </div>
       )}
-      {message && (
+      {message?.ticketError ? (
+        <TicketParseError message={message.text} onRetry={() => {
+          setMessage(null);
+          document.getElementById("ticket-email")?.focus();
+        }} />
+      ) : message && (
         <div role={message.tone === "error" ? "alert" : "status"} className={`flex items-start gap-2 rounded-lg border px-3 py-2.5 text-sm ${message.tone === "error" ? "border-destructive/30 bg-destructive/5 text-destructive" : "border-primary/25 bg-primary/5 text-foreground"}`}>
           {message.tone === "error" ? <AlertCircleIcon className="mt-0.5 size-4 shrink-0" /> : <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-primary" />}
           <span>{message.text}</span>
         </div>
       )}
 
-      <OwedBanner journeys={journeys} />
-      <Wallet
+      <OwedBanner journeys={journeys} loading={isChecking} />
+      {isChecking ? <WalletLoading count={Math.max(1, journeys.length)} /> : <Wallet
         journeys={journeys}
         onDraft={createClaim}
         drafted={claims.map((c) => c.journey.ticket.id)}
-      />
+      />}
       <ClaimDrafts claims={claims} />
     </div>
   );
 }
 
 const HOME_STORAGE_KEY = "corgi-cafe.delay-repay.home.v1";
+
+function sameTicket(first: Ticket, second: Ticket): boolean {
+  return first.id === second.id || (
+    first.bookingRef.toUpperCase() === second.bookingRef.toUpperCase() &&
+    first.from === second.from && first.to === second.to && first.departs === second.departs
+  );
+}
 
 function readHomeData(): { tickets: Ticket[]; claims: Claim[]; storageError: string; canPersist: boolean } {
   try {
@@ -340,7 +377,7 @@ function readHomeData(): { tickets: Ticket[]; claims: Claim[]; storageError: str
       const journey = journeys.find((item) => item.ticket.id === claim.journey.ticket.id);
       if (!journey || claim.status !== "draft") throw new Error("A saved claim does not match this wallet.");
       // Rebuild dates, links and amounts from validated ticket data, not arbitrary saved fields.
-      return { ...draftClaim(journey), body: claim.body };
+      return draftClaim(journey);
     });
     return { tickets, claims: safeClaims, storageError: "", canPersist: true };
   } catch (error) {
