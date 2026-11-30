@@ -84,3 +84,107 @@
   --sidebar: #161618; --sidebar-foreground: #ededef; --sidebar-primary: #ededef; --sidebar-primary-foreground: #141416;
   --sidebar-accent: #242428; --sidebar-accent-foreground: #ededef; --sidebar-border: #2c2c31;
 }
+
+/* Delay Repay — a crisp passenger desk with signal-blue wayfinding and a clean white canvas. */
+[data-theme="corgi"] {
+  --primary: #155eef;
+  --primary-foreground: #ffffff;
+  --info: #155eef;
+  --info-soft: #f1f6ff;
+  --ring: #155eef;
+  --sidebar-primary: #155eef;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-ring: #155eef;
+  --border: #e4e9f1;
+  --muted: #f5f7fa;
+  --muted-foreground: #586579;
+  --accent: #edf3ff;
+  --accent-foreground: #153b87;
+  --elevation-1: 0 1px 2px rgb(20 39 75 / 0.04);
+  --elevation-2: 0 18px 44px -22px rgb(31 57 101 / 0.22);
+}
+[data-theme="corgi"].dark {
+  --primary: #8bb2ff; --primary-foreground: #101a2e; --info: #8bb2ff; --info-soft: #18243a;
+  --ring: #8bb2ff; --sidebar-primary: #8bb2ff; --sidebar-primary-foreground: #101a2e;
+  --sidebar-ring: #8bb2ff; --border: #2a3445; --muted: #1c2533; --muted-foreground: #a9b5c8;
+  --accent: #202d42; --accent-foreground: #dce8ff;
+}
+
+.app-canvas {
+  background:
+    radial-gradient(ellipse at 74% 0%, rgb(233 241 255 / .72), transparent 31rem),
+    #fff;
+}
+.home-stack > * { animation: arrive .45s both; }
+.home-stack > :nth-child(2) { animation-delay: 45ms; }
+.home-stack > :nth-child(3) { animation-delay: 90ms; }
+.home-stack > :nth-child(4) { animation-delay: 135ms; }
+.home-stack > :nth-child(5) { animation-delay: 180ms; }
+.home-stack > :nth-child(6) { animation-delay: 225ms; }
+.demo-spotlight {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #d9e5fb;
+  background: linear-gradient(110deg, #f2f7ff 0%, #fff 72%);
+  box-shadow: 0 8px 28px -22px rgb(21 94 239 / .35);
+}
+.demo-disclosure, .simulation-panel, .claim-copy { background: #f6f9ff; }
+.demo-spotlight::after {
+  position: absolute;
+  content: "";
+  width: 13rem;
+  height: 13rem;
+  right: -5.5rem;
+  top: -8rem;
+  border: 1px solid rgb(21 94 239 / .14);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.25rem rgb(21 94 239 / .035), 0 0 0 2.5rem rgb(21 94 239 / .025);
+  pointer-events: none;
+}
+.page-intro { letter-spacing: -.045em; }
+.ticket-entry {
+  min-height: 12rem;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.ticket-entry:focus-visible {
+  border-color: #155eef;
+  box-shadow: 0 0 0 3px rgb(21 94 239 / .14);
+}
+.owed-summary {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #dbe6f8;
+  background: #f6f9ff;
+}
+.owed-summary::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: #155eef;
+  content: "";
+}
+.journey-card, .draft-card, .claim-panel {
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.journey-card:hover, .draft-card:hover { border-color: #cbd8ed; box-shadow: 0 8px 26px -20px rgb(20 39 75 / .28); }
+.claim-panel { box-shadow: 0 18px 48px -28px rgb(19 48 103 / .25); }
+[data-theme="corgi"].dark .app-canvas {
+  background: radial-gradient(ellipse at 74% 0%, rgb(39 61 98 / .32), transparent 31rem), #141416;
+}
+[data-theme="corgi"].dark .demo-spotlight {
+  border-color: #2d4162;
+  background: linear-gradient(110deg, #1b2638 0%, #19191c 78%);
+  box-shadow: 0 8px 28px -22px rgb(0 0 0 / .5);
+}
+[data-theme="corgi"].dark .demo-spotlight::after { border-color: rgb(139 178 255 / .14); }
+[data-theme="corgi"].dark .owed-summary { border-color: #2d4162; background: #1b2638; }
+[data-theme="corgi"].dark .owed-summary > span { color: #8bb2ff; background: #222c3c; }
+[data-theme="corgi"].dark .demo-disclosure,
+[data-theme="corgi"].dark .simulation-panel,
+[data-theme="corgi"].dark .claim-copy { border-color: #2d4162; background: #1b2638; }
+[data-theme="corgi"].dark .journey-card:hover,
+[data-theme="corgi"].dark .draft-card:hover { border-color: #40516a; }
+@keyframes arrive { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

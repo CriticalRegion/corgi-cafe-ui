@@ -85,14 +85,18 @@ export function ManagedClaimDemo({
   ];
 
   return (
-    <section id="managed-claim" tabIndex={-1} aria-labelledby="managed-claim-title" className="space-y-5 rounded-xl border bg-card p-4 text-card-foreground shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30 sm:p-6">
+    <section id="managed-claim" tabIndex={-1} aria-labelledby="managed-claim-title" className="claim-panel space-y-5 rounded-xl border border-primary/20 bg-card p-4 text-card-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/30 sm:p-6">
       <div className="flex flex-wrap items-start gap-3">
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 id="managed-claim-title" className="font-display text-lg font-semibold">Claim form · {t.fromName} → {t.toName}</h2>
-            <StatusBadge tone="warning" size="sm">Demo mode</StatusBadge>
+          <div>
+            <div className="mb-1 text-xs font-semibold uppercase tracking-[.12em] text-primary">03 · Get your claim ready</div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 id="managed-claim-title" className="font-display text-lg font-semibold tracking-tight">Review your claim</h2>
+              <StatusBadge tone="info" size="sm">Preview</StatusBadge>
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">{t.fromName} → {t.toName}</p>
           </div>
-          <p className="mt-1 text-sm text-muted-foreground">Filled in from your selected train. Demo mode: no real claim, email or payment is sent. The saved claim stays a draft.</p>
+          <p className="mt-2 text-sm text-muted-foreground">We’ve filled this in from your ticket. Check the details, make any edits, then try the simulated steps.</p>
         </div>
         <Button type="button" size="icon-sm" variant="ghost" aria-label="Close claim form" onClick={() => { clearTimers(); onClose(); }}>
           <XIcon />
@@ -101,7 +105,7 @@ export function ManagedClaimDemo({
 
       <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); simulate(); }}>
         <fieldset className="grid gap-3 sm:grid-cols-2">
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Passenger details (demo defaults, editable)</legend>
+          <legend className="mb-2 text-xs font-semibold uppercase tracking-[.1em] text-muted-foreground">Your details · editable</legend>
           <label className="space-y-1.5">
             <span className="block text-sm font-medium">Passenger name</span>
             <input required autoComplete="name" value={profile.name} onChange={(e) => onProfileChange({ ...profile, name: e.target.value })} className={input} />
@@ -113,7 +117,7 @@ export function ManagedClaimDemo({
         </fieldset>
 
         <fieldset>
-          <legend className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Journey (from your ticket, read-only)</legend>
+          <legend className="mb-2 text-xs font-semibold uppercase tracking-[.1em] text-muted-foreground">Journey details · from your ticket</legend>
           <dl className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {readOnly.map(([k, v]) => (
               <div key={k} className="space-y-1">
@@ -137,19 +141,22 @@ export function ManagedClaimDemo({
             {done ? <RotateCcwIcon /> : <SendIcon />}
             {done ? "Replay demo" : running ? "Simulating…" : "Simulate submission"}
           </Button>
-          <p className="text-xs text-muted-foreground">Runs a local simulation only. Nothing leaves this browser.</p>
+          <p className="text-xs text-muted-foreground">Preview only. Nothing is sent.</p>
         </div>
       </form>
 
       {step >= 0 && (
-        <div role="region" aria-label="Simulation" className="space-y-4 rounded-lg border border-dashed p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Simulation · not a real claim</p>
+        <div role="region" aria-label="Simulation" className="simulation-panel space-y-4 rounded-xl border border-primary/15 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-semibold uppercase tracking-[.12em] text-primary">Demo progress</p>
+            <span className="text-xs text-muted-foreground">All steps are simulated</span>
+          </div>
           <ol className="space-y-2" aria-live="polite">
             {STEPS.map((s, i) => {
               const reached = i <= step;
               return (
                 <li key={s.label} className={`flex items-center gap-3 text-sm transition-opacity ${reached ? "opacity-100" : "opacity-40"}`}>
-                  {reached ? <CheckCircle2Icon className="size-4 shrink-0 text-success" /> : <CircleIcon className="size-4 shrink-0 text-muted-foreground" />}
+                  {reached ? <CheckCircle2Icon className="size-4 shrink-0 text-primary" /> : <CircleIcon className="size-4 shrink-0 text-muted-foreground" />}
                   <span className="flex-1">{s.label}</span>
                   {reached && <StatusBadge tone={i === STEPS.length - 1 ? "success" : "info"} size="sm">{s.status}</StatusBadge>}
                 </li>

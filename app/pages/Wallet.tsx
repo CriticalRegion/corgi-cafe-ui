@@ -20,36 +20,42 @@ function delayLabel(j: Journey) {
 export function Wallet({ journeys, onDraft, drafted = [] }: { journeys: Journey[]; onDraft?: (j: Journey) => void; drafted?: string[] }) {
   if (journeys.length === 0) {
     return (
-      <Empty className="rounded-xl border border-dashed py-12">
+      <Empty className="rounded-xl border border-dashed bg-white py-10">
         <EmptyHeader>
           <EmptyMedia variant="icon">
             <TrainFrontIcon />
           </EmptyMedia>
-          <EmptyTitle>Your wallet is empty</EmptyTitle>
-          <EmptyDescription>Paste an e-ticket email and we'll check every journey for delays.</EmptyDescription>
+          <EmptyTitle>No tickets checked yet</EmptyTitle>
+          <EmptyDescription>Paste a ticket email above, or choose a sample, and we’ll look for a delay.</EmptyDescription>
         </EmptyHeader>
       </Empty>
     );
   }
 
   return (
-    <section aria-labelledby="wallet-title" className="space-y-3">
-      <h2 id="wallet-title" className="font-display text-lg font-semibold">
-        Ticket wallet <span className="text-sm font-normal text-muted-foreground">· {journeys.length} journeys</span>
-      </h2>
+    <section aria-labelledby="wallet-title" className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[.12em] text-primary">02 · Your tickets</p>
+          <h2 id="wallet-title" className="mt-1 font-display text-xl font-semibold tracking-tight">
+            Journey wallet <span className="text-sm font-normal text-muted-foreground">· {journeys.length}</span>
+          </h2>
+        </div>
+        <p className="text-xs text-muted-foreground">Example delays, checked against a fixed timetable</p>
+      </div>
       <ul className="grid gap-3 md:grid-cols-2">
         {journeys.map((j) => {
           const t = j.ticket;
           const d = delayLabel(j);
           const isDrafted = drafted.includes(t.id);
           return (
-            <li key={t.id} className="flex flex-col gap-4 rounded-xl border bg-card p-4 text-card-foreground shadow-xs">
+            <li key={t.id} className={`journey-card flex flex-col gap-4 rounded-xl border bg-card p-4 text-card-foreground ${j.owedPence > 0 ? "border-primary/20" : ""}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-xs text-muted-foreground">
                     {t.operator} · {day.format(new Date(t.departs))}
                   </p>
-                  <p className="mt-1 flex items-center gap-2 font-display text-base font-semibold">
+                  <p className="mt-1 flex items-center gap-2 font-display text-base font-semibold tracking-tight">
                     <span className="truncate">{t.fromName}</span>
                     <ArrowRightIcon className="size-4 shrink-0 text-muted-foreground" aria-label="to" />
                     <span className="truncate">{t.toName}</span>
@@ -64,7 +70,7 @@ export function Wallet({ journeys, onDraft, drafted = [] }: { journeys: Journey[
               <div className="mt-auto flex items-end justify-between gap-3 border-t pt-3">
                 <div>
                   <p className="text-xs text-muted-foreground">{j.owedPence > 0 ? "You're owed" : t.type === "return" ? "Return" : "Single"}</p>
-                  <p className={j.owedPence > 0 ? "font-display text-xl font-semibold tabular-nums text-primary" : "text-sm tabular-nums"}>
+                  <p className={j.owedPence > 0 ? "font-display text-xl font-semibold tabular-nums text-primary" : "text-sm tabular-nums text-muted-foreground"}>
                     {j.owedPence > 0 ? gbp.format(j.owedPence / 100) : gbp.format(t.pricePence / 100)}
                   </p>
                 </div>

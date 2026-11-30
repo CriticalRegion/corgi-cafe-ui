@@ -62,8 +62,8 @@ export function App() {
                     <TrainFrontIcon />
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col leading-tight">
-                    <span className="truncate font-display text-sm font-semibold">Corgi Cafe</span>
-                    <span className="truncate text-xs text-sidebar-foreground/60">Delay Repay Bot</span>
+                    <span className="truncate font-display text-sm font-semibold">Delay Repay</span>
+                    <span className="truncate text-xs text-sidebar-foreground/60">Passenger companion</span>
                   </span>
                 </a>
               </SidebarMenuButton>
@@ -92,7 +92,7 @@ export function App() {
         <AppTopbar>
           <SidebarTrigger />
           <span className="mx-1 h-5 w-px bg-border" aria-hidden="true" />
-          <span className="min-w-0 truncate text-sm font-medium">{page === "kit" ? "UI kit" : "Home"}</span>
+          <span className="min-w-0 truncate text-sm font-medium">{page === "kit" ? "UI kit" : "Your journeys"}</span>
           <div className="ml-auto flex items-center gap-2">
             <SegmentedControl aria-label="Colour mode" value={mode} onValueChange={(v) => v && setMode(v as Mode)}>
               <SegmentedControlItem value="light" aria-label="Light mode">
@@ -105,7 +105,7 @@ export function App() {
           </div>
         </AppTopbar>
 
-        <div className="mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
+        <div className="app-canvas mx-auto w-full max-w-6xl p-4 sm:p-6 lg:p-8">
           {page === "kit" ? (
             <KitPage category={sub} theme={theme} setTheme={setTheme} />
           ) : (
@@ -223,20 +223,34 @@ function HomePage() {
   }
 
   return (
-    <div className="space-y-7">
-      <section aria-label="Demo claim" className="flex flex-col gap-3 rounded-lg border bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-        <div>
-          <p className="flex items-center gap-2 text-sm font-semibold">Run the full claim demo <StatusBadge tone="warning" size="sm">Demo mode</StatusBadge></p>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Loads the Avanti London Euston to Manchester journey, fills in its claim form and simulates submission. No real claim, email or payment is sent.</p>
+    <div className="home-stack space-y-8">
+      <header className="max-w-3xl pb-1 pt-3 sm:pt-6">
+        <p className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.16em] text-primary">
+          <span className="h-px w-6 bg-primary" /> Delay Repay · UK rail demo
+        </p>
+        <h1 className="page-intro max-w-2xl font-display text-4xl font-semibold leading-[1.04] text-foreground sm:text-[3.35rem]">
+          The train was late.<br className="hidden sm:block" /> Your next move isn’t.
+        </h1>
+        <p className="mt-4 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
+          Check your ticket, see what the delay could mean, and leave with a claim ready to review.
+        </p>
+      </header>
+      <section aria-label="Demo claim" className="demo-spotlight flex flex-col gap-4 rounded-xl p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div className="relative z-10 max-w-2xl">
+          <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">See the whole journey, start to finish <StatusBadge tone="warning" size="sm">Simulated</StatusBadge></p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Avanti London Euston → Manchester. We’ll prepare the claim and walk through five simulated stages. Nothing is submitted or sent.</p>
         </div>
-        <Button type="button" onClick={runDemoClaim} className="w-full shrink-0 sm:w-auto"><TrainFrontIcon />Run demo claim</Button>
+        <Button type="button" onClick={runDemoClaim} className="relative z-10 w-full shrink-0 shadow-sm transition-transform hover:-translate-y-0.5 sm:w-auto"><TrainFrontIcon />Run the live demo</Button>
       </section>
-      <section className="rounded-lg border bg-card p-5 sm:p-8">
+      <section className="rounded-xl border bg-card p-4 sm:p-7">
         <div className="max-w-3xl">
-          <PageHeader
-            title="A late train? Let's sort it."
-            description="Paste the text of your e-ticket email. We’ll check it against the demo timetable and fill in a claim form you can review, copy or run as a simulated submission."
-          />
+          <div className="mb-5 flex items-center gap-3">
+            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent font-mono text-xs font-semibold text-primary">01</span>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[.13em] text-primary">Start with your ticket</p>
+              <h2 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">Check a journey</h2>
+            </div>
+          </div>
           <form className="mt-6 space-y-3" onSubmit={(event) => { event.preventDefault(); addTicket(); }}>
             <label htmlFor="ticket-email" className="block text-sm font-medium">Ticket email</label>
             <textarea
@@ -245,7 +259,7 @@ function HomePage() {
               onChange={(event) => { setEmail(event.target.value); setMessage(null); }}
               placeholder="Paste the e-ticket email text here…"
               rows={7}
-              className="w-full resize-y rounded-md border bg-background px-3.5 py-3 font-mono text-sm leading-relaxed outline-none transition focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30"
+              className="ticket-entry w-full resize-y rounded-lg border bg-background px-3.5 py-3 font-mono text-sm leading-relaxed outline-none"
               aria-describedby="email-help"
             />
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -257,7 +271,7 @@ function HomePage() {
             </div>
           </form>
           <div className="mt-5 border-t pt-4">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Try a sample ticket</p>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[.1em] text-muted-foreground">No ticket to hand? Try a sample.</p>
             <div className="flex flex-wrap gap-2">
               {SAMPLE_EMAILS.map((sample, index) => {
                 const operator = index === 0 ? "Avanti West Coast" : index === 1 ? "LNER" : "GWR";
@@ -265,20 +279,16 @@ function HomePage() {
               })}
               <Button type="button" size="sm" disabled={isChecking} onClick={loadTeamDemo}>Load team demo</Button>
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">Try one email, or load the team’s five journeys with a £47.28 demo estimate. Existing tickets are kept.</p>
+            <p className="mt-2 text-xs text-muted-foreground">Load five example journeys for a £47.28 estimate. Existing tickets and drafts stay put.</p>
           </div>
         </div>
       </section>
 
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="flex items-start gap-3 rounded-lg border bg-card p-4">
-          <ShieldCheckIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-          <div><p className="text-sm font-semibold">Mock rail data</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">Delay times are examples from a fixed demo timetable, not live or verified rail information.</p></div>
-        </div>
-        <div className="flex items-start gap-3 rounded-lg border bg-card p-4">
-          <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-          <div><p className="text-sm font-semibold">Simulated submission only.</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">The claim form can run a simulated submission and follow-ups for demos. No real claim, email or payment is sent; for a real claim, check the operator’s rules and copy the draft into their form.</p></div>
-        </div>
+      <div className="demo-disclosure flex items-start gap-3 rounded-xl border border-primary/15 px-4 py-3.5">
+        <ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-primary" />
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          <span className="font-semibold text-foreground">A safe-to-try demo.</span> Delays come from an example timetable. Claim steps are simulated in this browser only — no claim, email or payment is sent.
+        </p>
       </div>
 
       {storageError && (

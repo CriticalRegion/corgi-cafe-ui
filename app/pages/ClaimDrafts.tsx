@@ -57,17 +57,20 @@ export function ClaimDrafts({ claims }: { claims: Claim[] }) {
 
   if (claims.length === 0) return null;
   return (
-    <section aria-labelledby="claims-title" className="space-y-3">
-      <h2 id="claims-title" className="font-display text-lg font-semibold">
-        Claim drafts <span className="text-sm font-normal text-muted-foreground">· review before submitting</span>
-      </h2>
-      <p className="text-sm text-muted-foreground">Copy your claim or download a text file with its journey details and checklist. These are demo drafts, not submitted claims.</p>
+    <section aria-labelledby="claims-title" className="space-y-4">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[.12em] text-primary">Ready when you are</p>
+        <h2 id="claims-title" className="mt-1 font-display text-xl font-semibold tracking-tight">
+          Saved claim drafts <span className="text-sm font-normal text-muted-foreground">· {claims.length}</span>
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">Copy or download a draft to use in your operator’s claim form.</p>
+      </div>
       {downloadMessage && <p role="status" className="rounded-md border bg-muted/40 px-3 py-2 text-sm">{downloadMessage}</p>}
       <ul className="space-y-3">
         {claims.map((c) => {
           const t = c.journey.ticket;
           return (
-            <li key={c.id} className="space-y-3 rounded-xl border bg-card p-4 text-card-foreground shadow-xs">
+            <li key={c.id} className="draft-card space-y-3 rounded-xl border bg-card p-4 text-card-foreground">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="font-medium">
                   {t.fromName} → {t.toName}
@@ -77,7 +80,7 @@ export function ClaimDrafts({ claims }: { claims: Claim[] }) {
                 </StatusBadge>
                 <p className="ml-auto font-display text-lg font-semibold tabular-nums text-primary">{gbp.format(c.journey.owedPence / 100)}</p>
               </div>
-              <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded-lg bg-muted p-3 font-mono text-xs leading-relaxed">{c.body}</pre>
+              <pre className="claim-copy max-h-48 overflow-auto whitespace-pre-wrap rounded-lg border border-border/70 p-3 font-mono text-xs leading-relaxed">{c.body}</pre>
               <div className="flex flex-wrap items-center gap-2">
                 <CopyButton value={c.body} size="sm">
                   Copy claim
