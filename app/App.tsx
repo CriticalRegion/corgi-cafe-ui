@@ -257,13 +257,8 @@ function HomePage() {
 
   return (
     <div className="space-y-7">
-      <section className="relative overflow-hidden rounded-2xl border bg-card p-5 shadow-xs sm:p-8">
-        <div className="pointer-events-none absolute -right-12 -top-16 size-52 rounded-full border-[28px] border-primary/10 sm:size-64" aria-hidden="true" />
-        <div className="relative max-w-3xl">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground">
-            <TrainFrontIcon className="size-3.5 text-primary" />
-            A calmer way to claim
-          </div>
+      <section className="rounded-lg border bg-card p-5 sm:p-8">
+        <div className="max-w-3xl">
           <PageHeader
             title="A late train? Let's sort it."
             description="Paste the text of your e-ticket email. We’ll check it against the demo timetable and prepare a claim you can review and copy."
@@ -276,7 +271,7 @@ function HomePage() {
               onChange={(event) => { setEmail(event.target.value); setMessage(null); }}
               placeholder="Paste the e-ticket email text here…"
               rows={7}
-              className="w-full resize-y rounded-xl border bg-background px-3.5 py-3 font-mono text-sm leading-relaxed shadow-xs outline-none transition focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30"
+              className="w-full resize-y rounded-md border bg-background px-3.5 py-3 font-mono text-sm leading-relaxed outline-none transition focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/30"
               aria-describedby="email-help"
             />
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -302,18 +297,18 @@ function HomePage() {
       </section>
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <div className="flex items-start gap-3 rounded-xl border bg-muted/50 p-4">
-          <ShieldCheckIcon className="mt-0.5 size-5 shrink-0 text-primary" />
+        <div className="flex items-start gap-3 rounded-lg border bg-card p-4">
+          <ShieldCheckIcon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
           <div><p className="text-sm font-semibold">Mock rail data</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">Delay times are examples from a fixed demo timetable, not live or verified rail information.</p></div>
         </div>
-        <div className="flex items-start gap-3 rounded-xl border bg-muted/50 p-4">
-          <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-primary" />
+        <div className="flex items-start gap-3 rounded-lg border bg-card p-4">
+          <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
           <div><p className="text-sm font-semibold">Draft only. Nothing is submitted.</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">Check the operator’s rules and evidence, then copy the text into their claim form yourself.</p></div>
         </div>
       </div>
 
       {storageError && (
-        <div role="alert" className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm">
+        <div role="alert" className="flex items-start gap-3 rounded-lg border border-destructive/30 bg-destructive/5 p-4 text-sm">
           <AlertCircleIcon className="mt-0.5 size-4 shrink-0 text-destructive" />
           <div><p className="font-semibold">Browser storage needs attention</p><p className="mt-1 text-muted-foreground">{storageError}</p></div>
         </div>
@@ -324,8 +319,8 @@ function HomePage() {
           document.getElementById("ticket-email")?.focus();
         }} />
       ) : message && (
-        <div role={message.tone === "error" ? "alert" : "status"} className={`flex items-start gap-2 rounded-lg border px-3 py-2.5 text-sm ${message.tone === "error" ? "border-destructive/30 bg-destructive/5 text-destructive" : "border-primary/25 bg-primary/5 text-foreground"}`}>
-          {message.tone === "error" ? <AlertCircleIcon className="mt-0.5 size-4 shrink-0" /> : <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-primary" />}
+        <div role={message.tone === "error" ? "alert" : "status"} className={`flex items-start gap-2 rounded-lg border px-3 py-2.5 text-sm ${message.tone === "error" ? "border-destructive/30 bg-destructive/5 text-destructive" : "border-success/30 bg-success-soft text-foreground"}`}>
+          {message.tone === "error" ? <AlertCircleIcon className="mt-0.5 size-4 shrink-0" /> : <CheckCircle2Icon className="mt-0.5 size-4 shrink-0 text-success" />}
           <span>{message.text}</span>
         </div>
       )}
@@ -469,7 +464,7 @@ function KitCard({ entry: e }: { entry: KitEntry }) {
   }, [e]);
   const line = importLine(e, names);
   return (
-    <li className="flex flex-col gap-3 rounded-xl border bg-card p-4 text-card-foreground shadow-xs">
+    <li className="flex flex-col gap-3 rounded-lg border bg-card p-4 text-card-foreground">
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <h3 className="truncate font-display font-semibold">{e.name}</h3>

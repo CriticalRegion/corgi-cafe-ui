@@ -8,8 +8,9 @@ export type Mode = "light" | "dark";
 export const THEMES = catalog.themes.map((t) => ({ id: t.id, name: t.name, useFor: t.useFor }));
 export const DEFAULT_THEME = "corgi";
 
-const THEME_KEY = "corgi-theme";
-const MODE_KEY = "corgi-mode";
+// v2 keys: the white minimal restyle ignores older saved appearance choices.
+const THEME_KEY = "delay-repay-theme.v2";
+const MODE_KEY = "delay-repay-mode.v2";
 
 function read(key: string, fallback: string) {
   try {
@@ -22,7 +23,7 @@ function read(key: string, fallback: string) {
 function initialMode(): Mode {
   const saved = read(MODE_KEY, "");
   if (saved === "light" || saved === "dark") return saved;
-  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return "light";
 }
 
 export function useTheme() {

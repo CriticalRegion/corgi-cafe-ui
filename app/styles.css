@@ -27,3 +27,60 @@
 @source "./";
 @source "../registry";
 @source "../lib";
+
+/* Delay Repay: white, minimal restyle of the corgi theme (app-scoped override). */
+[data-theme="corgi"] {
+  --font-body: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-code: "Geist Mono Variable", ui-monospace, monospace;
+  --radius: 0.5rem;
+  --background: #ffffff;
+  --foreground: #17171a;
+  --card: #ffffff;
+  --card-foreground: #17171a;
+  --popover: #ffffff;
+  --popover-foreground: #17171a;
+  --primary: #1c1c1f;
+  --primary-foreground: #fafafa;
+  --secondary: #f2f2f3;
+  --secondary-foreground: #17171a;
+  --muted: #f4f4f5;
+  --muted-foreground: #5c5c63;
+  --accent: #f1f1f2;
+  --accent-foreground: #17171a;
+  --destructive: #b42318;
+  --destructive-foreground: #fefefe;
+  --destructive-soft: #fdf0ef;
+  --success: #1f6b3a;
+  --success-foreground: #fefefe;
+  --success-soft: #eef6f0;
+  --warning: #8a5300;
+  --warning-foreground: #fefefe;
+  --warning-soft: #fbf3e4;
+  --info: #24527a;
+  --info-foreground: #fefefe;
+  --info-soft: #eef3f8;
+  --highlight: #f1f1f2;
+  --border: #e6e6e8;
+  --input: #8a8a92;
+  --ring: #3a3a40;
+  --chart-1: #1c1c1f;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #17171a;
+  --sidebar-primary: #1c1c1f;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #efeff0;
+  --sidebar-accent-foreground: #17171a;
+  --sidebar-border: #e8e8ea;
+  --sidebar-ring: #3a3a40;
+  --elevation-1: 0 1px 2px rgb(20 20 25 / 0.04);
+  --elevation-2: 0 12px 32px -12px rgb(20 20 25 / 0.16);
+}
+[data-theme="corgi"].dark {
+  --background: #141416; --foreground: #ededef; --card: #19191c; --card-foreground: #ededef;
+  --popover: #1c1c1f; --popover-foreground: #ededef; --primary: #ededef; --primary-foreground: #141416;
+  --secondary: #222226; --secondary-foreground: #ededef; --muted: #1f1f22; --muted-foreground: #a3a3ab;
+  --accent: #242428; --accent-foreground: #ededef; --border: #2c2c31; --ring: #b8b8c0; --chart-1: #ededef;
+  --sidebar: #161618; --sidebar-foreground: #ededef; --sidebar-primary: #ededef; --sidebar-primary-foreground: #141416;
+  --sidebar-accent: #242428; --sidebar-accent-foreground: #ededef; --sidebar-border: #2c2c31;
+}

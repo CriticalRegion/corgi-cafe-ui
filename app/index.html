@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>" />
     <title>Delay Repay Bot · Corgi Cafe</title>
     <meta name="description" content="Paste a UK train e-ticket, explore demo delay compensation, and prepare a claim draft to review and copy." />
@@ -13,10 +13,9 @@
     <script>
       // Apply the saved theme and mode before first paint (app/theme.ts keeps them in sync).
       try {
-        var t = localStorage.getItem("corgi-theme");
+        var t = localStorage.getItem("delay-repay-theme.v2");
         if (t) document.documentElement.dataset.theme = t;
-        var m = localStorage.getItem("corgi-mode");
-        if (!m) m = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        var m = localStorage.getItem("delay-repay-mode.v2");
         if (m === "dark") document.documentElement.classList.add("dark");
       } catch (e) {}
     </script>
