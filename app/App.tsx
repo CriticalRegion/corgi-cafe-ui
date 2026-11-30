@@ -3,8 +3,8 @@ import { BlocksIcon, ExternalLinkIcon, HomeIcon, MoonIcon, PaletteIcon, SearchIc
 import { Button } from "@/registry/actions/button";
 import { CopyButton } from "@/registry/actions/copy-button";
 import { StatusBadge } from "@/registry/data/status-badge";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/registry/feedback/empty-state";
-import { Toaster, toast } from "@/registry/feedback/toast-sonner";
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyTitle } from "@/registry/feedback/empty-state";
+import { Toaster } from "@/registry/feedback/toast-sonner";
 import { SelectField } from "@/registry/forms/select";
 import { SegmentedControl, SegmentedControlItem } from "@/registry/forms/segmented-control";
 import { Input } from "@/registry/forms/text-field";
@@ -34,6 +34,11 @@ import {
   CommandList,
   useCommandHotkey,
 } from "@/registry/navigation/command-palette";
+import { OwedBanner } from "./components/OwedBanner";
+import { SEED_JOURNEYS, seedClaim } from "./lib/seed";
+import { ClaimDrafts } from "./pages/ClaimDrafts";
+import { Wallet } from "./pages/Wallet";
+import type { Claim } from "./lib/types";
 import { categories, entries, galleryHref, importLine, loadExports, matches, type KitEntry } from "./kit";
 import { THEMES, useTheme, type Mode } from "./theme";
 
@@ -171,44 +176,25 @@ export function App() {
 
 // ---- Home: where the product gets built ---------------------------------------------------------
 function HomePage() {
+  const journeys = SEED_JOURNEYS;
+  const [claims, setClaims] = useState<Claim[]>([]);
   return (
     <div className="space-y-8">
+      <OwedBanner journeys={journeys} />
       <PageHeader
         title="Delay Repay Bot"
-        description="UK rail passengers are owed money for delayed trains and almost nobody claims it. This is where the product gets built."
-        actions={
-          <Button asChild variant="outline">
-            <a href="#/kit">
-              <BlocksIcon />
-              Browse the UI kit
-            </a>
-          </Button>
-        }
+        description="Your train tickets, how late each train was, and the compensation you're owed. One tap drafts the claim."
       />
-      <Empty className="rounded-xl border border-dashed bg-card/50 py-16">
-        <EmptyHeader>
-          <EmptyMedia variant="icon">
-            <TrainFrontIcon />
-          </EmptyMedia>
-          <EmptyTitle>Build the first screen here</EmptyTitle>
-          <EmptyDescription>
-            Replace <code className="rounded bg-muted px-1 font-mono text-xs">HomePage</code> in{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">app/App.tsx</code> with the ticket wallet. Shared types are in{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">app/lib/types.ts</code>; every component imports straight from{" "}
-            <code className="rounded bg-muted px-1 font-mono text-xs">@/registry/…</code>.
-          </EmptyDescription>
-        </EmptyHeader>
-        <EmptyContent>
-          <Button onClick={() => toast.success("Toasts work", { description: "Theme, fonts and registry components are wired up." })}>
-            Check the wiring
-          </Button>
-        </EmptyContent>
-      </Empty>
+      <Wallet
+        journeys={journeys}
+        onDraft={(j) => setClaims((c) => (c.some((x) => x.journey.ticket.id === j.ticket.id) ? c : [...c, seedClaim(j)]))}
+        drafted={claims.map((c) => c.journey.ticket.id)}
+      />
+      <ClaimDrafts claims={claims} />
     </div>
   );
 }
 
-// ---- UI kit: every registry entry, searchable, with the import to paste -----------------------
 function KitPage({ category, theme, setTheme }: { category?: string; theme: string; setTheme: (t: string) => void }) {
   const [cat, query0] = (category ?? "").split("?");
   const [q, setQ] = useState(() => new URLSearchParams(query0 ?? "").get("q") ?? "");
