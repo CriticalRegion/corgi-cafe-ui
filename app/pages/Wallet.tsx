@@ -1,4 +1,4 @@
-// Ticket wallet: one card per journey with route, delay and what's owed, and a one-tap "Draft claim".
+// Ticket wallet: one card per journey with route, delay and what's owed, and a one-tap "Claim this journey".
 // Pure UI: pass journeys in (buildJourneys from app/lib/refund.ts) and handle onDraft.
 import { ArrowRightIcon, FileTextIcon, TrainFrontIcon } from "lucide-react";
 import { Button } from "@/registry/actions/button";
@@ -69,9 +69,9 @@ export function Wallet({ journeys, onDraft, drafted = [] }: { journeys: Journey[
                   </p>
                 </div>
                 {j.owedPence > 0 && (
-                  <Button size="sm" variant={isDrafted ? "outline" : "default"} onClick={() => onDraft?.(j)} disabled={isDrafted}>
+                  <Button size="sm" variant={isDrafted ? "outline" : "default"} onClick={() => onDraft?.(j)}>
                     <FileTextIcon />
-                    {isDrafted ? "Claim drafted" : "Draft claim"}
+                    Claim this journey
                   </Button>
                 )}
               </div>

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useSyncExternalStore, useTransition } from "react";
-import { AlertCircleIcon, BlocksIcon, CheckCircle2Icon, ExternalLinkIcon, HomeIcon, MoonIcon, PaletteIcon, SearchIcon, ShieldCheckIcon, SunIcon, TrainFrontIcon } from "lucide-react";
+import { AlertCircleIcon, CheckCircle2Icon, ExternalLinkIcon, HomeIcon, MoonIcon, PaletteIcon, SearchIcon, ShieldCheckIcon, SunIcon, TrainFrontIcon } from "lucide-react";
 import { Button } from "@/registry/actions/button";
 import { CopyButton } from "@/registry/actions/copy-button";
 import { StatusBadge } from "@/registry/data/status-badge";
@@ -13,27 +13,16 @@ import {
   AppTopbar,
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarGroup,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
-  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
   SidebarTrigger,
 } from "@/registry/navigation/app-shell";
-import {
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  useCommandHotkey,
-} from "@/registry/navigation/command-palette";
+import { DEMO_PROFILE, ManagedClaimDemo, type PassengerProfile } from "./components/ManagedClaimDemo";
 import { OwedBanner } from "./components/OwedBanner";
 import { TicketParseError, WalletLoading } from "./components/States";
 import { buildJourneys, draftClaim } from "./lib/refund";
@@ -54,15 +43,12 @@ function useHash() {
 
 const NAV = [
   { id: "", label: "Home", icon: HomeIcon },
-  { id: "kit", label: "UI kit", icon: BlocksIcon, badge: String(entries.length) },
 ];
 
 export function App() {
   const hash = useHash();
   const [page, sub] = hash.split("/");
   const { theme, setTheme, mode, setMode } = useTheme();
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  useCommandHotkey(() => setPaletteOpen((o) => !o));
 
   return (
     <SidebarProvider className="h-dvh min-h-0">
@@ -86,7 +72,6 @@ export function App() {
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>Product</SidebarGroupLabel>
             <SidebarMenu>
               {NAV.map((n) => (
                 <SidebarMenuItem key={n.id}>
@@ -96,25 +81,11 @@ export function App() {
                       <span>{n.label}</span>
                     </a>
                   </SidebarMenuButton>
-                  {n.badge && <SidebarMenuBadge>{n.badge}</SidebarMenuBadge>}
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton tooltip="Component gallery" asChild>
-                <a href={galleryHref()} target="_blank" rel="noreferrer">
-                  <PaletteIcon />
-                  <span>Component gallery</span>
-                  <ExternalLinkIcon className="ml-auto opacity-60" />
-                </a>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarFooter>
       </Sidebar>
 
       <SidebarInset className="min-h-0 overflow-y-auto">
@@ -123,11 +94,6 @@ export function App() {
           <span className="mx-1 h-5 w-px bg-border" aria-hidden="true" />
           <span className="min-w-0 truncate text-sm font-medium">{page === "kit" ? "UI kit" : "Home"}</span>
           <div className="ml-auto flex items-center gap-2">
-            <Button variant="outline" size="sm" className="text-muted-foreground" onClick={() => setPaletteOpen(true)}>
-              <SearchIcon />
-              <span className="hidden sm:inline">Find a component</span>
-              <kbd className="hidden rounded-sm border bg-muted px-1 font-mono text-[10px] sm:inline">⌘K</kbd>
-            </Button>
             <SegmentedControl aria-label="Colour mode" value={mode} onValueChange={(v) => v && setMode(v as Mode)}>
               <SegmentedControlItem value="light" aria-label="Light mode">
                 <SunIcon />
@@ -148,31 +114,6 @@ export function App() {
         </div>
       </SidebarInset>
 
-      <CommandDialog open={paletteOpen} onOpenChange={setPaletteOpen} title="Find a component">
-        <CommandInput placeholder={`Search ${entries.length} components, animations and blocks…`} />
-        <CommandList>
-          <CommandEmpty>Nothing matches. Try a broader word, like "table" or "toast".</CommandEmpty>
-          {categories.map((c) => (
-            <CommandGroup key={c.id} heading={c.id}>
-              {entries
-                .filter((e) => e.category === c.id)
-                .map((e) => (
-                  <CommandItem
-                    key={e.id}
-                    value={`${e.name} ${e.id} ${e.category} ${(e.tags ?? []).join(" ")}`}
-                    onSelect={() => {
-                      setPaletteOpen(false);
-                      window.location.hash = `#/kit/${e.category}?q=${encodeURIComponent(e.id)}`;
-                    }}
-                  >
-                    <span className="truncate">{e.name}</span>
-                    <span className="ml-auto truncate text-xs text-muted-foreground">{e.import}</span>
-                  </CommandItem>
-                ))}
-            </CommandGroup>
-          ))}
-        </CommandList>
-      </CommandDialog>
       <Toaster />
     </SidebarProvider>
   );
@@ -189,6 +130,43 @@ function HomePage() {
   const tickets = saved.tickets;
   const claims = saved.claims;
   const journeys = useMemo(() => buildJourneys(tickets), [tickets]);
+  const [profile, setProfile] = useState<PassengerProfile>(DEMO_PROFILE);
+  const [activeClaimId, setActiveClaimId] = useState<string | null>(null);
+  const [claimOpenCount, setClaimOpenCount] = useState(0);
+  const activeClaim = claims.find((c) => c.id === activeClaimId) ?? null;
+
+  useEffect(() => {
+    if (!activeClaimId) return;
+    const el = document.getElementById("managed-claim");
+    el?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+    el?.focus({ preventScroll: true });
+  }, [activeClaimId, claimOpenCount]);
+
+  function openClaim(journey: Journey) {
+    setClaimOpenCount((count) => count + 1);
+    const existing = claims.find((claim) => claim.journey.ticket.id === journey.ticket.id);
+    if (existing) { setActiveClaimId(existing.id); return; }
+    try {
+      const claim = draftClaim(journey);
+      setSaved((current) => current.claims.some((c) => c.journey.ticket.id === journey.ticket.id) ? current : { ...current, claims: [...current.claims, claim] });
+      setActiveClaimId(claim.id);
+      setMessage({ tone: "success", text: "Your claim form is filled in below. The draft is also saved for copying or download." });
+    } catch (error) {
+      setMessage({ tone: "error", text: error instanceof Error ? error.message : "This journey could not be drafted." });
+    }
+  }
+
+  function runDemoClaim() {
+    const seed = SEED_JOURNEYS.find((j) => j.ticket.id === "t-avanti")!.ticket;
+    const ticket = tickets.find((item) => sameTicket(item, seed)) ?? seed;
+    try {
+      const [journey] = buildJourneys([ticket]);
+      if (ticket === seed) setSaved((current) => current.tickets.some((item) => sameTicket(item, seed)) ? current : { ...current, tickets: [...current.tickets, seed] });
+      openClaim(journey);
+    } catch (error) {
+      setMessage({ tone: "error", text: error instanceof Error ? error.message : "The demo journey could not be loaded." });
+    }
+  }
 
   useEffect(() => {
     if (!canPersist) return;
@@ -244,24 +222,20 @@ function HomePage() {
     setMessage(null);
   }
 
-  function createClaim(journey: Journey) {
-    if (claims.some((claim) => claim.journey.ticket.id === journey.ticket.id)) return;
-    try {
-      const claim = draftClaim(journey);
-      setSaved((current) => ({ ...current, claims: [...current.claims, claim] }));
-      setMessage({ tone: "success", text: "Your claim draft is ready below. Review it before copying." });
-    } catch (error) {
-      setMessage({ tone: "error", text: error instanceof Error ? error.message : "This journey could not be drafted." });
-    }
-  }
-
   return (
     <div className="space-y-7">
+      <section aria-label="Demo claim" className="flex flex-col gap-3 rounded-lg border bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div>
+          <p className="flex items-center gap-2 text-sm font-semibold">Run the full claim demo <StatusBadge tone="warning" size="sm">Demo mode</StatusBadge></p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Loads the Avanti London Euston to Manchester journey, fills in its claim form and simulates submission. No real claim, email or payment is sent.</p>
+        </div>
+        <Button type="button" onClick={runDemoClaim} className="w-full shrink-0 sm:w-auto"><TrainFrontIcon />Run demo claim</Button>
+      </section>
       <section className="rounded-lg border bg-card p-5 sm:p-8">
         <div className="max-w-3xl">
           <PageHeader
             title="A late train? Let's sort it."
-            description="Paste the text of your e-ticket email. We’ll check it against the demo timetable and prepare a claim you can review and copy."
+            description="Paste the text of your e-ticket email. We’ll check it against the demo timetable and fill in a claim form you can review, copy or run as a simulated submission."
           />
           <form className="mt-6 space-y-3" onSubmit={(event) => { event.preventDefault(); addTicket(); }}>
             <label htmlFor="ticket-email" className="block text-sm font-medium">Ticket email</label>
@@ -303,7 +277,7 @@ function HomePage() {
         </div>
         <div className="flex items-start gap-3 rounded-lg border bg-card p-4">
           <CheckCircle2Icon className="mt-0.5 size-5 shrink-0 text-muted-foreground" />
-          <div><p className="text-sm font-semibold">Draft only. Nothing is submitted.</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">Check the operator’s rules and evidence, then copy the text into their claim form yourself.</p></div>
+          <div><p className="text-sm font-semibold">Simulated submission only.</p><p className="mt-1 text-xs leading-relaxed text-muted-foreground">The claim form can run a simulated submission and follow-ups for demos. No real claim, email or payment is sent; for a real claim, check the operator’s rules and copy the draft into their form.</p></div>
         </div>
       </div>
 
@@ -328,9 +302,12 @@ function HomePage() {
       <OwedBanner journeys={journeys} loading={isChecking} />
       {isChecking ? <WalletLoading count={Math.max(1, journeys.length)} /> : <Wallet
         journeys={journeys}
-        onDraft={createClaim}
+        onDraft={openClaim}
         drafted={claims.map((c) => c.journey.ticket.id)}
       />}
+      {activeClaim && (
+        <ManagedClaimDemo key={activeClaim.id} claim={activeClaim} profile={profile} onProfileChange={setProfile} onClose={() => setActiveClaimId(null)} />
+      )}
       <ClaimDrafts claims={claims} />
     </div>
   );
